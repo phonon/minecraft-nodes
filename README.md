@@ -1,6 +1,8 @@
 # Minecraft nodes plugin
 ![Nodes map screenshot](docs/src/images/nodes_map_example.jpg)
 Pintura de mapa, mas em jogo de blocos. Contém plugin de servidor e extensão de visualizador/editor de mapas dinâmicos nodes.
+
+
 **Documento(WIKI):** <https://nodes.soy>  
 **Editor(Exemplo):** <https://editor.nodes.soy/earth.html>  
 **Nodes personalizado em Língua Portuguesa (BR), Creditos de limbo, matheus e XETH**
