@@ -9,10 +9,10 @@
 package phonon.nodes.constants
 
 // claim errors
-val ErrorTooManyClaims = Exception("Town has too many claims")
-val ErrorTerritoryNotConnected = Exception("Territory not connected to town's claims")
-val ErrorTerritoryHasClaim = Exception("Territory already has town")
+val ErrorTooManyClaims = Exception("A cidade tem muitas reivindicações")
+val ErrorTerritoryNotConnected = Exception("Território não conectado às reivindicações da cidade")
+val ErrorTerritoryHasClaim = Exception("Território já tem cidade")
 
 // unclaim errors
-val ErrorTerritoryIsTownHome = Exception("Territory is town home")
-val ErrorTerritoryNotInTown = Exception("Territory does not belong to town")
+val ErrorTerritoryIsTownHome = Exception("Território é cidade natal")
+val ErrorTerritoryNotInTown = Exception("O território não pertence à cidade")

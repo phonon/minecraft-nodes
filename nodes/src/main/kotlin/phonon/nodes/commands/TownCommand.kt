@@ -150,7 +150,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
                 if ( resident != null && resident.town != null ) {
                     resident.town!!.printInfo(player)
                 }
-                Message.print(player, "Use \"/town help\" to view commands")
+                Message.print(player, "Use \"/town help\" para visualizar os comandos")
             }
             return true
         }
@@ -196,7 +196,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
             "capital" -> setCapital(player, args)
             "annex" -> annexTerritory(player, args)
             "outpost" -> manageOutpost(sender, args)
-            else -> { Message.error(sender, "Invalid command, use /town help") }
+            else -> { Message.error(sender, "Comando inválido, use /town help") }
         }
 
         return true
@@ -362,13 +362,13 @@ public class TownCommand : CommandExecutor, TabCompleter {
         }
 
         if ( args.size == 1 ) {
-            Message.print(player, "Usage: ${ChatColor.WHITE}/town create [name]")
+            Message.print(player, "Uso: ${ChatColor.WHITE}/town create [name]")
             return
         }
         
         // do not allow during war
         if ( !Config.canCreateTownDuringWar && Nodes.war.enabled == true ) {
-            Message.error(player, "Cannot create towns during war")
+            Message.error(player, "Não é possível criar cidades durante a guerra")
             return
         }
 
@@ -389,37 +389,37 @@ public class TownCommand : CommandExecutor, TabCompleter {
                 "0hr 0min"
             }
 
-            Message.error(player, "You cannot create another town for: ${remainingTimeString} ")
+            Message.error(player, "Você não pode criar outra cidade para: ${remainingTimeString} ")
             return
         }
         
         val name = args[1]
         if ( !stringInputIsValid(name) ) {
-            Message.error(player, "Invalid town name")
+            Message.error(player, "Nome da cidade inválido")
             return
         }
 
         val territory = Nodes.getTerritoryFromPlayer(player)
         if ( territory == null ) {
-            Message.error(player, "This chunk has no territory")
+            Message.error(player, "Este pedaço não tem território")
             return
         }
 
         val result = Nodes.createTown(sanitizeString(name), territory, resident)
         if ( result.isSuccess ) {
-            Message.broadcast("${ChatColor.BOLD}${player.name} has created the town \"${name}\"")
+            Message.broadcast("${ChatColor.BOLD}${player.name} criou a cidade \"${name}\"")
 
             // check how much player is over town claim limit
             val overClaimsPenalty: Int = Math.max(0, Config.initialOverClaimsAmountScale * (territory.cost - Config.townInitialClaims))
             if ( overClaimsPenalty > 0 ) {
-                Message.print(player, "${ChatColor.DARK_RED}Your town is over the initial town claim amount ${Config.townInitialClaims}: you are receiving a -${overClaimsPenalty} starting power penalty")
+                Message.print(player, "${ChatColor.DARK_RED}Sua cidade está acima do valor inicial da reivindicação da cidade ${Config.townInitialClaims}: você está recebendo uma penalidade de potência inicial de -${overClaimsPenalty}")
             }
         }
         else {
             when ( result.exceptionOrNull() ) {
-                ErrorTownExists -> Message.error(player, "Town \"${name}\" already exists")
-                ErrorPlayerHasTown -> Message.error(player, "You already belong to a town")
-                ErrorTerritoryOwned -> Message.error(player, "Territory is already claimed by a town")
+                ErrorTownExists -> Message.error(player, "A cidade \"${name}\" já existe")
+                ErrorPlayerHasTown -> Message.error(player, "Você já pertence a uma cidade")
+                ErrorTerritoryOwned -> Message.error(player, "Território já é reivindicado por uma cidade")
             }
         }
     }
@@ -441,25 +441,25 @@ public class TownCommand : CommandExecutor, TabCompleter {
 
         val town = resident.town
         if ( town == null ) {
-            Message.error(player, "You are not a member of a town")
+            Message.error(player, "Você não é membro de uma cidade")
             return
         }
 
         val leader = town.leader
         if ( resident !== leader ) {
-            Message.error(player, "You are not the town leader")
+            Message.error(player, "Você não é o líder da cidade")
             return
         }
 
         val nation = town.nation
         if ( nation !== null && town === nation.capital ) {
-            Message.error(player, "You cannot destroy your town as the nation capital, use /n delete first")
+            Message.error(player, "Você não pode destruir sua cidade como capital do país, use /n delete primeiro")
             return
         }
 
         // do not allow during war
         if ( !Config.canDestroyTownDuringWar && Nodes.war.enabled == true ) {
-            Message.error(player, "Cannot delete your town during war")
+            Message.error(player, "Não é possível excluir sua cidade durante a guerra")
             return
         }
 
@@ -468,7 +468,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
         // add player penalty for destroying town
         Nodes.setResidentTownCreateCooldown(resident, Config.townCreateCooldown)
 
-        Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}The town \"${town.name}\" has been destroyed...")
+        Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}A cidade \"${town.name}\" foi destruída...")
     }
 
     /**
@@ -480,7 +480,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
      */
     private fun setOfficer(player: Player?, args: Array<String>, toggle: Boolean?) {
         if ( player == null || args.size < 2 ) {
-            Message.error(player, "Usage: /t promote/demote [player]")
+            Message.error(player, "Uso: /t promote/demote [player]")
             return
         }
 
@@ -492,30 +492,30 @@ public class TownCommand : CommandExecutor, TabCompleter {
 
         val town = resident.town
         if ( town == null ) {
-            Message.error(player, "You are not a member of a town")
+            Message.error(player, "Você não é membro de uma cidade")
             return
         }
 
         val leader = town.leader
         if ( resident !== leader ) {
-            Message.error(player, "You are not the town leader")
+            Message.error(player, "Você não é membro de uma cidade")
             return
         }
 
         // get other resident
         val target = Nodes.getResidentFromName(args[1])
         if ( target === null ) {
-            Message.error(player, "Player not found")
+            Message.error(player, "Jogador não encontrado")
             return
         }
         if ( target === resident ) {
-            Message.error(player, "You are already the town leader")
+            Message.error(player, "Você já é o líder da cidade")
             return
         }
 
         val targetTown = target.town
         if ( targetTown !== town ) {
-            Message.error(player, "Player is not in this town")
+            Message.error(player, "O jogador não está nesta cidade")
             return
         }
 
@@ -525,18 +525,18 @@ public class TownCommand : CommandExecutor, TabCompleter {
         if ( toggle === null ) {
             if ( town.officers.contains(target) ) {
                 Nodes.townRemoveOfficer(town, target)
-                Message.print(player, "Removed ${target.name} from town officers")
+                Message.print(player, "Removido ${target.name} dos oficiais da cidade")
 
                 if ( targetPlayer !== null ) {
-                    Message.error(targetPlayer, "You are no longer a town officer")
+                    Message.error(targetPlayer, "Você não é mais um oficial da cidade")
                 }
             }
             else {
                 Nodes.townAddOfficer(town, target)
-                Message.print(player, "Made ${target.name} a town officer")
+                Message.print(player, "Tornou ${target.name} um oficial da cidade")
 
                 if ( targetPlayer !== null ) {
-                    Message.print(targetPlayer, "You are now a town officer")
+                    Message.print(targetPlayer, "Agora você é um oficial da cidade")
                 }
             }
         }
@@ -544,10 +544,10 @@ public class TownCommand : CommandExecutor, TabCompleter {
         else if ( toggle === true ) {
             if ( !town.officers.contains(target) ) {
                 Nodes.townAddOfficer(town, target)
-                Message.print(player, "Made ${target.name} a town officer")
+                Message.print(player, "Tornou ${target.name} um oficial da cidade")
 
                 if ( targetPlayer !== null ) {
-                    Message.print(targetPlayer, "You are now a town officer")
+                    Message.print(targetPlayer, "Agora você é um oficial da cidade")
                 }
             }
         }
@@ -555,10 +555,10 @@ public class TownCommand : CommandExecutor, TabCompleter {
         else if ( toggle === false ) {
             if ( town.officers.contains(target) ) {
                 Nodes.townRemoveOfficer(town, target)
-                Message.print(player, "Removed ${target.name} from town officers")
+                Message.print(player, "Removido ${target.name} dos oficiais da cidade")
 
                 if ( targetPlayer !== null ) {
-                    Message.error(targetPlayer, "You are no longer a town officer")
+                    Message.error(targetPlayer, "Você não é mais um oficial da cidade")
                 }
             }
         }
@@ -571,7 +571,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
      */
     private fun setLeader(player: Player?, args: Array<String>) {
         if ( player == null || args.size < 2 ) {
-            Message.error(player, "Usage: /t leader [player]")
+            Message.error(player, "Uso: /t leader [player]")
             return
         }
 
@@ -583,39 +583,39 @@ public class TownCommand : CommandExecutor, TabCompleter {
 
         val town = resident.town
         if ( town == null ) {
-            Message.error(player, "You are not a member of a town")
+            Message.error(player, "Você não é membro de uma cidade")
             return
         }
 
         val leader = town.leader
         if ( resident !== leader ) {
-            Message.error(player, "You are not the town leader")
+            Message.error(player, "Você não é o líder da cidade")
             return
         }
 
         // get other resident
         val target = Nodes.getResidentFromName(args[1])
         if ( target === null ) {
-            Message.error(player, "This player does not exist")
+            Message.error(player, "Este jogador não existe")
             return
         }
         if ( target === resident ) {
-            Message.error(player, "You are already the town leader")
+            Message.error(player, "Você já é o líder da cidade")
             return
         }
 
         val targetTown = target.town
         if ( targetTown !== town ) {
-            Message.error(player, "Player is not in this town")
+            Message.error(player, "O jogador não está nesta cidade")
             return
         }
 
         Nodes.townSetLeader(town, target)
-        Message.print(player, "You made ${target.name} the new leader of ${town.name}")
+        Message.print(player, "Você fez de ${target.name} o novo líder de ${town.name}")
         
         val targetPlayer = target.player()
         if ( targetPlayer !== null ) {
-            Message.print(targetPlayer, "You are now the leader of ${town.name}")
+            Message.print(targetPlayer, "Agora você é o líder de ${town.name}")
         }
     }
 
@@ -629,7 +629,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
         }
 
         if ( args.size != 2) {
-            Message.print(player, "Usage: /town apply [town]")
+            Message.print(player, "Uso: /town apply [town]")
             return
         }
 
@@ -639,24 +639,24 @@ public class TownCommand : CommandExecutor, TabCompleter {
         }
 
         if ( resident.town != null ) {
-            Message.error(player, "You are already a member of a town")
+            Message.error(player, "Você já é membro de uma cidade")
             return
         }
 
         val town = Nodes.getTownFromName(args[1])
         if ( town == null ) {
-            Message.error(player,"That town does not exist")
+            Message.error(player,"Essa cidade não existe")
             return
         }
 
         if ( town.isOpen == true ) {
             Nodes.addResidentToTown(town,resident)
-            Message.print(player, "You are now a resident of ${town.name}!")
+            Message.print(player, "Agora você é um residente de ${town.name}!")
             return
         }
 
         if ( town.applications.containsKey(resident) ) {
-            Message.error(player, "You have already applied to ${town.name}")
+            Message.error(player, "Você já se inscreveu para ${town.name}")
             return
         }
 
@@ -671,14 +671,14 @@ public class TownCommand : CommandExecutor, TabCompleter {
         }
 
         if ( approvers.isEmpty() ) {
-            Message.error(player, "There are no officers online from ${town.name} to receive your application")
+            Message.error(player, "Não há oficiais online de ${town.name} para receber sua inscrição")
             return
         }
 
         approvers.forEach() { approver ->
-            Message.print(approver, "${resident.name} has applied to join to your town. \nType \"/t accept\" to let them in or \"/t reject\" to refuse the offer.")
+            Message.print(approver, "${resident.name} solicitou a entrada na sua cidade. \nDigite \"/t accept\" para deixá-lo entrar ou \"/t reject\" para recusar a oferta.")
         }
-        Message.print(player, "Your application has been sent")
+        Message.print(player, "Sua aplicação foi enviada")
 
         town.applications.put(resident,
                 Bukkit.getScheduler().runTaskLaterAsynchronously(Nodes.plugin!!, object: Runnable {
@@ -686,7 +686,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
                         Bukkit.getScheduler().runTask(Nodes.plugin!!, object: Runnable {
                             override fun run() {
                                 if ( resident.town == null ) {
-                                    Message.print(player, "No one in ${town.name} responded to your application!")
+                                    Message.print(player, "Ninguém em ${town.name} respondeu à sua inscrição!")
                                     town.applications.remove(resident)
                                 }
                             }
@@ -706,7 +706,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
         }
 
         if ( args.size != 2) {
-            Message.print(player, "Usage: /town invite [player]")
+            Message.print(player, "Uso: /town invite [player]")
             return
         }
 
@@ -716,16 +716,16 @@ public class TownCommand : CommandExecutor, TabCompleter {
         }
         val town = resident.town
         if ( town == null ) {
-            Message.error(player, "You are not a member of a town")
+            Message.error(player, "Você não é membro de uma cidade")
             return
         }
 
         val invitee: Player? = Bukkit.getPlayer(args[1])
         if ( invitee == null ) {
-            Message.error(player, "That player is not online")
+            Message.error(player, "Esse jogador não está online")
             return
         } else if ( invitee == player ) {
-            Message.error(player, "You're already in your town")
+            Message.error(player, "Você já está na sua cidade")
             return
         }
 
@@ -734,21 +734,21 @@ public class TownCommand : CommandExecutor, TabCompleter {
             return
         }
         if ( inviteeResident.invitingTown == town) {
-            Message.error(player, "This player has already been invited to the town")
+            Message.error(player, "Este jogador já foi convidado para a cidade")
             return
         } else if ( inviteeResident.invitingTown != null) {
-            Message.error(player, "This player is considering another town invitation")
+            Message.error(player, "Este jogador está considerando outro convite para a cidade")
             return
         }
         val inviteeTown = inviteeResident.town
         if ( inviteeTown != null ) {
-            Message.error(player, "This player is already a member of a town")
+            Message.error(player, "Este jogador já é membro de uma cidade")
             return
         }
 
         if ( town.leader === resident || town.officers.contains(resident) ) {
-            Message.print(player, "${invitee.name} has been invited to your town.")
-            Message.print(invitee, "You have been invited to become a member of ${town.name}.\nType \"/t accept\" to join the town or \"/t reject\" to refuse the offer.")
+            Message.print(player, "${invitee.name} foi convidado para sua cidade.")
+            Message.print(invitee, "Você foi convidado a se tornar um membro de ${town.name}.\nDigite \"/t accept\" para entrar na cidade ou \"/t reject\" para recusar a oferta.")
             inviteeResident.invitingTown = town
             inviteeResident.invitingPlayer = player
             inviteeResident.inviteThread = Bukkit.getScheduler().runTaskLaterAsynchronously(Nodes.plugin!!, object: Runnable {
@@ -756,7 +756,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
                     Bukkit.getScheduler().runTask(Nodes.plugin!!, object: Runnable {
                         override fun run() {
                             if ( inviteeResident.invitingPlayer == player ) {
-                                Message.print(player, "${invitee.name} didn't respond to your town invitation!")
+                                Message.print(player, "${invitee.name} não respondeu ao convite da sua cidade!")
                                 inviteeResident.invitingTown = null
                                 inviteeResident.invitingPlayer = null
                                 inviteeResident.inviteThread = null
@@ -766,7 +766,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
                 }
             }, 1200)
         } else {
-            Message.error(player, "You are not allowed to invite new members")
+            Message.error(player, "Você não tem permissão para convidar novos membros")
         }
     }
 
@@ -783,12 +783,12 @@ public class TownCommand : CommandExecutor, TabCompleter {
         val town = resident.town
         if ( town == null ) {
             if ( resident.invitingTown == null ) {
-                Message.error(player,"You have not been invited to any town or your invitation expired")
+                Message.error(player,"Você não foi convidado para nenhuma cidade ou seu convite expirou")
                 return
             }
 
-            Message.print(player,"You are now a member of ${resident.invitingTown?.name}! Type \"/t spawn\" to teleport to your new town.")
-            Message.print(resident.invitingPlayer, "${resident.name} has accepted your invitation!")
+            Message.print(player,"Agora você é um membro de ${resident.invitingTown?.name}! Digite \"/t spawn\" para se teletransportar para sua nova cidade.")
+            Message.print(resident.invitingPlayer, "${resident.name} aceitou seu convite!")
 
             Nodes.addResidentToTown(resident.invitingTown!!, resident)
             resident.invitingTown = null
@@ -796,12 +796,12 @@ public class TownCommand : CommandExecutor, TabCompleter {
             resident.inviteThread = null
         } else {
             if ( town.leader != resident && !town.officers.contains(resident) ) {
-                Message.error(player, "You aren't allowed to consider town applications")
+                Message.error(player, "Você não tem permissão para considerar solicitações de cidades")
                 return
             }
 
             if ( town.applications.isEmpty() ) {
-                Message.error(player, "There are no active applications")
+                Message.error(player, "Não há aplicativos ativos")
                 return
             }
 
@@ -811,27 +811,27 @@ public class TownCommand : CommandExecutor, TabCompleter {
                     applicant = k
                 }
                 if ( args.size > 1 && args[1].lowercase() != applicant.name.lowercase()) {
-                    Message.error(player, "That player has not applied or their application has expired")
+                    Message.error(player, "Esse jogador não se inscreveu ou sua inscrição expirou")
                     return
                 }
             } else {
                 if ( args.size == 1) {
                     val applicantsString = town.applications.map {application -> application.key.name}.joinToString(", ")
-                    Message.print(player, "There are multiple town applications. Please use \"/town accept [player]\".\nCurrent applicants: ${applicantsString}")
+                    Message.print(player, "Existem várias inscrições para cidades. Use \"/town accept [player]\".\nCandidatos atuais: ${applicantsString}")
                     return
                 }
 
                 applicant = Nodes.getResidentFromName(args[1])!!
                 if ( !town.applications.containsKey(applicant!!)) {
-                    Message.error(player, "That player has not applied or their application has expired")
+                    Message.error(player, "Esse jogador não se inscreveu ou sua inscrição expirou")
                     return
                 }
             }
 
-            Message.print(player, "${applicant.name} has been accepted into your town!")
+            Message.print(player, "${applicant.name} foi aceito em sua cidade!")
             val applicantPlayer = Bukkit.getPlayer(applicant.name)
             if ( applicantPlayer != null ) {
-                Message.print(applicantPlayer, "You have been accepted into ${town.name}!")
+                Message.print(applicantPlayer, "Você foi aceito em ${town.name}!")
             }
 
             Nodes.addResidentToTown(town, applicant)
@@ -852,23 +852,23 @@ public class TownCommand : CommandExecutor, TabCompleter {
         val town = resident.town
         if ( town == null ) {
             if ( resident.invitingTown == null ) {
-                Message.error(player,"You have not been invited to any town or your invitation expired")
+                Message.error(player,"Você não foi convidado para nenhuma cidade ou seu convite expirou")
                 return
             }
 
-            Message.print(player,"You have rejected the invitation to join ${resident.invitingTown?.name}")
-            Message.print(resident.invitingPlayer, "${resident.name} has rejected your invitation!")
+            Message.print(player,"Você rejeitou o convite para ingressar em ${resident.invitingTown?.name}")
+            Message.print(resident.invitingPlayer, "${resident.name} rejeitou seu convite!")
             resident.invitingTown = null
             resident.invitingPlayer = null
             resident.inviteThread = null
         } else {
             if ( town.leader != resident && !town.officers.contains(resident) ) {
-                Message.error(player, "You aren't allowed to consider town applications")
+                Message.error(player, "Você não tem permissão para considerar solicitações de cidades")
                 return
             }
 
             if ( town.applications.isEmpty() ) {
-                Message.error(player, "There are no active applications")
+                Message.error(player, "Não há aplicativos ativos")
                 return
             }
 
@@ -878,27 +878,27 @@ public class TownCommand : CommandExecutor, TabCompleter {
                     applicant = k
                 }
                 if ( args.size > 1 && args[1] != applicant.name) {
-                    Message.error(player, "That player has not applied or their application has expired")
+                    Message.error(player, "Esse jogador não se inscreveu ou sua inscrição expirou")
                     return
                 }
             } else {
                 if ( args.size == 1) {
                     val applicantsString = town.applications.map {application -> application.key.name}.joinToString(", ")
-                    Message.print(player, "There are multiple town applications. Please use \"/town accept [player]\".\nCurrent applicants: ${applicantsString}")
+                    Message.print(player, "Existem várias aplicações de cidade. Por favor, use \"/town accept [player]\".\nCandidatos atuais: ${applicantsString}")
                     return
                 }
 
                 applicant = Nodes.getResidentFromName(args[1])!!
                 if ( !town.applications.containsKey(applicant!!)) {
-                    Message.error(player, "That player has not applied or their application has expired")
+                    Message.error(player, "Esse jogador não se inscreveu ou sua inscrição expirou")
                     return
                 }
             }
 
-            Message.print(player, "${applicant.name} has been denied residence in your town!")
+            Message.print(player, "${applicant.name} foi negada residência em sua cidade!")
             val applicantPlayer = Bukkit.getPlayer(applicant.name)
             if ( applicantPlayer != null ) {
-                Message.print(applicantPlayer, "Your application to ${town.name} has been rejected!")
+                Message.print(applicantPlayer, "Sua inscrição para ${town.name} foi rejeitada!")
             }
 
             town.applications.remove(applicant)
@@ -921,22 +921,22 @@ public class TownCommand : CommandExecutor, TabCompleter {
 
         val town = resident.town
         if ( town == null ) {
-            Message.error(player, "You are not a member of a town")
+            Message.error(player, "Você não é membro de uma cidade")
             return
         }
 
         if ( town.leader == resident ) {
-            Message.error(player, "You must transfer leadership before leaving the town")
+            Message.error(player, "Você deve transferir a liderança antes de deixar a cidade")
             return
         }
 
         // do not allow during war?
         if ( !Config.canLeaveTownDuringWar && Nodes.war.enabled == true ) {
-            Message.error(player, "Cannot leave your town during war")
+            Message.error(player, "Não pode sair da sua cidade durante a guerra")
             return
         }
         
-        Message.print(player,"You have left ${town.name}")
+        Message.print(player,"Você saiu de ${town.name}")
         Nodes.removeResidentFromTown(town,resident)
     }
 
@@ -946,7 +946,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
      */
     private fun kickFromTown(player: Player?, args: Array<String>) {
         if ( player === null || args.size < 2 ) {
-            Message.error(player, "Usage: /t kick [player]")
+            Message.error(player, "Use: /t kick [player]")
             return
         }
 
@@ -957,41 +957,41 @@ public class TownCommand : CommandExecutor, TabCompleter {
 
         val town = resident.town
         if ( town === null ) {
-            Message.error(player, "You are not a member of a town")
+            Message.error(player, "Você não é membro de uma cidade")
             return
         }
 
         // check if player is leader or officer
         val leader = town.leader
         if ( resident !== leader && !town.officers.contains(resident) ) {
-            Message.error(player, "Only leaders and officers can kick players")
+            Message.error(player, "Somente líderes e oficiais podem expulsar jogadores")
             return
         }
 
         // get other resident
         val target = Nodes.getResidentFromName(args[1])
         if ( target === null ) {
-            Message.error(player, "Player not found")
+            Message.error(player, "Jogador não encontrado")
             return
         }
 
         val targetTown = target.town
         if ( targetTown !== town ) {
-            Message.error(player, "Player is not in this town")
+            Message.error(player, "O jogador não está nesta cidade")
             return
         }
 
         // cannot kick leaders or officers
         if ( target === leader || town.officers.contains(target) ) {
-            Message.error(player, "You cannot kick the leader or other officers")
+            Message.error(player, "Você não pode expulsar o líder ou outros oficiais")
             return
         }
 
-        Message.print(player, "You have kicked ${target.name} from the town")
+        Message.print(player, "Você expulsou ${target.name} da cidade")
 
         val targetPlayer = target.player()
         if ( targetPlayer !== null ) {
-            Message.print(targetPlayer, "${ChatColor.DARK_RED}You have been kicked from ${town.name}")
+            Message.print(targetPlayer, "${ChatColor.DARK_RED}Você foi expulso de ${town.name}")
         }
         
         Nodes.removeResidentFromTown(town, target)
@@ -1016,13 +1016,13 @@ public class TownCommand : CommandExecutor, TabCompleter {
 
         val town = resident.town
         if ( town === null ) {
-            Message.error(player, "You are not a member of a town")
+            Message.error(player, "Você não é membro de uma cidade")
             return
         }
 
         // check if already trying to teleport
         if ( resident.teleportThread !== null ) {
-            Message.error(player, "You are already trying to teleport")
+            Message.error(player, "Você já está tentando se teletransportar")
             return
         }
 
@@ -1037,7 +1037,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
                     for ( (material, amount) in Config.outpostTeleportCost ) {
                         val items = ItemStack(material)
                         if ( !inventory.containsAtLeast(items, amount) ) {
-                            Message.error(player, "You do not have required payment to teleport to an outpost: ${Config.outpostTeleportCostString}")
+                            Message.error(player, "Você não precisa pagar para se teletransportar para um posto avançado: ${Config.outpostTeleportCostString}")
                             return
                         }
                     }
@@ -1048,7 +1048,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
                         inventory.removeItem(items)
                     }
 
-                    Message.print(player, "Teleporting to an outpost, this will cost: ${Config.outpostTeleportCostString}")
+                    Message.print(player, "Teleportando para um posto avançado, isso custará: ${Config.outpostTeleportCostString}")
                 }
 
                 resident.isTeleportingToOutpost = true
@@ -1056,11 +1056,11 @@ public class TownCommand : CommandExecutor, TabCompleter {
             }
             else {
                 if ( town.outposts.size > 0 ) {
-                    Message.error(player, "Town does not have outpost named: ${outpostName}")
-                    Message.error(player, "Available outposts: ${town.outposts.keys}")
+                    Message.error(player, "A cidade não tem posto avançado nomeado: ${outpostName}")
+                    Message.error(player, "Postos avançados disponíveis: ${town.outposts.keys}")
                 }
                 else {
-                    Message.error(player, "Your town has no outposts")
+                    Message.error(player, "Sua cidade não tem postos avançados")
                 }
 
                 return
@@ -1077,7 +1077,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
 
         // multiplier during war and if home occupied
         if ( Nodes.war.enabled && Nodes.getTerritoryFromId(town.home)?.occupier !== null ) {
-            Message.error(player, "${ChatColor.BOLD}Your home is occupied, town spawn will take much longer...")
+            Message.error(player, "${ChatColor.BOLD}Sua casa está ocupada, o surgimento da cidade levará muito mais tempo...")
             teleportTimerTicks *= Config.occupiedHomeTeleportMultiplier
         }
 
@@ -1097,10 +1097,10 @@ public class TownCommand : CommandExecutor, TabCompleter {
             val seconds = teleportTimerTicks.toInt() / 20
 
             if ( resident.isTeleportingToOutpost ) {
-                Message.print(player, "Teleporting to an outpost in ${seconds} seconds. Don't move...")
+                Message.print(player, "Teleportando para um posto avançado em ${seconds} segundos. Não se mova...")
             }
             else {
-                Message.print(player, "Teleporting to town spawn in ${seconds} seconds. Don't move...")
+                Message.print(player, "Teleportando para o spawn da cidade em ${seconds} segundos. Não se mova...")
             }
         }
     }
@@ -1121,23 +1121,23 @@ public class TownCommand : CommandExecutor, TabCompleter {
 
         val town = resident.town
         if ( town == null ) {
-            Message.error(player, "You are not a member of a town")
+            Message.error(player, "Você não é membro de uma cidade")
             return
         }
 
         val leader = town.leader
         if ( resident !== leader && !town.officers.contains(resident) ) {
-            Message.error(player, "You are not a town leader or officer")
+            Message.error(player, "Você não é um líder ou oficial da cidade")
             return
         }
 
         val result = Nodes.setTownSpawn(town, player.location)
         
         if ( result == true ) {
-            Message.print(player, "Town spawn set to current location")
+            Message.print(player, "Cidade de spawn definida para o local atual")
         }
         else {
-            Message.error(player,"Spawn location must be within town's home territory")
+            Message.error(player,"O local de spawn deve ser dentro do território da cidade")
         }
     }
     /**
@@ -1154,7 +1154,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
             return
         }
 
-        Message.print(player,"${ChatColor.BOLD}Town - Population")
+        Message.print(player,"${ChatColor.BOLD}Cidade - População")
         val townsList = ArrayList(Nodes.towns.values)
         townsList.sortByDescending { it.residents.size }
         townsList.forEach { town ->
@@ -1182,18 +1182,18 @@ public class TownCommand : CommandExecutor, TabCompleter {
         var town: Town? = null
         if ( args.size == 1 ) {
             if ( resident.town == null ) {
-                Message.error(player, "You do not belong to a town")
+                Message.error(player, "Você não pertence a uma cidade")
                 return
             }
             town = resident.town
         } else if ( args.size == 2 ) {
             if (!Nodes.towns.containsKey(args[1])) {
-                Message.error(player, "That town does not exist")
+                Message.error(player, "Essa cidade não existe")
                 return
             }
             town = Nodes.getTownFromName(args[1])
         } else {
-            Message.error(player, "Usage: /town info [town]")
+            Message.error(player, "Usa: /town info [town]")
             return
         }
 
@@ -1219,18 +1219,18 @@ public class TownCommand : CommandExecutor, TabCompleter {
         var town: Town? = null
         if ( args.size == 1 ) {
             if ( resident.town == null ) {
-                Message.error(player, "You do not belong to a town")
+                Message.error(player, "Você não pertence a uma cidade")
                 return
             }
             town = resident.town
         } else if ( args.size == 2 ) {
             if ( !Nodes.towns.containsKey(args[1]) ) {
-                Message.error(player, "That town does not exist")
+                Message.error(player, "Essa cidade não existe")
                 return
             }
             town = Nodes.getTownFromName(args[1])
         } else {
-            Message.error(player, "Usage: /town online [town]")
+            Message.error(player, "Use: /town online [town]")
             return
         }
 
@@ -1240,7 +1240,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
 
         val numPlayersOnline = town.playersOnline.size
         val playersOnline = town.playersOnline.map({p -> p.name}).joinToString(", ")
-        Message.print(player, "Players online in town ${town.name} [${numPlayersOnline}]: ${ChatColor.WHITE}${playersOnline}")
+        Message.print(player, "Jogadores online na cidade ${town.name} [${numPlayersOnline}]: ${ChatColor.WHITE}${playersOnline}")
     }
 
     /**
@@ -1253,7 +1253,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
         }
 
         if ( args.size < 4 ) {
-            Message.print(player, "Usage: ${ChatColor.WHITE}/town color [r] [g] [b]")
+            Message.print(player, "Use: ${ChatColor.WHITE}/town color [r] [g] [b]")
             return
         }
 
@@ -1270,7 +1270,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
 
         val leader = town.leader
         if ( resident !== leader ) {
-            Message.error(player,"Only town leaders can do this")
+            Message.error(player,"Somente os líderes da cidade podem fazer isso")
             return
         }
 
@@ -1281,10 +1281,10 @@ public class TownCommand : CommandExecutor, TabCompleter {
             val b = args[3].toInt().coerceIn(0, 255)
             
             Nodes.setTownColor(town, r, g, b)
-            Message.print(player, "Town color set: ${ChatColor.WHITE}${r} ${g} ${b}")
+            Message.print(player, "Conjunto de cores da cidade: ${ChatColor.WHITE}${r} ${g} ${b}")
         }
         catch (e: NumberFormatException) {
-            Message.error(player, "Invalid color (must be [r] [g] [b] in range 0-255)")
+            Message.error(player, "Cor inválida (deve ser [r] [g] [b] no intervalo de 0-255)")
         }
         
     }
@@ -1302,12 +1302,12 @@ public class TownCommand : CommandExecutor, TabCompleter {
         val resident = Nodes.getResident(player)
         val town = resident?.town
         if ( town == null ) {
-            Message.error(player, "Cannot claim without being in a town")
+            Message.error(player, "Não é possível reivindicar sem estar em uma cidade")
             return
         }
         
         if ( resident !== town.leader && !town.officers.contains(resident) ) {
-            Message.error(player, "You are not a town leader or officer")
+            Message.error(player, "Você não é um líder ou oficial da cidade")
             return
         }
 
@@ -1315,19 +1315,19 @@ public class TownCommand : CommandExecutor, TabCompleter {
         val loc = player.getLocation()
         val territory = Nodes.getTerritoryFromBlock(loc.x.toInt(), loc.z.toInt())
         if ( territory == null ) {
-            Message.error(player, "This chunk has no territory")
+            Message.error(player, "Este chunk não tem território")
             return
         }
         
         val result = Nodes.claimTerritory(town, territory)
         if ( result.isSuccess ) {
-            Message.print(player, "Territory(id=${territory.id}) claimed")
+            Message.print(player, "Território(id=${territory.id}) reivindicado")
         }
         else {
             when ( result.exceptionOrNull() ) {
-                ErrorTooManyClaims -> Message.error(player, "Not enough claim power")
-                ErrorTerritoryNotConnected -> Message.error(player, "Territory must neighbor existing claims")
-                ErrorTerritoryHasClaim -> Message.error(player, "Territory is already claimed by a town")
+                ErrorTooManyClaims -> Message.error(player, "Não há poder de reivindicação suficiente")
+                ErrorTerritoryNotConnected -> Message.error(player, "O território deve ser vizinho das reivindicações existentes")
+                ErrorTerritoryHasClaim -> Message.error(player, "Território já é reivindicado por uma cidade")
             }
         }
     }
@@ -1345,12 +1345,12 @@ public class TownCommand : CommandExecutor, TabCompleter {
         val resident = Nodes.getResident(player)
         val town = resident?.town
         if ( town == null ) {
-            Message.error(player, "You do not belong to a town")
+            Message.error(player, "Você não pertence a uma cidade")
             return
         }
         
         if ( resident !== town.leader && !town.officers.contains(resident) ) {
-            Message.error(player, "You are not a town leader or officer")
+            Message.error(player, "Você não é um líder ou oficial da cidade")
             return
         }
         
@@ -1358,18 +1358,18 @@ public class TownCommand : CommandExecutor, TabCompleter {
         val loc = player.getLocation()
         val territory = Nodes.getTerritoryFromBlock(loc.x.toInt(), loc.z.toInt())
         if ( territory == null ) {
-            Message.error(player, "This chunk has no territory")
+            Message.error(player, "Este chunk não tem território")
             return
         }
         
         val result = Nodes.unclaimTerritory(town, territory)
         if ( result.isSuccess ) {
-            Message.print(player, "Territory(id=${territory.id}) unclaimed, claim power used will regenerate over time")
+            Message.print(player, "Território(id=${territory.id}) não reivindicado, o poder de reivindicação usado será regenerado ao longo do tempo")
         }
         else {
             when ( result.exceptionOrNull() ) {
-                ErrorTerritoryNotInTown -> Message.error(player, "Territory not owned by town")
-                ErrorTerritoryIsTownHome -> Message.error(player, "Cannot unclaim home territory")
+                ErrorTerritoryNotInTown -> Message.error(player, "Território não pertencente à cidade")
+                ErrorTerritoryIsTownHome -> Message.error(player, "Não é possível cancelar a reivindicação do território de origem")
             }
         }
     }
@@ -1388,7 +1388,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
         val resident = Nodes.getResident(player)
         val town = resident?.town
         if ( town == null ) {
-            Message.error(player, "You do not belong to a town")
+            Message.error(player, "Você não pertence a uma cidade")
             return
         }
 
@@ -1411,7 +1411,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
             player.openInventory(Nodes.getTownIncomeInventory(town))
         }
         else {
-            Message.error(player, "You do not have permissions to view town income")
+            Message.error(player, "Você não tem permissão para visualizar a renda da cidade")
         }
     }
 
@@ -1435,59 +1435,59 @@ public class TownCommand : CommandExecutor, TabCompleter {
         // reset prefix
         if ( args.size == 1 ) {            
             // print usage
-            Message.error(player, "Usage: \"/town prefix [name]\" to set your prefix")
-            Message.error(player, "Usage: \"/town prefix remove\" to remove your prefix")
-            Message.error(player, "Usage: \"/town prefix [player] [name]\" to set a player's prefix")
-            Message.error(player, "Usage: \"/town prefix [player] remove\" to remove a player's prefix")
+            Message.error(player, "Usa: \"/town prefix [name]\" para definir seu prefixo")
+            Message.error(player, "Usa: \"/town prefix remove\" para remover seu prefixo")
+            Message.error(player, "Usa: \"/town prefix [player] [name]\" para definir o prefixo de um jogador")
+            Message.error(player, "Usa: \"/town prefix [player] remove\" para remover o prefixo de um jogador")
         }
         // setting personal prefix
         else if ( args.size == 2 ) {
             val prefix = args[1]
             if ( prefix.lowercase() == "remove" ) {
                 Nodes.setResidentPrefix(resident, "")
-                Message.print(player, "Removed your prefix.")
+                Message.print(player, "Seu prefixo foi removido.")
             }
             else {
                 Nodes.setResidentPrefix(resident, args[1])
-                Message.print(player, "Your prefix set to: ${args[1]}")
+                Message.print(player, "Seu prefixo definido para: ${args[1]}")
             }
         }
         // setting a player's prefix in town
         else if ( args.size > 2 ) {
             val town = resident.town
             if ( town == null ) {
-                Message.error(player, "You are not a member of a town")
+                Message.error(player, "Você não é membro de uma cidade")
                 return
             }
 
             // check if player is leader or officer
             val leader = town.leader
             if ( resident !== leader && !town.officers.contains(resident) ) {
-                Message.error(player, "Only leaders and officers can set other player's prefix/suffix")
+                Message.error(player, "Somente líderes e oficiais podem definir o prefixo/sufixo de outros jogadores")
                 return
             }
 
             // get other resident
             val target = Nodes.getResidentFromName(args[1])
             if ( target === null ) {
-                Message.error(player, "Player not found")
+                Message.error(player, "Jogador não encontrado")
                 return
             }
 
             val targetTown = target.town
             if ( targetTown !== town ) {
-                Message.error(player, "Player is not in this town")
+                Message.error(player, "O jogador não está nesta cidade")
                 return
             }
 
             val prefix = args[2]
             if ( prefix.lowercase() == "remove" ) {
                 Nodes.setResidentPrefix(target, "")
-                Message.print(player, "Removed ${target.name} prefix.")
+                Message.print(player, "Prefixo ${target.name} removido.")
             }
             else {
                 Nodes.setResidentPrefix(target, args[2])
-                Message.print(player, "${target.name} prefix set to: ${args[2]}")
+                Message.print(player, "${target.name} prefixo definido para: ${args[2]}")
             }
         }
     }
@@ -1512,48 +1512,48 @@ public class TownCommand : CommandExecutor, TabCompleter {
         // reset prefix
         if ( args.size == 1 ) {
             // print usage
-            Message.error(player, "Usage: \"/town suffix [name]\" to set your suffix")
-            Message.error(player, "Usage: \"/town suffix remove\" to remove your suffix")
-            Message.error(player, "Usage: \"/town suffix [player] [name]\" to set a player's suffix")
-            Message.error(player, "Usage: \"/town suffix [player] remove\" to remove a player's suffix")
+            Message.error(player, "Usa: \"/town suffix [name]\" para definir seu sufixo")
+            Message.error(player, "Usa: \"/town suffix remove\" para remover seu sufixo")
+            Message.error(player, "Usa: \"/town suffix [player] [name]\" para definir o sufixo de um jogador")
+            Message.error(player, "Usa: \"/town suffix [player] remove\" para remover o sufixo de um jogador")
         }
         // setting personal prefix
         else if ( args.size == 2 ) {
             val prefix = args[1]
             if ( prefix.lowercase() == "remove" ) {
                 Nodes.setResidentSuffix(resident, "")
-                Message.print(player, "Removed your suffix.")
+                Message.print(player, "Seu sufixo foi removido.")
             }
             else {
                 Nodes.setResidentSuffix(resident, args[1])
-                Message.print(player, "Your suffix set to: ${args[1]}")
+                Message.print(player, "Seu sufixo definido para: ${args[1]}")
             }
         }
         // setting a player's prefix in town
         else if ( args.size > 2 ) {
             val town = resident.town
             if ( town == null ) {
-                Message.error(player, "You are not a member of a town")
+                Message.error(player, "Você não é membro de uma cidade")
                 return
             }
 
             // check if player is leader or officer
             val leader = town.leader
             if ( resident !== leader && !town.officers.contains(resident) ) {
-                Message.error(player, "Only leaders and officers can set other player's prefix/suffix")
+                Message.error(player, "Somente líderes e oficiais podem definir o prefixo/sufixo de outros jogadores")
                 return
             }
 
             // get other resident
             val target = Nodes.getResidentFromName(args[1])
             if ( target === null ) {
-                Message.error(player, "Player not found")
+                Message.error(player, "Jogador não encontrado")
                 return
             }
 
             val targetTown = target.town
             if ( targetTown !== town ) {
-                Message.error(player, "Player is not in this town")
+                Message.error(player, "O jogador não está nesta cidade")
                 return
             }
 
@@ -1564,7 +1564,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
             }
             else {
                 Nodes.setResidentSuffix(target, args[2])
-                Message.print(player, "${target.name} suffix set to: ${args[2]}")
+                Message.print(player, "${target.name} sufixo definido para: ${args[2]}")
             }
         }
     }
@@ -1584,39 +1584,39 @@ public class TownCommand : CommandExecutor, TabCompleter {
         }
 
         if ( args.size == 1 ) {
-            Message.print(player, "Usage: /n rename [new_name]")
+            Message.print(player, "Usa: /n rename [new_name]")
             return
         }
 
         val town = resident.town
         if ( town == null ) {
-            Message.error(player, "You do not belong to a town")
+            Message.error(player, "Você não pertence a uma cidade")
             return
         }
 
         if ( resident != town.leader ) {
-            Message.error(player, "Only town leaders can do this")
+            Message.error(player, "Somente os líderes da cidade podem fazer isso")
             return
         }
 
         val name = args[1]
         if ( !stringInputIsValid(name) ) {
-            Message.error(player, "Invalid town name")
+            Message.error(player, "Nome da cidade inválido")
             return
         }
 
         if ( town.name.lowercase() == args[1].lowercase() ) {
-            Message.error(player, "Your town is already named ${town.name}")
+            Message.error(player, "Sua cidade já tem nome ${town.name}")
             return
         }
 
         if ( Nodes.towns.containsKey(args[1]) ) {
-            Message.error(player, "There is already a town with this name")
+            Message.error(player, "Já existe uma cidade com este nome")
             return
         }
 
         Nodes.renameTown(town,name)
-        Message.print(player, "Town renamed to ${town.name}!")
+        Message.print(player, "Cidade renomeada para ${town.name}!")
     }
 
     /**
@@ -1642,7 +1642,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
         val sizeY = 8
         val sizeX = 10
 
-        Message.print(player, "\n${ChatColor.WHITE}--------------- Territory Map ---------------")
+        Message.print(player, "\n${ChatColor.WHITE}--------------- Mapa do Território ---------------")
         for ( (i, y) in (sizeY downTo -sizeY).withIndex() ) {
             val renderedLine = WorldMap.renderLine(resident, coord, coord.z - y, coord.x - sizeX, coord.x + sizeX)
             Message.print(player, MAP_STR_BEGIN + renderedLine + MAP_STR_END[i])
@@ -1671,21 +1671,21 @@ public class TownCommand : CommandExecutor, TabCompleter {
             val size = try {
                 Math.min(5, Math.max(3, args[1].toInt()))
             } catch (e: NumberFormatException) {
-                Message.error(player, "Invalid minimap size: ${args[1]}, must be number in range 3-5. Using default 5")
+                Message.error(player, "Tamanho do minimap inválido: ${args[1]}, deve ser um número no intervalo de 3-5. Usando o padrão 5")
                 5
             }
             resident.createMinimap(player, size)
-            Message.print(player, "Minimap enabled (size = ${size})")
+            Message.print(player, "Minimap habilitada (size = ${size})")
         }
         else { // toggle minimap
             if ( resident.minimap != null ) {
                 resident.destroyMinimap()
-                Message.print(player, "Minimap disabled")
+                Message.print(player, "Minimap desabilitada")
             }
             else {
                 val size = 5
                 resident.createMinimap(player, size)
-                Message.print(player, "Minimap enabled (size = ${size})")
+                Message.print(player, "Minimap habilitada (size = ${size})")
             }
         }
     }
@@ -1709,7 +1709,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
 
         val town = resident.town
         if ( town == null ) {
-            Message.error(player, "You do not belong to a town")
+            Message.error(player, "Você não pertence a uma cidade")
             return
         }
 
@@ -1723,7 +1723,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
 
             // print usage for leader, officers
             if ( resident === town.leader || town.officers.contains(resident) ) {
-                Message.error(player, "Usage: /town permissions [type] [group] [allow/deny]")
+                Message.error(player, "Usa: /town permissions [type] [group] [allow/deny]")
                 Message.error(player, "[type]: build, destroy, interact, chests, items, income")
                 Message.error(player, "[group]: town, nation, ally, outsider, trusted")
                 Message.error(player, "[allow/deny]: either \"allow\" or \"deny\"")
@@ -1733,7 +1733,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
         }
 
         if ( resident !== town.leader && !town.officers.contains(resident) ) {
-            Message.error(player, "Only the town leader or officers can do this")
+            Message.error(player, "Somente o líder da cidade ou os oficiais podem fazer isso")
             return
         }
 
@@ -1746,7 +1746,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
             "items" -> TownPermissions.USE_ITEMS
             "income" -> TownPermissions.INCOME
             else -> { 
-                Message.error(player, "Invalid permissions type ${args[1]}. Valid options: build, destroy, interact, items, income")
+                Message.error(player, "Tipo de permissão inválido ${args[1]}. Opções válidas: build, destroy, interact, items, income")
                 return
             }
         }
@@ -1758,7 +1758,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
             "outsider" -> PermissionsGroup.OUTSIDER
             "trusted" -> PermissionsGroup.TRUSTED
             else -> { 
-                Message.error(player, "Invalid permissions group ${args[2]}. Valid options: town, nation, ally, outsider, trusted")
+                Message.error(player, "Grupo de permissões inválidas ${args[2]}. Opções válidas: town, nation, ally, outsider, trusted")
                 return
             }
         }
@@ -1772,14 +1772,14 @@ public class TownCommand : CommandExecutor, TabCompleter {
             "false" -> { false }
             
             else -> { 
-                Message.error(player, "Invalid permissions flag ${args[3]}. Valid options: allow, deny")
+                Message.error(player, "Sinalizador de permissões inválidas ${args[3]}. Opções válidas: allow, deny")
                 return
             }
         }
 
         Nodes.setTownPermissions(town, permissions, group, flag)
 
-        Message.print(player, "Set permissions for ${town.name}: ${permissions} ${group} ${flag}")
+        Message.print(player, "Definir permissões para ${town.name}: ${permissions} ${group} ${flag}")
     }
 
     /**
@@ -1801,13 +1801,13 @@ public class TownCommand : CommandExecutor, TabCompleter {
 
         val town = resident.town
         if ( town == null ) {
-            Message.error(player, "You are not a member of a town")
+            Message.error(player, "Você não é membro de uma cidade")
             return
         }
         
         if ( args.size > 1 ) {
             if ( args[1].lowercase() == "show" ) {
-                Message.print(player, "Protected chests:")
+                Message.print(player, "Baús protegidos:")
                 // print protected chests
                 for ( block in town.protectedBlocks ) {
                     Message.print(player, "${ChatColor.WHITE}${block.type}: x: ${block.x}, y: ${block.y}, z: ${block.z}")
@@ -1816,8 +1816,8 @@ public class TownCommand : CommandExecutor, TabCompleter {
                 Nodes.showProtectedChests(town, resident)
             }
             else {
-                Message.error(player, "Usage: \"/t protect\" to toggle protecting chests")
-                Message.error(player, "Usage: \"/t protect show\" to show protected chests")
+                Message.error(player, "Usa: \"/t protect\" para alternar a proteção dos baús")
+                Message.error(player, "Usa: \"/t protect show\" para mostrar baús protegidos")
             }
             return
         }
@@ -1825,18 +1825,18 @@ public class TownCommand : CommandExecutor, TabCompleter {
         // check if player is town leader or officer
         val leader = town.leader
         if ( resident !== leader && !town.officers.contains(resident) ) {
-            Message.error(player, "Only leaders and officers can protect chests")
+            Message.error(player, "Somente líderes e oficiais podem proteger baús")
             return
         }
 
         if ( resident.isProtectingChests ) {
             Nodes.stopProtectingChests(resident)
-            Message.print(player, "${ChatColor.DARK_AQUA}Stopped protecting chests.")
+            Message.print(player, "${ChatColor.DARK_AQUA}Parou de proteger os baús.")
         }
         else {
             Nodes.startProtectingChests(resident)
             player.playSound(player.location, NODES_SOUND_CHEST_PROTECT, 1.0f, 1.0f)
-            Message.print(player, "Click on a chest to protect or unprotect it. Use \"/t protect\" again to stop protecting, or click a non-chest block to stop.")
+            Message.print(player, "Clique em um baú para protegê-lo ou desprotegê-lo. Use \"/t protect\" novamente para parar de proteger, ou clique em um bloco que não seja um baú para parar.")
         }
     }
 
@@ -1849,7 +1849,7 @@ public class TownCommand : CommandExecutor, TabCompleter {
      */
     private fun trustPlayer(player: Player?, args: Array<String>, trust: Boolean) {
         if ( player == null || args.size < 2 ) {
-            Message.error(player, "Usage: /t trust/untrust [player]")
+            Message.error(player, "Usa: /t trust/untrust [player]")
             return
         }
 
@@ -1860,38 +1860,38 @@ public class TownCommand : CommandExecutor, TabCompleter {
 
         val town = resident.town
         if ( town == null ) {
-            Message.error(player, "You are not a member of a town")
+            Message.error(player, "Você não é membro de uma cidade")
             return
         }
 
         // check if player is leader or officer
         val leader = town.leader
         if ( resident !== leader && !town.officers.contains(resident) ) {
-            Message.error(player, "Only leaders and officers can trust/untrust players")
+            Message.error(player, "Somente líderes e oficiais podem trust/untrust dos jogadores")
             return
         }
 
         // get other resident
         val target = Nodes.getResidentFromName(args[1])
         if ( target == null ) {
-            Message.error(player, "Player not found")
+            Message.error(player, "Jogador não encontrado")
             return
         }
 
         val targetTown = target.town
         if ( targetTown !== town ) {
-            Message.error(player, "Player is not in this town")
+            Message.error(player, "O jogador não está nesta cidade")
             return
         }
         
         // set player trust
         if ( trust ) {
             Nodes.setResidentTrust(target, true)
-            Message.print(player, "${target.name} is now marked as trusted")
+            Message.print(player, "${target.name} agora está marcado como confiável")
         }
         else {
             Nodes.setResidentTrust(target, false)
-            Message.print(player, "${ChatColor.DARK_AQUA}${target.name} is marked as untrusted")
+            Message.print(player, "${ChatColor.DARK_AQUA}${target.name} está marcado como não confiável")
         }
 
     }
@@ -1913,29 +1913,29 @@ public class TownCommand : CommandExecutor, TabCompleter {
 
         val town = resident.town
         if ( town == null ) {
-            Message.error(player, "You are not a member of a town")
+            Message.error(player, "Você não é membro de uma cidade")
             return
         }
 
         // check if player is leader or officer
         val leader = town.leader
         if ( resident !== leader && !town.officers.contains(resident) ) {
-            Message.error(player, "Only leaders and officers can move the town's home capital territory")
+            Message.error(player, "Somente líderes e oficiais podem mover o território da capital da cidade")
             return
         }
 
         // check if territory belongs to town and isnt home already
         val territory = Nodes.getTerritoryFromPlayer(player)
         if ( territory == null ) {
-            Message.error(player, "This region has no territory")
+            Message.error(player, "Esta região não tem território")
             return
         }
         if ( town !== territory.town ) {
-            Message.error(player, "This is not your territory")
+            Message.error(player, "Este não é seu território")
             return
         }
         if ( town.home == territory.id ) {
-            Message.error(player, "This is already your home territory")
+            Message.error(player, "Este já é seu território natal")
             return
         }
         if ( town.moveHomeCooldown > 0 ) {
@@ -1949,13 +1949,13 @@ public class TownCommand : CommandExecutor, TabCompleter {
                 "0hr 0min"
             }
 
-            Message.error(player, "You cannot move the town's home territory for: ${remainingTimeString} ")
+            Message.error(player, "Você não pode mover o território da cidade por: ${remainingTimeString} ")
             return
         }
 
         // move home territory
         Nodes.setTownHomeTerritory(town, territory)
-        Message.print(player, "You have moved the town's home territory to id = ${territory.id} (do not forget to update /t setspawn)")
+        Message.print(player, "Você moveu o território da cidade para id = ${territory.id} (não se esqueça de atualizar /t setspawn)")
     }
 
     /**
@@ -1968,12 +1968,12 @@ public class TownCommand : CommandExecutor, TabCompleter {
         }
 
         if ( Config.annexDisabled ) {
-            Message.error(player, "Annexing disabled")
+            Message.error(player, "Anexando desativado")
             return
         }
 
         if ( !Nodes.war.enabled || !Nodes.war.canAnnexTerritories ) {
-            Message.error(player, "You can only annex territories during war")
+            Message.error(player, "Você só pode anexar territórios durante a guerra")
             return
         }
 
@@ -1984,71 +1984,71 @@ public class TownCommand : CommandExecutor, TabCompleter {
 
         val town = resident.town
         if ( town == null ) {
-            Message.error(player, "You are not a member of a town")
+            Message.error(player, "Você não é membro de uma cidade")
             return
         }
 
         // check if player is leader or officer
         val leader = town.leader
         if ( resident !== leader && !town.officers.contains(resident) ) {
-            Message.error(player, "Only leaders and officers can annex territories")
+            Message.error(player, "Somente líderes e oficiais podem anexar territórios")
             return
         }
 
         // check if territory belongs to town and isnt home already
         val territory = Nodes.getTerritoryFromPlayer(player)
         if ( territory == null ) {
-            Message.error(player, "This region has no territory")
+            Message.error(player, "Esta região não tem território")
             return
         }
 
         val territoryTown = territory.town
         if ( territoryTown === null ) {
-            Message.error(player, "There is no town here")
+            Message.error(player, "Não há cidade aqui")
             return
         }
         
         // check blacklist
         if ( Config.warUseBlacklist && Config.warBlacklist.contains(territoryTown.uuid) ) {
-            Message.error(player, "Cannot annex this town (blacklisted)")
+            Message.error(player, "Não é possível anexar esta cidade (blacklisted)")
             return
         }
         if ( Config.useAnnexBlacklist && Config.annexBlacklist.contains(territoryTown.uuid) ) {
-            Message.error(player, "Cannot annex this town (blacklisted)")
+            Message.error(player, "Não é possível anexar esta cidade (blacklisted)")
             return
         }
 
         // check whitelist
         if ( Config.warUseWhitelist ) {
             if ( !Config.warWhitelist.contains(territoryTown.uuid) ) {
-                Message.error(player, "Cannot annex this town (not whitelisted)")
+                Message.error(player, "Não é possível anexar esta cidade (not whitelisted)")
                 return
             }
             else if ( Config.onlyWhitelistCanAnnex && !Config.warWhitelist.contains(town.uuid) ) {
-                Message.error(player, "Cannot annex territories because your town is not white listed")
+                Message.error(player, "Não é possível anexar territórios porque sua cidade não está na lista de permissões")
                 return
             }
         }
 
         if ( town === territoryTown ) {
-            Message.error(player, "This already your territory")
+            Message.error(player, "Este já é seu território")
             return
         }
         if ( territory.occupier !== town ) {
-            Message.error(player, "You have not occupied this territory")
+            Message.error(player, "Você não ocupou este território")
             return
         }
         if ( territoryTown.home == territory.id && territoryTown.territories.size > 1 ) {
-            Message.error(player, "You must annex all of this town's other territories before you can annex its home territory")
+            Message.error(player, "Você deve anexar todos os outros territórios desta cidade antes de poder anexar seu território natal")
             return
         }
 
         val result = Nodes.annexTerritory(town, territory)
         if ( result == true ) {
-            Message.print(player, "Annexed territory (id = ${territory.id})")
+            Message.print(player, "Território anexado (id = ${territory.id})")
         }
         else {
-            Message.error(player, "Failed to annex territory")
+            Message.error(player, "Falha ao anexar território")
         }
     }
 
@@ -2083,10 +2083,10 @@ public class TownCommand : CommandExecutor, TabCompleter {
     }
 
     private fun printOutpostHelp(sender: CommandSender) {
-        Message.print(sender, "${ChatColor.BOLD}[Nodes] Town outpost management:")
-        Message.print(sender, "/town outpost list${ChatColor.WHITE}: List town's outposts")
-        Message.print(sender, "/town outpost setspawn${ChatColor.WHITE}: Set town outpost spawn to your current location")
-        Message.print(sender, "Run a command with no args to see usage.")
+        Message.print(sender, "${ChatColor.BOLD}[Nodes] Gestão de postos avançados da cidade:")
+        Message.print(sender, "/town outpost list${ChatColor.WHITE}: Listar postos avançados da cidade")
+        Message.print(sender, "/town outpost setspawn${ChatColor.WHITE}: Defina o spawn do posto avançado da cidade para sua localização atual")
+        Message.print(sender, "Execute um comando sem argumentos para ver o uso.")
     }
     
     /**
@@ -2101,19 +2101,19 @@ public class TownCommand : CommandExecutor, TabCompleter {
 
         val town = resident.town
         if ( town == null ) {
-            Message.error(player, "You are not a member of a town")
+            Message.error(player, "Você não é membro de uma cidade")
             return
         }
 
         if ( town.outposts.size > 0 ) {
-            Message.print(player, "Town outposts:")
+            Message.print(player, "Postos avançados da cidade:")
             for ( (name, outpost) in town.outposts ) {
                 val spawn = outpost.spawn
-                Message.print(player, "- ${name}${ChatColor.WHITE}: Territory (id=${outpost.territory}, Spawn = (${spawn.x}, ${spawn.y}, ${spawn.z})")
+                Message.print(player, "- ${name}${ChatColor.WHITE}: Território (id=${outpost.territory}, Spawn = (${spawn.x}, ${spawn.y}, ${spawn.z})")
             }
         }
         else {
-            Message.error(player, "Town has no outposts")
+            Message.error(player, "A cidade não tem postos avançados")
         }
     }
 
@@ -2129,25 +2129,25 @@ public class TownCommand : CommandExecutor, TabCompleter {
 
         val town = resident.town
         if ( town == null ) {
-            Message.error(player, "You are not a member of a town")
+            Message.error(player, "Você não é membro de uma cidade")
             return
         }
 
         // check if player is leader or officer
         val leader = town.leader
         if ( resident !== leader && !town.officers.contains(resident) ) {
-            Message.error(player, "Only leaders and officers can move an outpost's spawn location")
+            Message.error(player, "Somente líderes e oficiais podem mover o local de spawn de um posto avançado")
             return
         }
 
         // check if territory belongs to town and isnt home already
         val territory = Nodes.getTerritoryFromPlayer(player)
         if ( territory == null ) {
-            Message.error(player, "This region has no territory")
+            Message.error(player, "Esta região não tem território")
             return
         }
         if ( town !== territory.town ) {
-            Message.error(player, "This is not your territory")
+            Message.error(player, "Este não é seu território")
             return
         }
         
@@ -2156,16 +2156,16 @@ public class TownCommand : CommandExecutor, TabCompleter {
             if ( outpost.territory == territory.id ) {
                 val result = Nodes.setOutpostSpawn(town, outpost, player.location)
                 if ( result == true ) {
-                    Message.print(player, "Set outpost \"${outpost.name}\" spawn to current location")
+                    Message.print(player, "Defina o spawn do posto avançado \"${outpost.name}\" para o local atual")
                 }
                 else {
-                    Message.error(player, "Failed to set outpost spawn in current location")
+                    Message.error(player, "Falha ao definir o spawn do posto avançado no local atual")
                 }
                 return
             }
         }
 
         // failed to match, return error
-        Message.error(player, "Your town has no outpost in this location")
+        Message.error(player, "Sua cidade não tem nenhum posto avançado neste local")
     }
 }

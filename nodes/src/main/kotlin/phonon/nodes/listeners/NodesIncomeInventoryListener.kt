@@ -21,12 +21,12 @@ public class NodesIncomeInventoryListener: Listener {
 
         if ( inventoryClicked != null ) {
             // if player clicks to try inserting item into null slot
-            if ( inventoryView.title == "Town Income" && inventoryClicked.getItem(clickSlot) == null ) {
+            if ( inventoryView.title == "Renda da cidade" && inventoryClicked.getItem(clickSlot) == null ) {
                 event.setCancelled(true)
             }
             // if shift click and top view is income, cancel
             // player add item to top inventory
-            else if ( inventoryView.title == "Town Income" && event.isShiftClick() && inventoryView.title != "Town Income" ) {
+            else if ( inventoryView.title == "Renda da cidade" && event.isShiftClick() && inventoryView.title != "Renda da cidade" ) {
                 event.setCancelled(true)
             }
         }
@@ -35,7 +35,7 @@ public class NodesIncomeInventoryListener: Listener {
     @EventHandler
     public fun onInventoryDrag(event: InventoryDragEvent) {
         val inventoryView = event.getView()
-        if ( inventoryView.title == "Town Income" ) {
+        if ( inventoryView.title == "Renda da cidade" ) {
             event.setCancelled(true)
         }
     }
@@ -43,7 +43,7 @@ public class NodesIncomeInventoryListener: Listener {
     @EventHandler
     public fun onInventoryClose(event: InventoryCloseEvent) {
         val inventoryView = event.getView()
-        if ( inventoryView.title == "Town Income" ) {
+        if ( inventoryView.title == "Renda da cidade" ) {
             Nodes.onTownIncomeInventoryClose()
         }
     }

@@ -56,7 +56,7 @@ public class NationCommand : CommandExecutor, TabCompleter {
                 if ( resident != null && resident.nation != null ) {
                     resident.nation!!.printInfo(player)
                 }
-                Message.print(player, "Use \"/nation help\" to view commands")
+                Message.print(player, "Use \"/nation help\" para visualizar comandos")
             }
             return true
         }
@@ -80,7 +80,7 @@ public class NationCommand : CommandExecutor, TabCompleter {
             "online" -> getOnline(player, args)
             "info" -> getInfo(player, args)
             "spawn" -> goToNationTownSpawn(player, args)
-            else -> { Message.error(player, "Invalid command, use /nation help") }
+            else -> { Message.error(player, "Comando inválido, use /nation help") }
         }
 
         return true
@@ -135,13 +135,13 @@ public class NationCommand : CommandExecutor, TabCompleter {
     }
 
     private fun printHelp(sender: CommandSender) {
-        Message.print(sender, "${ChatColor.BOLD}[Nodes] Nation commands:")
-        Message.print(sender, "/nation create${ChatColor.WHITE}: Create nation with name at location")
-        Message.print(sender, "/nation delete${ChatColor.WHITE}: Delete your nation")
-        Message.print(sender, "/nation leave${ChatColor.WHITE}: Leave your nation")
-        Message.print(sender, "/nation invite${ChatColor.WHITE}: Invite a nation to your nation")
-        Message.print(sender, "/nation list${ChatColor.WHITE}: List all nations")
-        Message.print(sender, "/nation color${ChatColor.WHITE}: Set nation color on map")
+        Message.print(sender, "${ChatColor.BOLD}[Nodes] Comandos da nação:")
+        Message.print(sender, "/nation create${ChatColor.WHITE}: Criar nação com nome no local")
+        Message.print(sender, "/nation delete${ChatColor.WHITE}: Apague sua nação")
+        Message.print(sender, "/nation leave${ChatColor.WHITE}: Deixe sua nação")
+        Message.print(sender, "/nation invite${ChatColor.WHITE}: Convide uma nação para sua nação")
+        Message.print(sender, "/nation list${ChatColor.WHITE}: Listar todas as nações")
+        Message.print(sender, "/nation color${ChatColor.WHITE}: Definir cor da nação no mapa")
         return
     }
 
@@ -155,13 +155,13 @@ public class NationCommand : CommandExecutor, TabCompleter {
         }
 
         if ( args.size < 2 ) {
-            Message.print(player, "Usage: ${ChatColor.WHITE}/nation create [name]")
+            Message.print(player, "Usa: ${ChatColor.WHITE}/nation create [name]")
             return
         }
 
         // do not allow during war
         if ( Nodes.war.enabled == true ) {
-            Message.error(player, "Cannot create nations during war")
+            Message.error(player, "Não é possível criar nações durante a guerra")
             return
         }
         
@@ -172,31 +172,31 @@ public class NationCommand : CommandExecutor, TabCompleter {
 
         val town = resident.town
         if ( town == null ) {
-            Message.error(player, "You need a town to form a nation")
+            Message.error(player, "Você precisa de uma cidade para formar uma nação")
             return
         }
 
         // only allow leaders to create nation
         if ( resident !== town.leader ) {
-            Message.error(player, "Only the town leader can form a nation")
+            Message.error(player, "Somente o líder da cidade pode formar uma nação")
             return
         }
 
         val name = args[1]
         if ( !stringInputIsValid(name) ) {
-            Message.error(player, "Invalid nation name")
+            Message.error(player, "Nome de nação inválido")
             return
         }
 
         val result = Nodes.createNation(sanitizeString(name), town, resident)
         if ( result.isSuccess ) {
-            Message.broadcast("${ChatColor.BOLD}Nation ${name} has been formed by ${town.name}")
+            Message.broadcast("${ChatColor.BOLD}A nação ${name} foi formada por ${town.name}")
         }
         else {
             when ( result.exceptionOrNull() ) {
-                ErrorNationExists -> Message.error(player, "Nation \"${name}\" already exists")
-                ErrorTownHasNation -> Message.error(player, "You already belong to a nation")
-                ErrorPlayerHasNation -> Message.error(player, "You already belong to a nation")
+                ErrorNationExists -> Message.error(player, "A nação \"${name}\" já existe")
+                ErrorTownHasNation -> Message.error(player, "Você já pertence a uma nação")
+                ErrorPlayerHasNation -> Message.error(player, "Você já pertence a uma nação")
             }
         }
     }
@@ -218,24 +218,24 @@ public class NationCommand : CommandExecutor, TabCompleter {
 
         val nation = resident.nation
         if ( nation == null ) {
-            Message.error(player,"You do not belong to a nation")
+            Message.error(player,"Você não pertence a uma nação")
             return
         }
 
         val leader = nation.capital.leader
         if ( resident !== leader ) {
-            Message.error(player,"You are not the nation leader")
+            Message.error(player,"Você não é o líder da nação")
             return
         }
 
         // do not allow during war
         if ( Nodes.war.enabled == true ) {
-            Message.error(player, "Cannot delete your nation during war")
+            Message.error(player, "Não é possível excluir sua nação durante a guerra")
             return
         }
         
         Nodes.destroyNation(nation)
-        Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}Nation ${nation.name} has been destroyed")
+        Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}A nação ${nation.name} foi destruída")
     }
 
     /**
@@ -255,30 +255,30 @@ public class NationCommand : CommandExecutor, TabCompleter {
 
         val town = resident.town
         if ( town == null ) {
-            Message.error(player,"You do not belong to a town")
+            Message.error(player,"Você não pertence a uma cidade")
             return
         }
 
         val nation = town.nation
         if ( nation == null ) {
-            Message.error(player,"You do not belong to a nation")
+            Message.error(player,"Você não pertence a uma nação")
             return
         }
 
         if ( town === nation.capital ) {
-            Message.error(player, "The nation's capital cannot leave (use /n delete)")
+            Message.error(player, "A capital do país não pode sair (use /n delete)")
             return
         }
 
         val leader = town.leader
         if ( resident !== leader ) {
-            Message.error(player,"You are not the town leader")
+            Message.error(player,"Você não é o líder da cidade")
             return
         }
 
         // do not allow during war
         if ( Nodes.war.enabled == true && Config.canLeaveNationDuringWar == false ) {
-            Message.error(player, "Cannot leave your nation during war")
+            Message.error(player, "Não pode deixar sua nação durante a guerra")
             return
         }
         
@@ -288,7 +288,7 @@ public class NationCommand : CommandExecutor, TabCompleter {
         for ( r in town.residents ) {
             val p = r.player()
             if ( p != null ) {
-                Message.print(p, "${ChatColor.BOLD}${ChatColor.DARK_RED}Your town has left nation ${ChatColor.WHITE}${nation.name}")
+                Message.print(p, "${ChatColor.BOLD}${ChatColor.DARK_RED}Sua cidade deixou a nação ${ChatColor.WHITE}${nation.name}")
             }
         }
     }
@@ -309,39 +309,39 @@ public class NationCommand : CommandExecutor, TabCompleter {
 
         val nation = resident.nation
         if ( nation == null ) {
-            Message.error(player,"You do not belong to a nation")
+            Message.error(player,"Você não pertence a uma nação")
             return
         }
 
         val leader = nation.capital.leader
         if ( resident !== leader ) {
-            Message.error(player, "Only nation leaders can change the capital town")
+            Message.error(player, "Somente os líderes da nação podem mudar a capital")
             return
         }
 
         if ( args.size < 2 ) {
-            Message.print(player, "Usage: ${ChatColor.WHITE}/nation capital [town]")
+            Message.print(player, "Usa: ${ChatColor.WHITE}/nation capital [town]")
             return
         }
 
         val newCapital = Nodes.getTownFromName(args[1])
         if ( newCapital === null) {
-            Message.error(player, "That town does not exist")
+            Message.error(player, "Essa cidade não existe")
             return
         }
         if ( newCapital.nation !== nation ) {
-            Message.error(player, "That town does not belong to this nation")
+            Message.error(player, "Aquela cidade não pertence a esta nação")
             return
         }
         if ( newCapital === nation.capital ) {
-            Message.error(player, "This town is already the nation capital")
+            Message.error(player, "Esta cidade já é a capital do país")
             return
         }
 
         Nodes.setNationCapital(nation, newCapital)
         
         // broadcast message
-        Message.broadcast("${ChatColor.BOLD}${newCapital.name} is now the capital of ${nation.name}")
+        Message.broadcast("${ChatColor.BOLD}${newCapital.name} é agora a capital de ${nation.name}")
     }
 
     /**
@@ -360,44 +360,44 @@ public class NationCommand : CommandExecutor, TabCompleter {
 
         val nation = resident.nation
         if ( nation == null ) {
-            Message.error(player,"You do not belong to a nation")
+            Message.error(player,"Você não pertence a uma nação")
             return
         }
 
         val leader = nation.capital.leader
         if ( resident !== leader ) {
-            Message.error(player, "Only nation leaders can invite new towns")
+            Message.error(player, "Somente os líderes da nação podem convidar novas cidades")
             return
         }
 
         if ( args.size < 2 ) {
-            Message.print(player, "Usage: ${ChatColor.WHITE}/nation invite [town]")
+            Message.print(player, "Usa: ${ChatColor.WHITE}/nation invite [town]")
             return
         }
 
         val inviteeTown = Nodes.getTownFromName(args[1])
         if ( inviteeTown == null) {
-            Message.error(player, "That town does not exist")
+            Message.error(player, "Essa cidade não existe")
             return
         }
         if ( inviteeTown.nation != null ) {
-            Message.error(player, "That town already belongs to another nation")
+            Message.error(player, "Aquela cidade já pertence a outra nação")
             return
         }
 
         val inviteeResident = inviteeTown.leader
         if ( inviteeResident == null ) {
-            Message.error(player, "That town has no leader (?)")
+            Message.error(player, "Aquela cidade não tem líder (?)")
             return
         }
         val invitee: Player? = Bukkit.getPlayer(inviteeResident?.name)
         if ( invitee == null) {
-            Message.error(player, "That town's leader is not online")
+            Message.error(player, "O líder daquela cidade não está online")
             return
         }
 
-        Message.print(player, "${inviteeTown.name} has been invited to your nation.")
-        Message.print(invitee, "Your town has been invited to join the nation of ${nation.name} by ${player.name}. \nType \"/n accept\" to agree or \"/n reject\" to refuse the offer.")
+        Message.print(player, "${inviteeTown.name} foi convidado para sua nação.")
+        Message.print(invitee, "Sua cidade foi convidada a se juntar à nação de ${nation.name} por ${player.name}. \nDigite \"/n accept\" para concordar ou \"/n reject\" para recusar a oferta.")
         inviteeResident.invitingNation = nation
         inviteeResident.invitingTown = inviteeTown
         inviteeResident.invitingPlayer = player
@@ -406,7 +406,7 @@ public class NationCommand : CommandExecutor, TabCompleter {
                 Bukkit.getScheduler().runTask(Nodes.plugin!!, object: Runnable {
                     override fun run() {
                         if ( inviteeResident.invitingPlayer == player ) {
-                            Message.print(player, "${invitee.name} didn't respond to your nation invitation!")
+                            Message.print(player, "${invitee.name} não respondeu ao convite da sua nação!")
                             inviteeResident.invitingNation = null
                             inviteeResident.invitingTown = null
                             inviteeResident.invitingPlayer = null
@@ -429,17 +429,17 @@ public class NationCommand : CommandExecutor, TabCompleter {
         }
 
         if ( resident.town != resident.invitingTown ) {
-            Message.error(player, "Invite invalid")
+            Message.error(player, "Convite inválido")
             return
         }
 
         if ( resident.invitingNation == null ) {
-            Message.error(player,"You have not been invited to any nation")
+            Message.error(player,"Você não foi convidado para nenhuma nação")
             return
         }
 
-        Message.print(player,"${resident.town?.name} is now a jurisdiction of ${resident.invitingNation?.name}!")
-        Message.print(resident.invitingPlayer, "${resident.town?.name} has accepted your authority!")
+        Message.print(player,"${resident.town?.name} é agora uma jurisdição de ${resident.invitingNation?.name}!")
+        Message.print(resident.invitingPlayer, "${resident.town?.name} aceitou sua autoridade!")
 
         Nodes.addTownToNation(resident.invitingNation!!,resident.town!!)
         resident.invitingNation = null
@@ -459,12 +459,12 @@ public class NationCommand : CommandExecutor, TabCompleter {
         }
 
         if ( resident.invitingNation == null ) {
-            Message.error(player,"You have not been invited to any nation")
+            Message.error(player,"Você não foi convidado para nenhuma nação")
             return
         }
 
-        Message.print(player,"You have rejected the invitation to ${resident.invitingNation?.name}!")
-        Message.print(resident.invitingPlayer, "${resident.town?.name} has rejected your authority!")
+        Message.print(player,"Você rejeitou o convite para ${resident.invitingNation?.name}!")
+        Message.print(resident.invitingPlayer, "${resident.town?.name} rejeitou sua autoridade!")
 
         resident.invitingNation = null
         resident.invitingTown = null
@@ -477,7 +477,7 @@ public class NationCommand : CommandExecutor, TabCompleter {
      * View list of all established nations and their towns
      */
     private fun listNations(player: Player?) {
-        Message.print(player, "${ChatColor.BOLD}Nation - Population - Towns")
+        Message.print(player, "${ChatColor.BOLD}Nação - População - Cidades")
         val nationsList = ArrayList(Nodes.nations.values)
         nationsList.sortByDescending { it.residents.size }
         for ( n in nationsList ) {
@@ -505,7 +505,7 @@ public class NationCommand : CommandExecutor, TabCompleter {
         }
 
         if ( args.size < 4 ) {
-            Message.print(player, "Usage: ${ChatColor.WHITE}/nation color [r] [g] [b]")
+            Message.print(player, "Usa: ${ChatColor.WHITE}/nation color [r] [g] [b]")
             return
         }
 
@@ -522,7 +522,7 @@ public class NationCommand : CommandExecutor, TabCompleter {
 
         val leader = nation.capital.leader
         if ( resident !== leader ) {
-            Message.error(player,"Only nation leaders can do this")
+            Message.error(player,"Somente os líderes nacionais podem fazer isso")
             return
         }
 
@@ -533,10 +533,10 @@ public class NationCommand : CommandExecutor, TabCompleter {
             val b = args[3].toInt().coerceIn(0, 255)
             
             Nodes.setNationColor(nation, r, g, b)
-            Message.print(player, "Nation color set: ${ChatColor.WHITE}${r} ${g} ${b}")
+            Message.print(player, "Conjunto de cores da nação: ${ChatColor.WHITE}${r} ${g} ${b}")
         }
         catch (e: NumberFormatException) {
-            Message.error(player, "Invalid color (must be [r] [g] [b] in range 0-255)")
+            Message.error(player, "Cor inválida (deve ser [r] [g] [b] no intervalo de 0-255)")
         }
     }
 
@@ -555,39 +555,39 @@ public class NationCommand : CommandExecutor, TabCompleter {
         }
 
         if ( args.size == 1 ) {
-            Message.print(player, "Usage: /n rename [new_name]")
+            Message.print(player, "Usa: /n rename [new_name]")
             return
         }
 
         val nation = resident.nation
         if ( nation == null ) {
-            Message.error(player, "You do not belong to a nation")
+            Message.error(player, "Você não pertence a uma nação")
             return
         }
 
         if ( resident != nation.capital.leader ) {
-            Message.error(player, "Only nation leaders can do this")
+            Message.error(player, "Somente os líderes nacionais podem fazer isso")
             return
         }
 
         val name = args[1]
         if ( !stringInputIsValid(name) ) {
-            Message.error(player, "Invalid nation name")
+            Message.error(player, "Nome de nação inválido")
             return
         }
 
         if ( nation.name.lowercase() == args[1].lowercase() ) {
-            Message.error(player, "Your nation is already named ${nation.name}")
+            Message.error(player, "Sua nação já tem nome ${nation.name}")
             return
         }
 
         if ( Nodes.nations.containsKey(args[1]) ) {
-            Message.error(player, "There is already a nation with this name")
+            Message.error(player, "Já existe uma nação com este nome")
             return
         }
 
         Nodes.renameNation(nation,name)
-        Message.print(player, "Nation renamed to ${nation.name}!")
+        Message.print(player, "Nação renomeada para ${nation.name}!")
     }
 
     /**
@@ -609,18 +609,18 @@ public class NationCommand : CommandExecutor, TabCompleter {
         var nation: Nation? = null
         if ( args.size == 1 ) {
             if ( resident.nation == null ) {
-                Message.error(player, "You do not belong to a nation")
+                Message.error(player, "Você não pertence a uma nação")
                 return
             }
             nation = resident.nation
         } else if ( args.size == 2 ) {
             if ( !Nodes.nations.containsKey(args[1]) ) {
-                Message.error(player, "That nation does not exist")
+                Message.error(player, "Essa nação não existe")
                 return
             }
             nation = Nodes.getNationFromName(args[1])
         } else {
-            Message.error(player, "Usage: /nation online [nation]")
+            Message.error(player, "Usa: /nation online [nation]")
             return
         }
 
@@ -630,7 +630,7 @@ public class NationCommand : CommandExecutor, TabCompleter {
 
         val numPlayersOnline = nation.playersOnline.size
         val playersOnline = nation.playersOnline.map({p -> p.name}).joinToString(", ")
-        Message.print(player, "Players online in nation ${nation.name} [${numPlayersOnline}]: ${ChatColor.WHITE}${playersOnline}")
+        Message.print(player, "Jogadores online na nação ${nation.name} [${numPlayersOnline}]: ${ChatColor.WHITE}${playersOnline}")
     }
 
     /**
@@ -650,18 +650,18 @@ public class NationCommand : CommandExecutor, TabCompleter {
         var nation: Nation? = null
         if ( args.size == 1 ) {
             if ( resident.nation == null ) {
-                Message.error(player, "You do not belong to a nation")
+                Message.error(player, "Você não pertence a uma nação")
                 return
             }
             nation = resident.nation
         } else if ( args.size == 2 ) {
             if ( !Nodes.nations.containsKey(args[1]) ) {
-                Message.error(player, "That nation does not exist")
+                Message.error(player, "Essa nação não existe")
                 return
             }
             nation = Nodes.getNationFromName(args[1])
         } else {
-            Message.error(player, "Usage: /nation info [nation]")
+            Message.error(player, "Usa: /nation info [nation]")
             return
         }
 
@@ -678,12 +678,12 @@ public class NationCommand : CommandExecutor, TabCompleter {
         }
 
         if ( !Config.allowNationTownSpawn ) {
-            Message.error(player, "Server has disabled teleporting to other towns in your nation")
+            Message.error(player, "O servidor desabilitou o teletransporte para outras cidades em sua nação")
             return
         }
 
         if ( args.size < 2 ) {
-            Message.error(player, "Usage: /nation spawn [town]")
+            Message.error(player, "Usa: /nation spawn [town]")
             return
         }
 
@@ -694,37 +694,37 @@ public class NationCommand : CommandExecutor, TabCompleter {
 
         val town = resident.town
         if ( town === null ) {
-            Message.error(player, "You are not a member of a town")
+            Message.error(player, "Você não é membro de uma cidade")
             return
         }
 
         val nation = town.nation
         if ( nation === null ) {
-            Message.error(player, "You are not a member of a nation")
+            Message.error(player, "Você não é membro de uma nação")
             return
         }
 
         val destinationName = args[1]
         val destinationTown = Nodes.getTownFromName(destinationName)
         if ( destinationTown === null ) {
-            Message.error(player, "Destination town does not exist: ${destinationName}")
+            Message.error(player, "A cidade de destino não existe: ${destinationName}")
             return
         }
 
         if ( destinationTown === town ) {
-            Message.error(player, "Destination town is your town, use /town spawn")
+            Message.error(player, "A cidade de destino é sua cidade, use /town spawn")
             return
         }
 
         val destinationNation = destinationTown.nation
         if ( nation !== destinationNation ) {
-            Message.error(player, "Destination town is not in the same nation: ${destinationName}")
+            Message.error(player, "A cidade de destino não está no mesmo país: ${destinationName}")
             return
         }
         
         // already teleporting
         if ( resident.teleportThread !== null ) {
-            Message.error(player, "You are already trying to teleport")
+            Message.error(player, "Você já está tentando se teletransportar")
             return
         }
 
@@ -734,7 +734,7 @@ public class NationCommand : CommandExecutor, TabCompleter {
             for ( (material, amount) in Config.nationTownTeleportCost ) {
                 val items = ItemStack(material)
                 if ( !inventory.containsAtLeast(items, amount) ) {
-                    Message.error(player, "You do not have required payment to teleport: ${Config.nationTownTeleportCostString}")
+                    Message.error(player, "Você não precisa pagar para se teletransportar: ${Config.nationTownTeleportCostString}")
                     return
                 }
             }
@@ -767,7 +767,7 @@ public class NationCommand : CommandExecutor, TabCompleter {
         }, teleportTimerTicks)
 
         if ( teleportTimerTicks > 0 ) {
-            Message.print(player, "Teleporting to ${destinationName} in ${Config.townSpawnTime} seconds. Don't move...")
+            Message.print(player, "Teleportando para ${destinationName} em ${Config.townSpawnTime} segundos. Não se mova...")
         }
     }
 }

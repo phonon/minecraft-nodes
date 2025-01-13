@@ -35,7 +35,7 @@ import org.bukkit.event.player.PlayerBucketEmptyEvent
 import org.bukkit.event.player.PlayerInteractEvent
 import phonon.nodes.Message
 
-val MESSAGE_DISABLED: String = "${ChatColor.DARK_RED}${ChatColor.BOLD}Nodes plugin failed to load: world is disabled..."
+val MESSAGE_DISABLED: String = "${ChatColor.DARK_RED}${ChatColor.BOLD}O plugin Nodes falhou ao carregar: o mundo está desabilitado..."
 
 public class DisabledWorldListener: Listener {
 

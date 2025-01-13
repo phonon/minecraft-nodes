@@ -37,14 +37,15 @@ public class PortPlugin : JavaPlugin() {
         // print load time
         val timeEnd = System.currentTimeMillis()
         val timeLoad = timeEnd - timeStart
-        logger.info("Enabled in ${timeLoad}ms")
+        logger.info("Ativado em ${timeLoad}ms")
 
         // print success message
-        logger.info("now this is epic")
+        logger.info("agora isso é épico")
     }
 
     override fun onDisable() {
         Ports.onDisable()
-        logger.info("wtf i hate xeth now")
+        logger.info("wtf eu odeio o xeth agora")
+        logger.info("e o Matheus tbm")
     }
 }

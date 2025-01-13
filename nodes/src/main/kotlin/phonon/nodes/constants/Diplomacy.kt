@@ -21,12 +21,12 @@ public enum class DiplomaticRelationship {
 }
 
 // constants for setting enemy
-public val ErrorWarAllyOrTruce = Exception("Cannot declare war against ally or truced")
-public val ErrorAlreadyEnemies = Exception("Already enemies")
-public val ErrorAlreadyAllies = Exception("Already allies")
+public val ErrorWarAllyOrTruce = Exception("Não pode declarar guerra contra aliados ou tréguas")
+public val ErrorAlreadyEnemies = Exception("Já inimigos")
+public val ErrorAlreadyAllies = Exception("Já aliados")
 
 // constants for adding/removing ally
-public val ErrorNotAllies = Exception("Not allies")
+public val ErrorNotAllies = Exception("Não aliados")
 
 // constants for adding/remove truce
-public val ErrorAlreadyTruce = Exception("Already truce")
+public val ErrorAlreadyTruce = Exception("Já trégua")

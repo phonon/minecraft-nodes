@@ -1,21 +1,19 @@
 # Minecraft nodes plugin
 ![Nodes map screenshot](docs/src/images/nodes_map_example.jpg)
-Map painting but in block game. Contains server plugin and nodes dynmap viewer/editor extension.
-
-**Documentation:** <https://nodes.soy>  
-**Editor:** <https://editor.nodes.soy/earth.html>  
-**Nodes in action (by Jonathan):** <https://www.youtube.com/watch?v=RVtcc010FpM>
+Pintura de mapa, mas em jogo de blocos. Contém plugin de servidor e extensão de visualizador/editor de mapas dinâmicos nodes.
+**Documento(WIKI):** <https://nodes.soy>  
+**Editor(Exemplo):** <https://editor.nodes.soy/earth.html>  
+**Nodes personalizado em Língua Portuguesa (BR), Creditos de limbo, matheus e XETH**
+**Versão utilizada por Limbo: <https://discord.gg/cvhx3dtvYJ>**
 
 
 
 # Repo structure
 ```
 minecraft-nodes/
- ├─ docs/                 - Documentation source
+ ├─ docs/                 - Documento source
  ├─ dynmap/               - Dynmap editor/viewer
  ├─ nodes/                - Dynmap editor/viewer
- |   └─ lib/              - Libs that had to be split out
- |       └─ block_edit/   - Fast block editing lib
  ├─ ports/                - Nodes ports plugin
  └─ scripts/              - Utility scripts
 ```
@@ -90,11 +88,8 @@ https://github.com/phonon/minecraft-kotlin
 -----------------------------------------------------------
 
 ## 2. Building dynmap viewer/editor
-*See internal folder `dynmap/README.md` for more details*
+*Pegar o arquivo dynmap/bulid.zip e deszipar na pasta dynmap/web na pasta de plugins do seu servidor*
 
-Requirements:
-- node.js
-- Rust
 
 -----------------------------------------------------------
 
@@ -154,3 +149,4 @@ See [LICENSE.md](./LICENSE.md).
 Special thanks to early contributors:
 - **Jonathan**: coding + map painting
 - **Doneions**: coding + testing + lole
+- **MaMatheus08**: Arrumar + traduzir 

@@ -54,12 +54,12 @@ public class UnallyCommand : CommandExecutor, TabCompleter {
 
         val nation = town.nation
         if ( nation !== null && town !== nation.capital ) {
-            Message.error(player, "Only the nation's capital town can offer/accept alliances")
+            Message.error(player, "Somente a capital do país pode offer/accept alianças")
             return true
         }
 
         if ( resident !== town.leader && !town.officers.contains(resident) ) {
-            Message.error(player, "Only the leader and officers can offer/accept alliances")
+            Message.error(player, "Somente o líder e os oficiais podem offer/accept alianças")
             return true
         }
 
@@ -77,11 +77,11 @@ public class UnallyCommand : CommandExecutor, TabCompleter {
     }
 
     private fun printHelp(sender: CommandSender) {
-        Message.print(sender, "[Nodes] Ally commands:")
-        Message.print(sender, "/ally [town]${ChatColor.WHITE}: Offer/accept alliance with town")
-        Message.print(sender, "/ally [nation]${ChatColor.WHITE}: Offer/accept alliance with nation")
-        Message.print(sender, "/unally [town]${ChatColor.WHITE}: Break alliance with town")
-        Message.print(sender, "/unally [nation]${ChatColor.WHITE}: Break alliance with nation")
+        Message.print(sender, "[Nodes] Comandos aliados:")
+        Message.print(sender, "/ally [town]${ChatColor.WHITE}: Offer/accept aliança com a cidade")
+        Message.print(sender, "/ally [nation]${ChatColor.WHITE}: Offer/accept aliança com a nação")
+        Message.print(sender, "/unally [town]${ChatColor.WHITE}: Romper aliança com a cidade")
+        Message.print(sender, "/unally [nation]${ChatColor.WHITE}: Romper aliança com a cidade")
         return
     }
 
@@ -109,13 +109,13 @@ public class UnallyCommand : CommandExecutor, TabCompleter {
             return
         }
         
-        Message.error(player, "Town or nation \"${target}\" does not exist")
+        Message.error(player, "A cidade ou nação \"${target}\" não existe")
     }
 
     // break alliance with other side
     private fun breakAlliance(player: Player, town: Town, other: Town, townNation: Nation?, otherNation: Nation?) {
         if ( town === other ) {
-            Message.error(player, "You cannot make a peace treaty with yourself.")
+            Message.error(player, "Você não pode fazer um tratado de paz consigo mesmo.")
             return
         }
 
@@ -137,11 +137,11 @@ public class UnallyCommand : CommandExecutor, TabCompleter {
                 other.name
             }
             
-            Message.print(player, "${ChatColor.DARK_RED}${ChatColor.BOLD}${thisSide} has ended its alliance with ${otherSide}")
+            Message.print(player, "${ChatColor.DARK_RED}${ChatColor.BOLD}${thisSide} encerrou sua aliança com ${otherSide}")
         }
         else {
             when ( result.exceptionOrNull() ) {
-                ErrorNotAllies -> Message.error(player, "You are not allied with this town or nation")
+                ErrorNotAllies -> Message.error(player, "Você não está aliado a esta cidade ou nação")
             }
         }
     }

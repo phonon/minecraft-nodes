@@ -152,7 +152,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             "runincome" -> Nodes.runIncome()
             "playersonline" -> Nodes.refreshPlayersOnline()
             "debug" -> debugger(sender, args)
-            else -> { Message.error(sender, "Invalid command, use \"/nodesadmin help\"") }
+            else -> { Message.error(sender, "Comando inválido, use \"/nodesadmin help\"") }
         }
 
         return true
@@ -391,21 +391,21 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
     }
 
     private fun printHelp(sender: CommandSender) {
-        Message.print(sender, "[Nodes] Admin commands:")
-        Message.print(sender, "/nodesadmin reload${ChatColor.WHITE}: Reloads modules of plugin")
+        Message.print(sender, "[Nodes] Comandos de administração:")
+        Message.print(sender, "/nodesadmin reload${ChatColor.WHITE}: Recarrega módulos do plugin")
         Message.print(sender, "/nodesadmin war${ChatColor.WHITE}: Enable/disable war")
-        Message.print(sender, "/nodesadmin town${ChatColor.WHITE}: Manage towns (see \"/nodesadmin town help\")")
-        Message.print(sender, "/nodesadmin nation${ChatColor.WHITE}: Manage nations (see \"/nodesadmin nation help\")")
-        Message.print(sender, "/nodesadmin enemy${ChatColor.WHITE}: Make two towns/nations enemies")
-        Message.print(sender, "/nodesadmin peace${ChatColor.WHITE}: Sets peace between two towns/nations")
-        Message.print(sender, "/nodesadmin ally${ChatColor.WHITE}: Sets alliance between two towns/nations")
-        Message.print(sender, "/nodesadmin allyremove${ChatColor.WHITE}: Removes alliance between two towns/nations")
-        Message.print(sender, "/nodesadmin truce${ChatColor.WHITE}: Sets truce between two towns/nations")
-        Message.print(sender, "/nodesadmin truceremove${ChatColor.WHITE}: Removes truce between two towns/nations")
-        Message.print(sender, "/nodesadmin save${ChatColor.WHITE}: Force save world")
-        Message.print(sender, "/nodesadmin load${ChatColor.WHITE}: Force load world")
-        Message.print(sender, "/nodesadmin runincome${ChatColor.WHITE}: Runs income for all towns")
-        Message.print(sender, "/nodesadmin debug${ChatColor.WHITE}: World object debugger")
+        Message.print(sender, "/nodesadmin town${ChatColor.WHITE}: Gerenciar cidades (veja \"/nodesadmin town help\")")
+        Message.print(sender, "/nodesadmin nation${ChatColor.WHITE}: Gerenciar nações (veja \"/nodesadmin nation help\")")
+        Message.print(sender, "/nodesadmin enemy${ChatColor.WHITE}: Faça duas cidades/nações inimigas")
+        Message.print(sender, "/nodesadmin peace${ChatColor.WHITE}: Estabelece a paz entre duas cidades/nações")
+        Message.print(sender, "/nodesadmin ally${ChatColor.WHITE}: Estabelece aliança entre duas cidades/nações")
+        Message.print(sender, "/nodesadmin allyremove${ChatColor.WHITE}: Remove aliança entre duas cidades/nações")
+        Message.print(sender, "/nodesadmin truce${ChatColor.WHITE}: Estabelece trégua entre duas cidades/nações")
+        Message.print(sender, "/nodesadmin truceremove${ChatColor.WHITE}: Remove a trégua entre duas cidades/nações")
+        Message.print(sender, "/nodesadmin save${ChatColor.WHITE}: Força salvar world")
+        Message.print(sender, "/nodesadmin load${ChatColor.WHITE}: Força de carga mundial")
+        Message.print(sender, "/nodesadmin runincome${ChatColor.WHITE}: Gera renda para todas as cidades")
+        Message.print(sender, "/nodesadmin debug${ChatColor.WHITE}: Debugger de objetos do mundo")
         return
     }
 
@@ -416,7 +416,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
     private fun reload(sender: CommandSender, args: Array<String>) {
         // print general war state
         if ( args.size < 2 ) {
-            Message.print(sender, "Reload possibilities: \"/nodesadmin reload [config|managers|resources|territory]\"")
+            Message.print(sender, "Possibilidades de recarga: \"/nodesadmin reload [config|managers|resources|territory]\"")
             return
         }
 
@@ -443,8 +443,8 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         else if ( subcommand == "territory" ) {
             // parse territory ids
             if ( args.size < 3 ) {
-                Message.print(sender, "Usage: \"/nodesadmin reload territory *\"${ChatColor.WHITE}: reloads ALL territories")
-                Message.print(sender, "Usage: \"/nodesadmin reload territory id1 id2 id3 ...\"${ChatColor.WHITE}: reloads specific ids")
+                Message.print(sender, "Usa: \"/nodesadmin reload territory *\"${ChatColor.WHITE}: recarrega TODOS os territórios")
+                Message.print(sender, "Usa: \"/nodesadmin reload territory id1 id2 id3 ...\"${ChatColor.WHITE}: recarrega ids específicos")
                 return
             }
 
@@ -460,12 +460,12 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
                         val id = TerritoryId(args[i].toInt())
                         val terr = Nodes.getTerritoryFromId(id)
                         if ( terr == null ) {
-                            Message.error(sender, "Territory id \"${id}\" does not exist. This can only reload existing territories.")
+                            Message.error(sender, "O id do território \"${id}\" não existe. Isso só pode recarregar territórios existentes.")
                             return
                         }
                         ids.add(id)
                     } catch ( err: Exception ) {
-                        Message.error(sender, "Invalid id: \"${args[i]}\"")
+                        Message.error(sender, "ID inválido: \"${args[i]}\"")
                         return
                     }
                 }
@@ -479,7 +479,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
                 territoryIds = terrIds,
             )
 
-            val terrIdsString = terrIds?.let { ids -> "territories ${ids}" } ?: "all territories"
+            val terrIdsString = terrIds?.let { ids -> "territórios ${ids}" } ?: "todos os territórios"
 
             if ( success ) {
                 Message.print(sender, "[Nodes] reloaded ${terrIdsString}")
@@ -500,7 +500,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         // print general war state
         if ( args.size < 2 ) {
             Nodes.war.printInfo(sender, true)
-            Message.print(sender, "Toggle state: \"/nodesadmin war [enable|disable]\"")
+            Message.print(sender, "Alternar estado: \"/nodesadmin war [enable|disable]\"")
         }
         // war subcommands
         else {
@@ -509,7 +509,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             when ( function ) {
                 "enable" -> {
                     Nodes.enableWar(true, false, true)
-                    Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}Nodes war enabled")
+                    Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}NodesWar/Guerra habilitado")
 
                     // play MENACING wither spawn sound
                     for ( p in Bukkit.getOnlinePlayers() ) {
@@ -520,7 +520,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
                 // cannot annex, cannot attack home territory, can only hit borders
                 "skirmish" -> {
                     Nodes.enableWar(false, true, Config.allowDestructionDuringSkirmish)
-                    Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}Nodes border skirmishes enabled")
+                    Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}Conflitos de fronteira de Nodes habilitadas")
 
                     // play MENACING wither spawn sound
                     for ( p in Bukkit.getOnlinePlayers() ) {
@@ -531,17 +531,17 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
                 "disable" -> {
                     if ( Nodes.war.enabled == true ) {
                         Nodes.disableWar()
-                        Message.broadcast("${ChatColor.BOLD}Nodes war disabled")
+                        Message.broadcast("${ChatColor.BOLD}NodesWar/Guerra desabilitado")
                     }
                     else {
-                        Message.error(sender, "Nodes war already disabled")
+                        Message.error(sender, "NodesWar/Guerra já desabilitados")
                     }
                 }
 
                 // prints config whitelist
                 "whitelist" -> {
                     if ( Config.warUseWhitelist ) {
-                        Message.print(sender, "[War] Town attack whitelist:")
+                        Message.print(sender, "[War/Guerra] Lista de permissões de ataques à cidade:")
                         for ( town in Nodes.towns.values ) {
                             if ( Config.warWhitelist.contains(town.uuid) ) {
                                 Message.print(sender, "${ChatColor.GRAY}- ${town.name}")
@@ -549,14 +549,14 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
                         }
                     }
                     else {
-                        Message.print(sender, "${ChatColor.GRAY}[War] No town whitelist")
+                        Message.print(sender, "${ChatColor.GRAY}[War/Guerra] Nenhuma lista de permissões de cidades")
                     }
                 }
 
                 // print config blacklist
                 "blacklist" -> {
                     if ( Config.warUseBlacklist ) {
-                        Message.print(sender, "[War] Town attack blacklist:")
+                        Message.print(sender, "[War/Guerra] Lista negra de ataques à cidade:")
                         for ( town in Nodes.towns.values ) {
                             if ( Config.warBlacklist.contains(town.uuid) ) {
                                 Message.print(sender, "${ChatColor.GRAY}- ${town.name}")
@@ -564,12 +564,12 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
                         }
                     }
                     else {
-                        Message.print(sender, "${ChatColor.GRAY}[War] No town blacklist")
+                        Message.print(sender, "${ChatColor.GRAY}[War/Guerra] Nenhuma lista negra de cidades")
                     }
                 }
 
                 else -> {
-                    Message.print(sender, "Nodes war usage: \"/nodesadmin war [enable|disable]\"")
+                    Message.print(sender, "War/Guerra: \"/nodesadmin war [enable|disable]\"")
                 }
             }
         }
@@ -596,21 +596,21 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
     }
 
     private fun printResidentHelp(sender: CommandSender) {
-        Message.print(sender, "${ChatColor.BOLD}[Nodes] Admin town management:")
-        Message.print(sender, "/nodesadmin resident towncooldown${ChatColor.WHITE}: Change resident town cooldown")
-        Message.print(sender, "Run a command with no args to see usage.")
+        Message.print(sender, "${ChatColor.BOLD}[War/Guerra] Administração da cidade:")
+        Message.print(sender, "/nodesadmin resident towncooldown${ChatColor.WHITE}: Alterar tempo de espera da cidade residente")
+        Message.print(sender, "Execute um comando sem argumentos para ver o uso.")
     }
 
     private fun setResidentTownCooldown(sender: CommandSender, args: Array<String>) {
         if ( args.size < 4 ) {
-            Message.error(sender, "Usage: /nodesadmin resident towncooldown [player] [number]")
+            Message.error(sender, "Usa: /nodesadmin resident towncooldown [player] [number]")
             return
         }
 
         val residentName = args[2]
         val resident = Nodes.getResidentFromName(residentName)
         if ( resident === null ) {
-            Message.error(sender, "Resident \"${residentName}\" does not exist")
+            Message.error(sender, "O residente \"${residentName}\" não existe")
             return
         }
 
@@ -662,27 +662,27 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
     }
 
     private fun printTownHelp(sender: CommandSender) {
-        Message.print(sender, "${ChatColor.BOLD}[Nodes] Admin town management:")
-        Message.print(sender, "/nodesadmin town create${ChatColor.WHITE}: Create a new town")
-        Message.print(sender, "/nodesadmin town delete${ChatColor.WHITE}: Delete existing town")
-        Message.print(sender, "/nodesadmin town addplayer${ChatColor.WHITE}: Add players to town")
-        Message.print(sender, "/nodesadmin town removeplayer${ChatColor.WHITE}: Remove players from town")
-        Message.print(sender, "/nodesadmin town addterritory${ChatColor.WHITE}: Add territories to town")
-        Message.print(sender, "/nodesadmin town removeterritory${ChatColor.WHITE}: Remove territories from town")
-        Message.print(sender, "/nodesadmin town captureterritory${ChatColor.WHITE}: Add captured territories to town")
-        Message.print(sender, "/nodesadmin town releaseterritory${ChatColor.WHITE}: Release captured territories")
-        Message.print(sender, "/nodesadmin town claimsbonus${ChatColor.WHITE}: Set town bonus claims")
-        Message.print(sender, "/nodesadmin town claimsannex${ChatColor.WHITE}: Set town annexed claims penalty")
-        Message.print(sender, "/nodesadmin town setspawn${ChatColor.WHITE}: Set town's spawn to location")
-        Message.print(sender, "/nodesadmin town spawn${ChatColor.WHITE}: Go to town's spawn")
-        Message.print(sender, "/nodesadmin town addofficer${ChatColor.WHITE}: Add officer to town")
-        Message.print(sender, "/nodesadmin town removeofficer${ChatColor.WHITE}: Remove officer from town")
-        Message.print(sender, "/nodesadmin town leader${ChatColor.WHITE}: Set town leader to player")
-        Message.print(sender, "/nodesadmin town open${ChatColor.WHITE}: Toggle town is open to join")
-        Message.print(sender, "/nodesadmin town income${ChatColor.WHITE}: View a town's income inventory")
-        Message.print(sender, "/nodesadmin town addoutpost${ChatColor.WHITE}: Add an outpost to a town")
-        Message.print(sender, "/nodesadmin town removeoutpost${ChatColor.WHITE}: Remove an outpost from a town")
-        Message.print(sender, "Run a command with no args to see usage.")
+        Message.print(sender, "${ChatColor.BOLD}[Nodes] Administração da cidade:")
+        Message.print(sender, "/nodesadmin town create${ChatColor.WHITE}: Crie uma nova cidade")
+        Message.print(sender, "/nodesadmin town delete${ChatColor.WHITE}: Excluir cidade existente")
+        Message.print(sender, "/nodesadmin town addplayer${ChatColor.WHITE}: Adicionar jogadores à cidade")
+        Message.print(sender, "/nodesadmin town removeplayer${ChatColor.WHITE}: Remover jogadores da cidade")
+        Message.print(sender, "/nodesadmin town addterritory${ChatColor.WHITE}: Adicionar territórios à cidade")
+        Message.print(sender, "/nodesadmin town removeterritory${ChatColor.WHITE}: Remover territórios da cidade")
+        Message.print(sender, "/nodesadmin town captureterritory${ChatColor.WHITE}: Adicionar territórios capturados à cidade")
+        Message.print(sender, "/nodesadmin town releaseterritory${ChatColor.WHITE}: Liberte territórios capturados")
+        Message.print(sender, "/nodesadmin town claimsbonus${ChatColor.WHITE}: Definir reivindicações de bônus da cidade")
+        Message.print(sender, "/nodesadmin town claimsannex${ChatColor.WHITE}: Definir penalidade de reivindicações anexas da cidade")
+        Message.print(sender, "/nodesadmin town setspawn${ChatColor.WHITE}: Defina o local de geração da cidade")
+        Message.print(sender, "/nodesadmin town spawn${ChatColor.WHITE}: Vá para o spawn da cidade")
+        Message.print(sender, "/nodesadmin town addofficer${ChatColor.WHITE}: Adicionar oficial à cidade")
+        Message.print(sender, "/nodesadmin town removeofficer${ChatColor.WHITE}:Remover oficial da cidade")
+        Message.print(sender, "/nodesadmin town leader${ChatColor.WHITE}: Definir líder da cidade para jogador")
+        Message.print(sender, "/nodesadmin town open${ChatColor.WHITE}: A cidade de Toggle está aberta para participar")
+        Message.print(sender, "/nodesadmin town income${ChatColor.WHITE}: Ver o inventário de renda de uma cidade")
+        Message.print(sender, "/nodesadmin town addoutpost${ChatColor.WHITE}: Adicionar um posto avançado a uma cidade")
+        Message.print(sender, "/nodesadmin town removeoutpost${ChatColor.WHITE}: Remover um posto avançado de uma cidade")
+        Message.print(sender, "Execute um comando sem argumentos para ver o uso.")
     }
 
     /**
@@ -693,14 +693,14 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun createTown(sender: CommandSender, args: Array<String>) {
         if ( args.size < 4 ) {
-            Message.error(sender, "Usage: /nodesadmin town create [name] [id1] [id2] ...")
-            Message.error(sender, "Each id is a territory id (first id required)")
+            Message.error(sender, "Usa: /nodesadmin town create [name] [id1] [id2] ...")
+            Message.error(sender, "Cada id é um id de território (primeiro id necessário)")
             return
         }
 
         // get town name
         if ( !stringInputIsValid(args[2]) ) {
-            Message.error(sender, "Invalid town name")
+            Message.error(sender, "Nome da cidade inválido")
             return
         }
         val name = sanitizeString(args[2])
@@ -711,7 +711,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             val id = TerritoryId(args[i].toInt())
             val terr = Nodes.territories[id]
             if ( terr == null || terr.town != null ) {
-                Message.error(sender, "Invalid territory id=${id}: either does not exist or already has town")
+                Message.error(sender, "Território inválido id=${id}: não existe ou já tem cidade")
                 return
             }
             else {
@@ -721,7 +721,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
 
         // first territory is new town home
         val town = Nodes.createTown(name, territories[0], null).getOrElse({ err ->
-            Message.error(sender, "Failed to create town: ${err.message}")
+            Message.error(sender, "Falha ao criar cidade: ${err.message}")
             return
         })
 
@@ -730,7 +730,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             Nodes.addTerritoryToTown(town, territories[i])
         }
 
-        Message.print(sender, "Created town \"${name}\" with ${territories.size} territories")
+        Message.print(sender, "Criou a cidade \"${name}\" com ${territories.size} territórios")
     }
 
     /**
@@ -739,7 +739,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun deleteTown(sender: CommandSender, args: Array<String>) {
         if ( args.size < 3 ) {
-            Message.error(sender, "Usage: \"/nodesadmin town delete [name]")
+            Message.error(sender, "Usa: \"/nodesadmin town delete [name]")
             return
         }
 
@@ -747,10 +747,10 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         val town = Nodes.towns.get(name)
         if ( town != null ) {
             Nodes.destroyTown(town)
-            Message.print(sender, "Town \"${name}\" has been deleted")
+            Message.print(sender, "A cidade \"${name}\" foi excluída")
         }
         else {
-            Message.error(sender, "Town \"${name}\" does not exist")
+            Message.error(sender, "A cidade \"${name}\" não existe")
         }
     }
     
@@ -760,15 +760,15 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun addPlayerToTown(sender: CommandSender, args: Array<String>) {
         if ( args.size < 4 ) {
-            Message.error(sender, "Usage: /nodesadmin town addplayer [name] [player1] [player2] ...")
-            Message.error(sender, "First player name is required")
+            Message.error(sender, "Usa: /nodesadmin town addplayer [name] [player1] [player2] ...")
+            Message.error(sender, "O nome do primeiro jogador é obrigatório")
             return
         }
 
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town == null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
 
@@ -777,7 +777,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         for ( i in 3 until args.size ) {
             val res = Nodes.getResidentFromName(args[i])
             if ( res == null ) {
-                Message.error(sender, "Player \"${args[i]}\" does not exist")
+                Message.error(sender, "O jogador \"${args[i]}\" não existe")
                 return
             }
             residents.add(res)
@@ -786,7 +786,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         // add residents to town
         for ( r in residents ) {
             Nodes.addResidentToTown(town, r)
-            Message.print(sender, "Added \"${r.name}\" to town \"${town.name}\"")
+            Message.print(sender, "Adicionado \"${r.name}\" à cidade \"${town.name}\"")
         }
     }
 
@@ -796,15 +796,15 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun removePlayerFromTown(sender: CommandSender, args: Array<String>) {
         if ( args.size < 4 ) {
-            Message.error(sender, "Usage: /nodesadmin town removeplayer [name] [player1] [player2] ...")
-            Message.error(sender, "First player name is required")
+            Message.error(sender, "Usa: /nodesadmin town removeplayer [name] [player1] [player2] ...")
+            Message.error(sender, "O nome do primeiro jogador é obrigatório")
             return
         }
 
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town == null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
 
@@ -813,7 +813,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         for ( i in 3 until args.size ) {
             val res = Nodes.getResidentFromName(args[i])
             if ( res == null ) {
-                Message.error(sender, "Player \"${args[i]}\" does not exist")
+                Message.error(sender, "O jogador \"${args[i]}\" não existe")
                 return
             }
             residents.add(res)
@@ -822,7 +822,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         // add residents to town
         for ( r in residents ) {
             Nodes.removeResidentFromTown(town, r)
-            Message.print(sender, "Removed \"${r.name}\" from town \"${town.name}\"")
+            Message.print(sender, "Removido \"${r.name}\" da cidade \"${town.name}\"")
         }
     }
 
@@ -833,15 +833,15 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun addTerritoryToTown(sender: CommandSender, args: Array<String>) {
         if ( args.size < 4 ) {
-            Message.error(sender, "Usage: /nodesadmin town addterritory [name] [id1] [id2] ...")
-            Message.error(sender, "First territory id is required")
+            Message.error(sender, "Usa: /nodesadmin town addterritory [name] [id1] [id2] ...")
+            Message.error(sender, "O primeiro ID do território é obrigatório")
             return
         }
 
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town == null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
 
@@ -851,7 +851,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             val id = TerritoryId(args[i].toInt())
             val terr = Nodes.territories[id]
             if ( terr == null || terr.town != null ) {
-                Message.error(sender, "Invalid territory id=${id}: either does not exist or already has town")
+                Message.error(sender, "Território inválido id=${id}: não existe ou já tem cidade")
                 return
             }
             else {
@@ -864,7 +864,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             Nodes.addTerritoryToTown(town, terr)
         }
 
-        Message.print(sender, "Added ${territories.size} territories to town \"${town.name}\"")
+        Message.print(sender, "Adicionados ${territories.size} territórios à cidade \"${town.name}\"")
     }
 
     /**
@@ -873,15 +873,15 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun removeTerritoryFromTown(sender: CommandSender, args: Array<String>) {
         if ( args.size < 4 ) {
-            Message.error(sender, "Usage: /nodesadmin town removeterritory [name] [id1] [id2] ...")
-            Message.error(sender, "First territory id is required")
+            Message.error(sender, "Usa: /nodesadmin town removeterritory [name] [id1] [id2] ...")
+            Message.error(sender, "O primeiro ID do território é obrigatório")
             return
         }
 
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town == null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
 
@@ -891,11 +891,11 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             val id = TerritoryId(args[i].toInt())
             val terr = Nodes.territories[id]
             if ( terr == null || terr?.town != town ) {
-                Message.error(sender, "Invalid territory id=${id}: does not belong to town")
+                Message.error(sender, "Território inválido id=${id}: não pertence à cidade")
                 return
             }
             else if ( town.home == terr.id ) {
-                Message.error(sender, "Cannot remove town's home territory id=${id}")
+                Message.error(sender, "Não é possível remover o território de origem da cidade id=${id}")
                 return
             }
             else {
@@ -908,7 +908,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             Nodes.unclaimTerritory(town, terr)
         }
 
-        Message.print(sender, "Removed ${territories.size} territories to town \"${town.name}\"")
+        Message.print(sender, "Removidos ${territories.size} territórios para a cidade \"${town.name}\"")
     }
 
     /**
@@ -917,15 +917,15 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun captureTerritory(sender: CommandSender, args: Array<String>) {
         if ( args.size < 4 ) {
-            Message.error(sender, "Usage: /nodesadmin town captureterritory [name] [id1] [id2] ...")
-            Message.error(sender, "First territory id is required")
+            Message.error(sender, "Usa: /nodesadmin town captureterritory [name] [id1] [id2] ...")
+            Message.error(sender, "O primeiro ID do território é obrigatório")
             return
         }
 
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town == null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
 
@@ -935,7 +935,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             val id = TerritoryId(args[i].toInt())
             val terr = Nodes.territories[id]
             if ( terr == null || terr.town == town ) {
-                Message.error(sender, "Invalid territory id=${id}: either does not exist or belongs to town")
+                Message.error(sender, "Território inválido id=${id}: não existe ou pertence à cidade")
                 return
             }
             else {
@@ -948,7 +948,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             Nodes.captureTerritory(town, terr)
         }
 
-        Message.print(sender, "Captured ${territories.size} territories for town \"${town.name}\"")
+        Message.print(sender, "Capturados ${territories.size} territórios para a cidade \"${town.name}\"")
     }
     
     /**
@@ -957,8 +957,8 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun releaseTerritory(sender: CommandSender, args: Array<String>) {
         if ( args.size < 3 ) {
-            Message.error(sender, "Usage: /nodesadmin town releaseterritory [id1] [id2] ...")
-            Message.error(sender, "First territory id is required")
+            Message.error(sender, "Usa: /nodesadmin town releaseterritory [id1] [id2] ...")
+            Message.error(sender, "O primeiro ID do território é obrigatório")
             return
         }
 
@@ -968,7 +968,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             val id = TerritoryId(args[i].toInt())
             val terr = Nodes.territories[id]
             if ( terr == null ) {
-                Message.error(sender, "Invalid territory id=${id}: does not exist")
+                Message.error(sender, "Território inválido id=${id}: não existe")
                 return
             }
             else {
@@ -981,7 +981,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             Nodes.releaseTerritory(terr)
         }
 
-        Message.print(sender, "Released ${territories.size} territories under occupation")
+        Message.print(sender, "Libertou ${territories.size} territórios sob ocupação")
     }
 
     /**
@@ -990,7 +990,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun setClaimsBonus(sender: CommandSender, args: Array<String>) {
         if ( args.size < 3 ) {
-            Message.error(sender, "Usage: /nodesadmin town claimsbonus [town] [#]")
+            Message.error(sender, "Usa: /nodesadmin town claimsbonus [town] [#]")
             return
         }
 
@@ -998,13 +998,13 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town == null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
         
         // print bonus claims for town
         if ( args.size == 3 ) {
-            Message.print(sender, "Town \"${townName}\" bonus claims: ${town.claimsBonus}")
+            Message.print(sender, "Reivindicações de bônus da cidade \"${townName}\": ${town.claimsBonus}")
         }
         // set town bonus claims
         else if ( args.size > 3 ) {
@@ -1013,7 +1013,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             // set claims
             Nodes.setClaimsBonus(town, bonus)
 
-            Message.print(sender, "Town \"${townName}\" bonus claims set to ${bonus}")
+            Message.print(sender, "Os pedidos de bônus da cidade \"${townName}\" serão definidos como ${bonus}")
         }
     }
 
@@ -1023,7 +1023,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun setClaimsPenalty(sender: CommandSender, args: Array<String>) {
         if ( args.size < 3 ) {
-            Message.error(sender, "Usage: /nodesadmin town claimspenalty [town] [#]")
+            Message.error(sender, "Usa: /nodesadmin town claimspenalty [town] [#]")
             return
         }
 
@@ -1031,13 +1031,13 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town == null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
         
         // print bonus claims for town
         if ( args.size == 3 ) {
-            Message.print(sender, "Town \"${townName}\" claims penalty: ${town.claimsPenalty}")
+            Message.print(sender, "A cidade \"${townName}\" reivindica a penalidade: ${town.claimsPenalty}")
         }
         // set town bonus claims
         else if ( args.size > 3 ) {
@@ -1046,7 +1046,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             // set claims
             Nodes.setClaimsPenalty(town, num)
 
-            Message.print(sender, "Town \"${townName}\" claims penalty set to ${num}")
+            Message.print(sender, "Cidade \"${townName}\" reivindica multa definida para ${num}")
         }
     }
 
@@ -1056,7 +1056,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun setClaimsAnnexed(sender: CommandSender, args: Array<String>) {
         if ( args.size < 3 ) {
-            Message.error(sender, "Usage: /nodesadmin town claimsannex [town] [#]")
+            Message.error(sender, "Usa: /nodesadmin town claimsannex [town] [#]")
             return
         }
 
@@ -1064,13 +1064,13 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town == null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
         
         // print bonus claims for town
         if ( args.size == 3 ) {
-            Message.print(sender, "Town \"${townName}\" annexed claims penalty: ${town.claimsAnnexed}")
+            Message.print(sender, "Cidade \"${townName}\" anexa reivindicações de penalidade: ${town.claimsAnnexed}")
         }
         // set town bonus claims
         else if ( args.size > 3 ) {
@@ -1079,7 +1079,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             // set claims
             Nodes.setClaimsAnnexed(town, value)
 
-            Message.print(sender, "Town \"${townName}\" annexed claims penalty set to ${value}")
+            Message.print(sender, "A cidade \"${townName}\" anexou reivindicações de multa definida para ${value}")
         }
     }
 
@@ -1089,14 +1089,14 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun addTownOfficer(sender: CommandSender, args: Array<String>) {
         if ( args.size < 4 ) {
-            Message.error(sender, "Usage: /nodesadmin town addofficer [town] [player]")
+            Message.error(sender, "Usa: /nodesadmin town addofficer [town] [player]")
             return
         }
 
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town == null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
 
@@ -1105,11 +1105,11 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         for ( i in 3 until args.size ) {
             val res = Nodes.getResidentFromName(args[i])
             if ( res === null ) {
-                Message.error(sender, "Player \"${args[i]}\" does not exist")
+                Message.error(sender, "O jogador \"${args[i]}\" não existe")
                 return
             }
             if ( res.town !== town ) {
-                Message.error(sender, "Player \"${args[i]}\" does not belong to ${town.name}")
+                Message.error(sender, "O jogador \"${args[i]}\" não pertence a ${town.name}")
                 return
             }
             residents.add(res)
@@ -1118,7 +1118,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         // make residents officers
         for ( r in residents ) {
             Nodes.townAddOfficer(town, r)
-            Message.print(sender, "Made \"${r.name}\" officer of \"${town.name}\"")
+            Message.print(sender, "Nomeou \"${r.name}\" oficial de \"${town.name}\"")
         }
     }
 
@@ -1128,14 +1128,14 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun removeTownOfficer(sender: CommandSender, args: Array<String>) {
         if ( args.size < 4 ) {
-            Message.error(sender, "Usage: /nodesadmin town removeofficer [town] [player]")
+            Message.error(sender, "Usa: /nodesadmin town removeofficer [town] [player]")
             return
         }
 
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town == null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
 
@@ -1144,11 +1144,11 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         for ( i in 3 until args.size ) {
             val res = Nodes.getResidentFromName(args[i])
             if ( res === null ) {
-                Message.error(sender, "Player \"${args[i]}\" does not exist")
+                Message.error(sender, "O jogador \"${args[i]}\" não existe")
                 return
             }
             if ( res.town !== town ) {
-                Message.error(sender, "Player \"${args[i]}\" does not belong to ${town.name}")
+                Message.error(sender, "O jogador \"${args[i]}\" não pertence a ${town.name}")
                 return
             }
             residents.add(res)
@@ -1157,7 +1157,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         // make residents officers
         for ( r in residents ) {
             Nodes.townRemoveOfficer(town, r)
-            Message.print(sender, "Removed \"${r.name}\" as officer of \"${town.name}\"")
+            Message.print(sender, "Removido \"${r.name}\" como oficial de \"${town.name}\"")
         }
     }
 
@@ -1167,30 +1167,30 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun setTownLeader(sender: CommandSender, args: Array<String>) {
         if ( args.size < 4 ) {
-            Message.error(sender, "Usage: /nodesadmin town leader [town] [player]")
+            Message.error(sender, "Usa: /nodesadmin town leader [town] [player]")
             return
         }
 
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town === null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
 
         val playerName = args[3]
         val resident = Nodes.getResidentFromName(playerName)
         if ( resident === null ) {
-            Message.error(sender, "Player \"${playerName}\" does not exist")
+            Message.error(sender, "O jogador \"${playerName}\" não existe")
             return
         }
         if ( resident.town !== town ) {
-            Message.error(sender, "Player \"${playerName}\" is not a member of \"${town.name}\"")
+            Message.error(sender, "O jogador \"${playerName}\" não é membro de \"${town.name}\"")
             return
         }
 
         Nodes.townSetLeader(town, resident)
-        Message.print(sender, "Player \"${playerName}\" is now leader of \"${town.name}\"")
+        Message.print(sender, "O jogador \"${playerName}\" agora é o líder de \"${town.name}\"")
     }
 
     /**
@@ -1199,19 +1199,19 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun removeTownLeader(sender: CommandSender, args: Array<String>) {
         if ( args.size < 4 ) {
-            Message.error(sender, "Usage: /nodesadmin town leader [town] [player]")
+            Message.error(sender, "Usa: /nodesadmin town leader [town] [player]")
             return
         }
 
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town === null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
 
         Nodes.townSetLeader(town, null)
-        Message.print(sender, "Removed leader of \"${town.name}\"")
+        Message.print(sender, "Líder removido de \"${town.name}\"")
     }
 
     /**
@@ -1220,7 +1220,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun setTownOpen(sender: CommandSender, args: Array<String>) {
         if ( args.size < 3 ) {
-            Message.error(sender, "Usage: /nodesadmin town open [town]")
+            Message.error(sender, "Usa: /nodesadmin town open [town]")
             return
         }
 
@@ -1228,14 +1228,14 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town == null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
 
         // set town open state
         Nodes.setTownOpen(town, !town.isOpen)
 
-        Message.print(sender, "Town \"${townName}\" isOpen set to ${town.isOpen}")
+        Message.print(sender, "A cidade \"${townName}\" está aberta definida como ${town.isOpen}")
     }
 
     /**
@@ -1245,12 +1245,12 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
     private fun townIncome(sender: CommandSender, args: Array<String>) {
         val player: Player? = if ( sender is Player ) sender else null
         if ( player == null ) {
-            Message.print(sender, "Must be run ingame")
+            Message.print(sender, "Deve ser executado no jogo")
             return
         }
 
         if ( args.size < 3 ) {
-            Message.error(sender, "Usage: /nodesadmin town income [town]")
+            Message.error(sender, "Usa: /nodesadmin town income [town]")
             return
         }
 
@@ -1258,7 +1258,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town == null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
 
@@ -1273,12 +1273,12 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
     private fun townSetSpawn(sender: CommandSender, args: Array<String>) {
         val player: Player? = if ( sender is Player ) sender else null
         if ( player == null ) {
-            Message.print(sender, "Must be run ingame")
+            Message.print(sender, "Deve ser executado no jogo")
             return
         }
 
         if ( args.size < 3 ) {
-            Message.error(sender, "Usage: /nodesadmin town setspawn [town]")
+            Message.error(sender, "Usa: /nodesadmin town setspawn [town]")
             return
         }
 
@@ -1286,17 +1286,17 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town == null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
 
         val result = Nodes.setTownSpawn(town, player.location)
         
         if ( result == true ) {
-            Message.print(player, "Town \"${townName}\" spawn set to current location")
+            Message.print(player, "Cidade \"${townName}\" spawn definida para o local atual")
         }
         else {
-            Message.error(player, "Spawn location must be within town's home territory")
+            Message.error(player, "O local de spawn deve ser dentro do território da cidade")
         }
 
     }
@@ -1308,12 +1308,12 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
     private fun townSpawn(sender: CommandSender, args: Array<String>) {
         val player: Player? = if ( sender is Player ) sender else null
         if ( player == null ) {
-            Message.print(sender, "Must be run ingame")
+            Message.print(sender, "Deve ser executado no jogo")
             return
         }
 
         if ( args.size < 3 ) {
-            Message.error(sender, "Usage: /nodesadmin town spawn [town]")
+            Message.error(sender, "Usa: /nodesadmin town spawn [town]")
             return
         }
 
@@ -1321,7 +1321,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town === null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
 
@@ -1334,14 +1334,14 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun setTownHome(sender: CommandSender, args: Array<String>) {
         if ( args.size < 4 ) {
-            Message.error(sender, "Usage: /nodesadmin town sethome [name] [id]")
+            Message.error(sender, "Usa: /nodesadmin town sethome [name] [id]")
             return
         }
 
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town == null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
 
@@ -1349,23 +1349,23 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         val id = TerritoryId(args[3].toInt())
         val terr = Nodes.territories[id]
         if ( terr == null ) {
-            Message.error(sender, "Invalid territory id=${id}: does not exist")
+            Message.error(sender, "Território inválido id=${id}: não existe")
             return
         }
 
         // set town home territory
         if ( town !== terr.town ) {
-            Message.error(sender, "Invalid territory id=${id}: does not belong to town")
+            Message.error(sender, "Território inválido id=${id}: não pertence à cidade")
             return
         }
 
         if ( town.home == terr.id ) {
-            Message.error(sender, "Invalid territory id=${id}: already is home territory")
+            Message.error(sender, "Território inválido id=${id}: já é território de origem")
             return
         }
 
         Nodes.setTownHomeTerritory(town, terr)
-        Message.print(sender, "Moved \"${townName}\" home territory to id = ${terr.id}")
+        Message.print(sender, "Território inicial \"${townName}\" movido para id = ${terr.id}")
     }
 
     /**
@@ -1374,14 +1374,14 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun setTownMoveHomeCooldown(sender: CommandSender, args: Array<String>) {
         if ( args.size < 4 ) {
-            Message.error(sender, "Usage: /nodesadmin town sethome [name] [id]")
+            Message.error(sender, "Usa: /nodesadmin town sethome [name] [id]")
             return
         }
 
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town == null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
 
@@ -1389,7 +1389,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         val cooldown: Long = Math.max(0L, args[3].toLong())
         
         Nodes.setTownHomeMoveCooldown(town, cooldown)
-        Message.print(sender, "Set town \"${townName}\" move cooldown to ${cooldown} ms")
+        Message.print(sender, "Defina o tempo de espera do movimento da cidade \"${townName}\" para ${cooldown} ms")
     }
 
     /**
@@ -1398,21 +1398,21 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun addOutpostToTown(sender: CommandSender, args: Array<String>) {
         if ( args.size < 5 ) {
-            Message.error(sender, "Usage: /nodesadmin town addoutpost [town] [name] [id]")
+            Message.error(sender, "Usa: /nodesadmin town addoutpost [town] [name] [id]")
             return
         }
 
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town == null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
 
         // get outpost name
         val name = args[3]
         if ( town.outposts.contains(name) ) {
-            Message.error(sender, "Town already has outpost named: \"${name}\"")
+            Message.error(sender, "A cidade já tem um posto avançado chamado: \"${name}\"")
             return
         }
         
@@ -1420,22 +1420,22 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         val id = TerritoryId(args[4].toInt())
         val terr = Nodes.territories.get(id)
         if ( terr == null ) {
-            Message.error(sender, "Invalid territory id=${id}: does not exist")
+            Message.error(sender, "Território inválido id=${id}: não existe")
             return
         }
 
         // set town home territory
         if ( town !== terr.town ) {
-            Message.error(sender, "Invalid territory id=${id}: does not belong to town")
+            Message.error(sender, "Território inválido id=${id}: não pertence à cidade")
             return
         }
 
         val result = Nodes.createTownOutpost(town, name, terr)
         if ( result == true ) {
-            Message.print(sender, "Created outpost \"${name}\" for \"${townName}\" in territory id = ${terr.id}")
+            Message.print(sender, "Criado posto avançado \"${name}\" para \"${townName}\" no território id = ${terr.id}")
         }
         else {
-            Message.error(sender, "Failed to create outpost \"${name}\" for \"${townName}\"")
+            Message.error(sender, "Falha ao criar posto avançado \"${name}\" para \"${townName}\"")
         }
     }
 
@@ -1445,30 +1445,30 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun removeOutpostFromTown(sender: CommandSender, args: Array<String>) {
         if ( args.size < 4 ) {
-            Message.error(sender, "Usage: /nodesadmin town removeoutpost [town] [name]")
+            Message.error(sender, "Usa: /nodesadmin town removeoutpost [town] [name]")
             return
         }
 
         val townName = args[2]
         val town = Nodes.towns.get(townName)
         if ( town == null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
 
         // get outpost name
         val name = args[3]
         if ( !town.outposts.contains(name) ) {
-            Message.error(sender, "Town does not have outpost named: \"${name}\"")
+            Message.error(sender, "A cidade não tem posto avançado chamado: \"${name}\"")
             return
         }
 
         val result = Nodes.destroyTownOutpost(town, name)
         if ( result == true ) {
-            Message.print(sender, "Removed outpost \"${name}\" from \"${townName}\"")
+            Message.print(sender, "Posto avançado \"${name}\" removido de \"${townName}\"")
         }
         else {
-            Message.error(sender, "Failed to remove outpost \"${name}\" from \"${townName}\"")
+            Message.error(sender, "Falha ao remover o posto avançado \"${name}\" de \"${townName}\"")
         }
     }
 
@@ -1499,13 +1499,13 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
     }
 
     private fun printNationHelp(sender: CommandSender) {
-        Message.print(sender, "${ChatColor.BOLD}[Nodes] Admin nation management:")
-        Message.print(sender, "/nodesadmin nation create${ChatColor.WHITE}: Create a new nation")
-        Message.print(sender, "/nodesadmin nation delete${ChatColor.WHITE}: Delete existing nation")
-        Message.print(sender, "/nodesadmin nation addtown${ChatColor.WHITE}: Add towns to nation")
-        Message.print(sender, "/nodesadmin nation removetown${ChatColor.WHITE}: Remove towns from nation")
-        Message.print(sender, "/nodesadmin nation capital${ChatColor.WHITE}: Set nation's capital town")
-        Message.print(sender, "Run a command with no args to see usage.")
+        Message.print(sender, "${ChatColor.BOLD}[Nodes] Gerenciamento de nação administrativa:")
+        Message.print(sender, "/nodesadmin nation create${ChatColor.WHITE}: Crie uma nova nação")
+        Message.print(sender, "/nodesadmin nation delete${ChatColor.WHITE}: Excluir nação existente")
+        Message.print(sender, "/nodesadmin nation addtown${ChatColor.WHITE}: Adicionar cidades à nação")
+        Message.print(sender, "/nodesadmin nation removetown${ChatColor.WHITE}: Remover cidades da nação")
+        Message.print(sender, "/nodesadmin nation capital${ChatColor.WHITE}: Defina a capital do país")
+        Message.print(sender, "Execute um comando sem argumentos para ver o uso.")
     }
 
     /**
@@ -1515,14 +1515,14 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun createNation(sender: CommandSender, args: Array<String>) {
         if ( args.size < 4 ) {
-            Message.error(sender, "Usage: /nodesadmin nation create [name] [town1] [town2] ...")
-            Message.error(sender, "List is town names")
+            Message.error(sender, "Usa: /nodesadmin nation create [name] [town1] [town2] ...")
+            Message.error(sender, "Lista de nomes de cidades")
             return
         }
 
         // get nation name
         if ( !stringInputIsValid(args[2]) ) {
-            Message.error(sender, "Invalid nation name")
+            Message.error(sender, "Nome de nação inválido")
             return
         }
         val nationName = sanitizeString(args[2])
@@ -1533,7 +1533,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             val townName = args[i]
             val town = Nodes.towns.get(townName)
             if ( town == null || town.nation != null ) {
-                Message.error(sender, "Invalid town \"${townName}\": either does not exist or already has nation")
+                Message.error(sender, "Cidade inválida \"${townName}\": não existe ou já tem nação")
                 return
             }
             else {
@@ -1543,7 +1543,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
 
         // create new nation from town
         val nation = Nodes.createNation(nationName, towns[0], towns[0].leader).getOrElse({ err ->
-            Message.error(sender, "Failed to create nation: ${err.message}")
+            Message.error(sender, "Falha ao criar nação: ${err.message}")
             return
         })
 
@@ -1552,7 +1552,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             Nodes.addTownToNation(nation, towns[i])
         }
 
-        Message.print(sender, "Created nation \"${nationName}\" with ${towns.size} towns")
+        Message.print(sender, "Criou a nação \"${nationName}\" com ${towns.size} cidades")
     }
 
     /**
@@ -1561,7 +1561,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun deleteNation(sender: CommandSender, args: Array<String>) {
         if ( args.size < 3 ) {
-            Message.error(sender, "Usage: /nodesadmin nation delete [name]")
+            Message.error(sender, "Usa: /nodesadmin nation delete [name]")
             return
         }
 
@@ -1569,10 +1569,10 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         val nation = Nodes.nations.get(name)
         if ( nation != null ) {
             Nodes.destroyNation(nation)
-            Message.print(sender, "Nation \"${name}\" has been deleted")
+            Message.print(sender, "A nação \"${name}\" foi excluída")
         }
         else {
-            Message.error(sender, "Nation \"${name}\" does not exist")
+            Message.error(sender, "A nação \"${name}\" não existe")
         }
     }
 
@@ -1582,15 +1582,15 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun addTownToNation(sender: CommandSender, args: Array<String>) {
         if ( args.size < 4 ) {
-            Message.error(sender, "Usage: /nodesadmin nation addtown [name] [town1] [town2] ...")
-            Message.error(sender, "First town name is required")
+            Message.error(sender, "Usa: /nodesadmin nation addtown [name] [town1] [town2] ...")
+            Message.error(sender, "O primeiro nome da cidade é obrigatório")
             return
         }
 
         val nationName = args[2]
         val nation = Nodes.nations.get(nationName)
         if ( nation == null ) {
-            Message.error(sender, "Nation \"${nationName}\" does not exist")
+            Message.error(sender, "A nação \"${nationName}\" não existe")
             return
         }
 
@@ -1599,7 +1599,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         for ( i in 3 until args.size ) {
             val town = Nodes.towns.get(args[i])
             if ( town == null || town.nation != null ) {
-                Message.error(sender, "Invalid town \"${args[i]}\": does not exist or has a nation already")
+                Message.error(sender, "Cidade inválida \"${args[i]}\": não existe ou já tem uma nação")
                 return
             }
             towns.add(town)
@@ -1608,7 +1608,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         // add towns
         for ( town in towns ) {
             Nodes.addTownToNation(nation, town)
-            Message.print(sender, "Added town \"${town.name}\" to nation \"${nation.name}\"")
+            Message.print(sender, "Adicionada a cidade \"${town.name}\" à nação \"${nation.name}\"")
         }
     }
 
@@ -1618,15 +1618,15 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun removeTownFromNation(sender: CommandSender, args: Array<String>) {
         if ( args.size < 4 ) {
-            Message.error(sender, "Usage: /nodesadmin nation removetown [name] [town1] [town2] ...")
-            Message.error(sender, "First town name is required")
+            Message.error(sender, "Usa: /nodesadmin nation removetown [name] [town1] [town2] ...")
+            Message.error(sender, "O primeiro nome da cidade é obrigatório")
             return
         }
 
         val nationName = args[2]
         val nation = Nodes.nations.get(nationName)
         if ( nation == null ) {
-            Message.error(sender, "Nation \"${nationName}\" does not exist")
+            Message.error(sender, "A nação \"${nationName}\" não existe")
             return
         }
 
@@ -1635,7 +1635,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         for ( i in 3 until args.size ) {
             val town = Nodes.towns.get(args[i])
             if ( town == null || town.nation != nation ) {
-                Message.error(sender, "Invalid town \"${args[i]}\": does not belong to nation")
+                Message.error(sender, "Cidade inválida \"${args[i]}\": não pertence à nação")
                 return
             }
             towns.add(town)
@@ -1644,7 +1644,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         // remove towns
         for ( town in towns ) {
             Nodes.removeTownFromNation(nation, town)
-            Message.print(sender, "Removed town \"${town.name}\" from nation \"${nation.name}\"")
+            Message.print(sender, "Cidade removida \"${town.name}\" da nação \"${nation.name}\"")
         }
     }
 
@@ -1655,36 +1655,36 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun setNationCapital(sender: CommandSender, args: Array<String>) {
         if ( args.size < 4 ) {
-            Message.error(sender, "Usage: /nodesadmin nation capital [nation] [town]")
+            Message.error(sender, "Usa: /nodesadmin nation capital [nation] [town]")
             return
         }
 
         val nationName = args[2]
         val nation = Nodes.nations.get(nationName)
         if ( nation === null ) {
-            Message.error(sender, "Nation \"${nationName}\" does not exist")
+            Message.error(sender, "A nação \"${nationName}\" não existe")
             return
         }
 
         val townName = args[3]
         val town = Nodes.getTownFromName(townName)
         if ( town === null ) {
-            Message.error(sender, "Town \"${townName}\" does not exist")
+            Message.error(sender, "A cidade \"${townName}\" não existe")
             return
         }
         if ( town.nation !== nation ) {
-            Message.error(sender, "Town does not belong to this nation")
+            Message.error(sender, "A cidade não pertence a esta nação")
             return
         }
         if ( town === nation.capital ) {
-            Message.error(sender, "Town is already the nation capital")
+            Message.error(sender, "A cidade já é a capital do país")
             return
         }
 
         Nodes.setNationCapital(nation, town)
         
         // broadcast message
-        Message.print(sender, "${town.name} is now the capital of ${nation.name}")
+        Message.print(sender, "${town.name} é agora a capital de ${nation.name}")
     }
 
     // =============================================================
@@ -1699,7 +1699,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun setEnemy(sender: CommandSender, args: Array<String>) {
         if ( args.size < 3 ) {
-            Message.error(sender, "Usage: /nodesadmin enemy [name1] [name2]")
+            Message.error(sender, "Usa: /nodesadmin enemy [name1] [name2]")
             return
         }
 
@@ -1724,17 +1724,17 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         }
 
         if ( town1 == null ) {
-            Message.error(sender, "\"${name1}\" does not exist")
+            Message.error(sender, "\"${name1}\" não existe")
             return
         }
         if ( town2 == null ) {
-            Message.error(sender, "\"${name2}\" does not exist")
+            Message.error(sender, "\"${name2}\" não existe")
             return
         }
 
         Nodes.addEnemy(town1, town2)
 
-        Message.print(sender, "Set war between ${name1} and ${name2}")
+        Message.print(sender, "Defina guerra entre ${name1} e ${name2}")
     }
 
     /**
@@ -1744,7 +1744,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun setPeace(sender: CommandSender, args: Array<String>) {
         if ( args.size < 3 ) {
-            Message.error(sender, "Usage: /nodesadmin peace [name1] [name2]")
+            Message.error(sender, "Usa: /nodesadmin peace [name1] [name2]")
             return
         }
 
@@ -1769,17 +1769,17 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         }
 
         if ( town1 == null ) {
-            Message.error(sender, "\"${name1}\" does not exist")
+            Message.error(sender, "\"${name1}\" não existe")
             return
         }
         if ( town2 == null ) {
-            Message.error(sender, "\"${name2}\" does not exist")
+            Message.error(sender, "\"${name2}\" não existe")
             return
         }
 
         Nodes.removeEnemy(town1, town2)
 
-        Message.print(sender, "Set peace between ${name1} and ${name2}")
+        Message.print(sender, "Estabeleça a paz entre ${name1} e ${name2}")
     }
 
     /**
@@ -1788,7 +1788,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun setAlly(sender: CommandSender, args: Array<String>) {
         if ( args.size < 3 ) {
-            Message.error(sender, "Usage: /nodesadmin ally [name1] [name2]")
+            Message.error(sender, "Usa: /nodesadmin ally [name1] [name2]")
             return
         }
 
@@ -1813,17 +1813,17 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         }
 
         if ( town1 == null ) {
-            Message.error(sender, "\"${name1}\" does not exist")
+            Message.error(sender, "\"${name1}\" não existe")
             return
         }
         if ( town2 == null ) {
-            Message.error(sender, "\"${name2}\" does not exist")
+            Message.error(sender, "\"${name2}\" não existe")
             return
         }
 
         Nodes.addAlly(town1, town2)
 
-        Message.print(sender, "Set alliance between ${name1} and ${name2}")
+        Message.print(sender, "Defina a aliança entre ${name1} e ${name2}")
     }
 
     /**
@@ -1832,7 +1832,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun removeAlly(sender: CommandSender, args: Array<String>) {
         if ( args.size < 3 ) {
-            Message.error(sender, "Usage: /nodesadmin ally [name1] [name2]")
+            Message.error(sender, "Usa: /nodesadmin ally [name1] [name2]")
             return
         }
 
@@ -1857,17 +1857,17 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         }
 
         if ( town1 == null ) {
-            Message.error(sender, "\"${name1}\" does not exist")
+            Message.error(sender, "\"${name1}\" não existe")
             return
         }
         if ( town2 == null ) {
-            Message.error(sender, "\"${name2}\" does not exist")
+            Message.error(sender, "\"${name2}\" não existe")
             return
         }
 
         Nodes.removeAlly(town1, town2)
 
-        Message.print(sender, "Removed any alliance between ${name1} and ${name2}")
+        Message.print(sender, "Removida qualquer aliança entre ${name1} e ${name2}")
     }
 
     /**
@@ -1876,7 +1876,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun setTruce(sender: CommandSender, args: Array<String>) {
         if ( args.size < 3 ) {
-            Message.error(sender, "Usage: /nodesadmin ally [name1] [name2]")
+            Message.error(sender, "Usa: /nodesadmin ally [name1] [name2]")
             return
         }
 
@@ -1901,11 +1901,11 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         }
 
         if ( town1 == null ) {
-            Message.error(sender, "\"${name1}\" does not exist")
+            Message.error(sender, "\"${name1}\" não existe")
             return
         }
         if ( town2 == null ) {
-            Message.error(sender, "\"${name2}\" does not exist")
+            Message.error(sender, "\"${name2}\" não existe")
             return
         }
 
@@ -1920,7 +1920,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
      */
     private fun removeTruce(sender: CommandSender, args: Array<String>) {
         if ( args.size < 3 ) {
-            Message.error(sender, "Usage: /nodesadmin ally [name1] [name2]")
+            Message.error(sender, "Usa: /nodesadmin ally [name1] [name2]")
             return
         }
 
@@ -1945,17 +1945,17 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         }
 
         if ( town1 == null ) {
-            Message.error(sender, "\"${name1}\" does not exist")
+            Message.error(sender, "\"${name1}\" não existe")
             return
         }
         if ( town2 == null ) {
-            Message.error(sender, "\"${name2}\" does not exist")
+            Message.error(sender, "\"${name2}\" não existe")
             return
         }
 
         Nodes.removeTruce(town1, town2)
 
-        Message.print(sender, "Removed any truce between ${name1} and ${name2}")
+        Message.print(sender, "Removida qualquer trégua entre ${name1} e ${name2}")
     }
 
     // =============================================================
@@ -1968,7 +1968,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
     // =============================================================
     private fun manageTreaty(sender: CommandSender, args: Array<String>) {
         if ( args.size < 6 ) {
-            Message.error(sender, "Usage: /nodesadmin treaty [name1] [name2] [add/remove] [term] [side] [args...]")
+            Message.error(sender, "Usa: /nodesadmin treaty [name1] [name2] [add/remove] [term] [side] [args...]")
             return
         }
 
@@ -1993,18 +1993,18 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         }
 
         if ( town1 == null ) {
-            Message.error(sender, "\"${name1}\" does not exist")
+            Message.error(sender, "\"${name1}\" não existe")
             return
         }
         if ( town2 == null ) {
-            Message.error(sender, "\"${name2}\" does not exist")
+            Message.error(sender, "\"${name2}\" não existe")
             return
         }
 
         // get treaty
         val treaty = Treaty.get(town1, town2)
         if ( treaty === null ) {
-            Message.error(sender, "No treaty exists between ${town1.name} and ${town2.name}")
+            Message.error(sender, "Não existe tratado entre ${town1.name} e ${town2.name}")
             return
         }
 
@@ -2018,7 +2018,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             provider = town2
             receiver = town1
         } else {
-            Message.error(sender, "Term side arg[5] must be \"0\" or \"1\"")
+            Message.error(sender, "O lado do termo arg[5] deve ser \"0\" ou \"1\"")
             return
         }
         provider = provider as Town
@@ -2030,24 +2030,24 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             when ( args[4] ) {
                 "occupy" -> {
                     if ( args.size < 7 ) {
-                        Message.error(sender, "Usage: /nodesadmin treaty [name1] [name2] [add/remove] occupy [side] [id]")
+                        Message.error(sender, "Usa: /nodesadmin treaty [name1] [name2] [add/remove] occupy [side] [id]")
                         return
                     }
                     
                     // get territory
                     val territory = Nodes.getTerritoryFromId(TerritoryId(args[6].toInt()))
                     if ( territory === null ) {
-                        Message.error(sender, "Invalid territory id")
+                        Message.error(sender, "ID de território inválido")
                         return
                     }
                     
                     treaty.add(TreatyTermOccupation(provider, receiver, territory.id))
 
-                    Message.print(sender, "Added occupation term to treaty between ${town1.name} and ${town2.name}")
+                    Message.print(sender, "Termo de ocupação adicionado ao tratado entre ${town1.name} e ${town2.name}")
                 }
                 "item" -> {
                     if ( args.size < 8 ) {
-                        Message.error(sender, "Usage: /nodesadmin treaty [name1] [name2] [add/remove] item [side] [type] [count]")
+                        Message.error(sender, "Usa: /nodesadmin treaty [name1] [name2] [add/remove] item [side] [type] [count]")
                         return
                     }
 
@@ -2059,7 +2059,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
 
                     treaty.add(TreatyTermItems(provider, receiver, ItemStack(itemType, itemCount), null))
 
-                    Message.print(sender, "Added item term to treaty between ${town1.name} and ${town2.name}")
+                    Message.print(sender, "Termo de item adicionado ao tratado entre ${town1.name} e ${town2.name}")
                 }
             }
         }
@@ -2067,7 +2067,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             // TODO
         }
         else {
-            Message.error(sender, "arg[3] must be \"add\" or \"remove\"")
+            Message.error(sender, "arg[3] deve ser \"adicionar\" ou \"remover\"")
         }
     }
 
@@ -2081,14 +2081,14 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
 
     // force save the world
     private fun saveWorld(sender: CommandSender) {
-        Message.print(sender, "[Nodes] Saving world")
+        Message.print(sender, "[Nodes] Salvando world")
         Nodes.saveWorldAsync(false)
     }
 
     // force reload the world
     // TODO: add optional path name for world data to load?
     private fun loadWorld(sender: CommandSender) {
-        Message.print(sender, "[Nodes] Loading world")
+        Message.print(sender, "[Nodes] Carregando world")
         Nodes.loadWorld()
     }
 
@@ -2134,7 +2134,7 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
         }
 
         if ( instance == null ) {
-            Message.error(sender, "Invalid object: ${args[2]}")
+            Message.error(sender, "Objeto inválido: ${args[2]}")
             return
         }
 
@@ -2145,20 +2145,20 @@ public class NodesAdminCommand : CommandExecutor, TabCompleter {
             classField.setAccessible(true)
             println(classField.get(instance))
         } catch ( e: NoSuchFieldException ) {
-            Message.error(sender, "No such field: ${fieldName}")
+            Message.error(sender, "Nenhum campo desse tipo: ${fieldName}")
         }
     }
 
     private fun printDebuggerHelp(sender: CommandSender) {
-        Message.print(sender, "${ChatColor.BOLD}[Nodes] Runtime debugger:")
-        Message.print(sender, "/nodesadmin debug resource${ChatColor.WHITE}: Get resource node data")
-        Message.print(sender, "/nodesadmin debug chunk${ChatColor.WHITE}: Get chunk data")
-        Message.print(sender, "/nodesadmin debug territory${ChatColor.WHITE}: Get territory data")
-        Message.print(sender, "/nodesadmin debug resident${ChatColor.WHITE}: Get resident data")
-        Message.print(sender, "/nodesadmin debug town${ChatColor.WHITE}: Get town data")
-        Message.print(sender, "/nodesadmin debug nation${ChatColor.WHITE}: Get nation data")
-        Message.print(sender, "Used to print debug info into system console from object data fields.")
-        Message.print(sender, "General usage is \"/nodesadmin debug [type] [name/id] [field]\"")
+        Message.print(sender, "${ChatColor.BOLD}[Nodes] Debugger de tempo de execução:")
+        Message.print(sender, "/nodesadmin debug resource${ChatColor.WHITE}: Obter dados do recurso nodes")
+        Message.print(sender, "/nodesadmin debug chunk${ChatColor.WHITE}: Obter datos chunk")
+        Message.print(sender, "/nodesadmin debug territory${ChatColor.WHITE}: Obter dados de território")
+        Message.print(sender, "/nodesadmin debug resident${ChatColor.WHITE}: Obter dados de residentes")
+        Message.print(sender, "/nodesadmin debug town${ChatColor.WHITE}: Obter dados da cidade")
+        Message.print(sender, "/nodesadmin debug nation${ChatColor.WHITE}: Obter dados nacionais")
+        Message.print(sender, "Usado para imprimir informações de depuração no console do sistema a partir de campos de dados do objeto.")
+        Message.print(sender, "O uso geral é \"/nodesadmin debug [tipo] [nome/id] [campo]\"")
     }
 
     // =============================================================

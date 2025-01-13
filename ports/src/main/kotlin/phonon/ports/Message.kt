@@ -12,14 +12,14 @@ import net.md_5.bungee.api.chat.TextComponent
 
 public object Message {
 
-    public val PREFIX = "[Ports]"
+    public val PREFIX = "[Portos]"
     public val COL_MSG = ChatColor.DARK_GREEN
     public val COL_ERROR = ChatColor.RED
 
     // print generic message to chat
     public fun print(sender: Any?, s: String) {
         if ( sender === null ) {
-            System.out.println("${PREFIX} Message called with null sender: ${s}")
+            System.out.println("${PREFIX} Mensagem chamada com remetente nulo: ${s}")
             return
         }
 
@@ -34,7 +34,7 @@ public object Message {
     // print error message to chat
     public fun error(sender: Any?, s: String) {
         if ( sender === null ) {
-            System.out.println("${PREFIX} Message called with null sender: ${s}")
+            System.out.println("${PREFIX} Mensagem chamada com remetente nulo: ${s}")
             return
         }
 

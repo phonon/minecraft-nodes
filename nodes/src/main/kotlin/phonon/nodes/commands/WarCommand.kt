@@ -50,18 +50,18 @@ public class WarCommand : CommandExecutor, TabCompleter {
 
         val town = resident.town
         if ( town == null ) {
-            Message.error(player, "You do not belong to a town")
+            Message.error(player, "Você não pertence a uma cidade")
             return true
         }
 
         val nation = town.nation
         if ( nation !== null && town !== nation.capital ) {
-            Message.error(player, "Only the nation's capital town can declare war")
+            Message.error(player, "Somente a capital do país pode declarar guerra")
             return true
         }
 
         if ( resident !== town.leader && !town.officers.contains(resident) ) {
-            Message.error(player, "Only the leader and officers can declare war")
+            Message.error(player, "Somente o líder e os oficiais podem declarar guerra")
             return true
         }
 
@@ -80,9 +80,9 @@ public class WarCommand : CommandExecutor, TabCompleter {
     }
 
     private fun printHelp(sender: CommandSender) {
-        Message.print(sender, "${ChatColor.BOLD}[Nodes] War commands:")
-        Message.print(sender, "/war [town]${ChatColor.WHITE}: Declare war on a town")
-        Message.print(sender, "/war [nation]${ChatColor.WHITE}: Declare war on a nation")
+        Message.print(sender, "${ChatColor.BOLD}[Nodes] Comandos de guerra/war:")
+        Message.print(sender, "/war [town]${ChatColor.WHITE}: Declarar guerra a uma cidade")
+        Message.print(sender, "/war [nation]${ChatColor.WHITE}: Declarar guerra a uma nação")
         return
     }
 
@@ -101,7 +101,7 @@ public class WarCommand : CommandExecutor, TabCompleter {
         val enemyTown = Nodes.towns.get(target)
         if ( enemyTown !== null ) {
             if ( enemyTown === town ) {
-                Message.error(player, "You cannot declare war on yourself")
+                Message.error(player, "Você não pode declarar guerra a si mesmo")
                 return
             }
 
@@ -115,30 +115,30 @@ public class WarCommand : CommandExecutor, TabCompleter {
             return
         }
         
-        Message.error(player, "Town or nation \"${target}\" does not exist")
+        Message.error(player, "A cidade ou nação \"${target}\" não existe")
     }
 
     // tries to declare war on another town
     private fun declareWar(player: Player, town: Town, enemy: Town, townNation: Nation?, enemyNation: Nation?) {
         // cannot declare war on self
         if ( town === enemy ) {
-            Message.error(player, "You cannot declare war on yourself")
+            Message.error(player, "Você não pode declarar guerra a si mesmo")
             return
         }
 
         // cannot war allies or truce
         if ( town.allies.contains(enemy) || enemy.allies.contains(town) ) {
-            Message.error(player, "You cannot declare war on an ally")
+            Message.error(player, "Você não pode declarar guerra a um aliado")
             return
         }
         if ( Truce.contains(town, enemy) ) {
-            Message.error(player, "You are in a truce with ${enemy.name}")
+            Message.error(player, "Você está em uma trégua com ${enemy.name}")
             return
         }
 
         // check if already in war
         if ( town.enemies.contains(enemy) || enemy.enemies.contains(town) ) {
-            Message.error(player, "You are already at war with ${enemy.name}")
+            Message.error(player, "Você já está em guerra com ${enemy.name}")
             return
         }
 
@@ -148,22 +148,22 @@ public class WarCommand : CommandExecutor, TabCompleter {
             if ( townNation !== null ) {
                 if ( enemyNation !== null ) {
                     if ( townNation === enemyNation ) {
-                        Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}${town.name} has declared war on ${enemy.name}!")
+                        Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}${town.name} declarou guerra a ${enemy.name}!")
                     }
                     else {
-                        Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}${townNation.name} has declared war on ${enemyNation.name}!")
+                        Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}${townNation.name} declarou guerra a ${enemyNation.name}!")
                     }
                 }
                 else {
-                    Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}${townNation.name} has declared war on ${enemy.name}!")
+                    Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}${townNation.name} declarou guerra a ${enemy.name}!")
                 }
             }
             else {
                 if ( enemyNation !== null ) {
-                    Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}${town.name} has declared war on ${enemyNation.name}!")
+                    Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}${town.name} declarou guerra a ${enemyNation.name}!")
                 }
                 else {
-                    Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}${town.name} has declared war on ${enemy.name}!")
+                    Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}${town.name} declarou guerra a ${enemy.name}!")
                 }
             }
         }

@@ -17,7 +17,7 @@ public class NodesDiplomacyAllianceListener: Listener {
         val town1 = event.town1
         val town2 = event.town2
 
-        val msgTown1 = "Your town is now allied with ${town2.name}"
+        val msgTown1 = "Sua cidade agora está aliada a ${town2.name}"
         for ( r in town1.residents ) {
             val player = r.player()
             if ( player !== null ) {
@@ -25,7 +25,7 @@ public class NodesDiplomacyAllianceListener: Listener {
             }
         }
 
-        val msgTown2 = "Your town is now allied with ${town1.name}"
+        val msgTown2 = "Sua cidade agora está aliada a ${town1.name}"
         for ( r in town2.residents ) {
             val player = r.player()
             if ( player !== null ) {

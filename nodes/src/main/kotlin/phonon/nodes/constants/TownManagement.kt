@@ -6,9 +6,9 @@
 package phonon.nodes.constants
 
 // town create errors
-public val ErrorTownExists = Exception("Town name already exists")
-public val ErrorPlayerHasTown = Exception("Player already in a town")
-public val ErrorTerritoryOwned = Exception("Territory already has town") // doubles as territory claim error
+public val ErrorTownExists = Exception("O nome da cidade já existe")
+public val ErrorPlayerHasTown = Exception("Jogador já em uma cidade")
+public val ErrorTerritoryOwned = Exception("Território já tem cidade") // doubles as territory claim error
 
 // town territory claim/unclaim errors
 // ErrorTerritoryOwned doubles as error

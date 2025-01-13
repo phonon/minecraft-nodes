@@ -42,11 +42,11 @@ public class NodesPlayerMoveListener: Listener {
         if ( resident?.teleportThread != null ) {
             resident.teleportThread!!.cancel()
             resident.teleportThread = null // remove reference
-            Message.error(event.player, "You moved, teleport cancelled")
+            Message.error(event.player, "Você se moveu, teletransporte cancelado")
 
             // provide cost refund if player teleporting to outpost
             if ( resident.isTeleportingToOutpost == true ) {
-                Message.error(event.player, "Refunding outpost teleport items")
+                Message.error(event.player, "Reembolsando itens de teletransporte de posto avançado")
 
                 val world = player.world
                 val location = player.location
@@ -67,7 +67,7 @@ public class NodesPlayerMoveListener: Listener {
 
             // provide cost refund if player teleporting to a nation town
             if ( resident.isTeleportingToNationTown == true ) {
-                Message.error(event.player, "Refunding teleport items")
+                Message.error(event.player, "Reembolsando itens de teletransporte")
 
                 val world = player.world
                 val location = player.location

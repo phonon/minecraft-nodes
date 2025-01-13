@@ -54,12 +54,12 @@ public class PeaceCommand : CommandExecutor, TabCompleter {
 
         val nation = town.nation
         if ( nation !== null && town !== nation.capital ) {
-            Message.error(player, "Only the nation's capital town can offer/accept peace")
+            Message.error(player, "Somente a capital do país pode offer/accept a paz")
             return true
         }
 
         if ( resident !== town.leader && !town.officers.contains(resident) ) {
-            Message.error(player, "Only the leader and officers can offer/accept peace")
+            Message.error(player, "Somente o líder e os oficiais podem offer/accept a paz")
             return true
         }
 
@@ -77,9 +77,9 @@ public class PeaceCommand : CommandExecutor, TabCompleter {
     }
 
     private fun printHelp(sender: CommandSender) {
-        Message.print(sender, "[Nodes] Peace commands:")
-        Message.print(sender, "/peace [town]${ChatColor.WHITE}: Offer/accept peace with town")
-        Message.print(sender, "/peace [nation]${ChatColor.WHITE}: Offer/accept peace with nation")
+        Message.print(sender, "[Nodes] Comandos de paz:")
+        Message.print(sender, "/peace [town]${ChatColor.WHITE}: Offer/accept paz com a cidade")
+        Message.print(sender, "/peace [nation]${ChatColor.WHITE}: Offer/accept paz com a nação")
         return
     }
 
@@ -107,13 +107,13 @@ public class PeaceCommand : CommandExecutor, TabCompleter {
             return
         }
         
-        Message.error(player, "Town or nation \"${target}\" does not exist")
+        Message.error(player, "A cidade ou nação \"${target}\" não existe")
     }
 
     // offer peace: open treaty gui dialog
     private fun offerPeace(player: Player, town: Town, enemy: Town, townNation: Nation?, enemyNation: Nation?) {
         if ( town === enemy ) {
-            Message.error(player, "You cannot make a peace treaty with yourself.")
+            Message.error(player, "Você não pode fazer um tratado de paz consigo mesmo.")
             return
         }
 
@@ -139,7 +139,7 @@ public class PeaceCommand : CommandExecutor, TabCompleter {
                 for ( r in townNation.residents ) {
                     val p = r.player()
                     if ( p !== null ) {
-                        Message.print(p, "Your nation is negotiating peace with ${enemyName}")
+                        Message.print(p, "Sua nação está negociando a paz com ${enemyName}")
                     }
                 }
             }

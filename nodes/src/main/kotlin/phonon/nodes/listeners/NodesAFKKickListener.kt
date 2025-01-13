@@ -14,7 +14,7 @@ import phonon.nodes.Config
 import phonon.nodes.Nodes
 
 val AFK_MESSAGES = listOf(
-    "You have been idle for too long!"
+    "Você ficou ocioso por muito tempo!"
 )
 
 public class NodesPlayerAFKKickListener: Listener {

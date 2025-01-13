@@ -32,8 +32,8 @@ public enum class PeaceRequest {
 }
 
 // errors
-public val ErrorPeaceRequestNotEnemies = Exception("Not enemies")
-public val ErrorPeaceRequestAlreadyCreated = Exception("Already sent a peace request")
+public val ErrorPeaceRequestNotEnemies = Exception("Não inimigos")
+public val ErrorPeaceRequestAlreadyCreated = Exception("Já enviei um pedido de paz")
 
 // timeout for peace request to cancel (default 1200 ticks ~ 1 minute)
 private const val PEACE_REQUEST_TIMEOUT: Long = 1200L
@@ -152,7 +152,7 @@ public object Peace {
             for ( r in creator.residents ) {
                 val p = r.player()
                 if ( p !== null ) {
-                    Message.print(p, "${ChatColor.DARK_RED}Your peace offer to ${target.name} was ignored...")
+                    Message.print(p, "${ChatColor.DARK_RED}Sua oferta de paz para ${target.name} foi ignorada...")
                 }
             }
         }

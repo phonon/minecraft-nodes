@@ -43,59 +43,59 @@ val ICON_EMPTY = ItemStack(Material.AIR, 1)
 // icon for letting other party occupy your territory
 val ICON_OCCUPY = ItemIcon(
     ItemStack(Material.DIRT, 1, 2.toShort()),
-    "${ChatColor.RED}${ChatColor.BOLD}Territory Occupation",
+    "${ChatColor.RED}${ChatColor.BOLD}Ocupação do Território",
     listOf(
-        "${ChatColor.WHITE}Give territories for occupation, or transfer occupied territories",
-        "${ChatColor.WHITE}${ChatColor.BOLD}Click to select territory."
+        "${ChatColor.WHITE}Dar territórios para ocupação ou transferir territórios ocupados",
+        "${ChatColor.WHITE}${ChatColor.BOLD}Clique para selecionar o território."
     )
 )
 
 // icon for letting other party annex your territory
 val ICON_ANNEX = ItemIcon(
     ItemStack(Material.GRASS, 1),
-    "${ChatColor.RED}${ChatColor.BOLD}Cede Territory",
+    "${ChatColor.RED}${ChatColor.BOLD}Cede Território",
     listOf(
-        "${ChatColor.WHITE}Other town will annex this territory",
-        "${ChatColor.WHITE}${ChatColor.BOLD}Click to select territory."
+        "${ChatColor.WHITE}Outra cidade anexará este território",
+        "${ChatColor.WHITE}${ChatColor.BOLD}Clique para selecionar o território."
     )
 )
 
 // icon for rejecting deal
 val ICON_REJECT = ItemIcon(
     GUI_CONCRETE[GuiColor.RED.ordinal].clone(),
-    "${ChatColor.DARK_RED}${ChatColor.BOLD}Reject Treaty",
+    "${ChatColor.DARK_RED}${ChatColor.BOLD}Rejeitar Tratado",
     listOf(
-        "${ChatColor.WHITE}Rejects and deletes this peace treaty.",
-        "${ChatColor.WHITE}If you want to continue negotiating later, DO NOT PRESS THIS, instead close inventory with [Escape]."
+        "${ChatColor.WHITE}Rejeita e elimina este tratado de paz.",
+        "${ChatColor.WHITE}Se você quiser continuar negociando mais tarde, NÃO PRESSIONE ISTO, em vez disso feche o inventário com [Escape]."
     )
 )
 
 // icon for offering terms
 val ICON_OFFER = ItemIcon(
     GUI_CONCRETE[GuiColor.GREEN.ordinal].clone(),
-    "${ChatColor.GREEN}${ChatColor.BOLD}Offer Treaty",
+    "${ChatColor.GREEN}${ChatColor.BOLD}Tratado de Oferta",
     listOf(
-        "${ChatColor.WHITE}Click to offer treaty terms.",
-        "${ChatColor.WHITE}When both parties offer, treaty will be locked for final confirmation."
+        "${ChatColor.WHITE}Clique para oferecer os termos do tratado.",
+        "${ChatColor.WHITE}Quando ambas as partes oferecerem, o tratado será fechado para confirmação final."
     )
 )
 
 // icon for revising terms
 val ICON_REVISE = ItemIcon(
     GUI_CONCRETE[GuiColor.ORANGE.ordinal].clone(),
-    "${ChatColor.WHITE}${ChatColor.BOLD}Revise Treaty",
+    "${ChatColor.WHITE}${ChatColor.BOLD}Revisar Tratado",
     listOf(
-        "${ChatColor.WHITE}Click to edit treaty terms"
+        "${ChatColor.WHITE}Clique para editar os termos do tratado"
     )
 )
 
 // icon for confirming terms
 val ICON_CONFIRM = ItemIcon(
     GUI_CONCRETE[GuiColor.GREEN.ordinal].clone(),
-    "${ChatColor.GREEN}${ChatColor.BOLD}Confirm Treaty",
+    "${ChatColor.GREEN}${ChatColor.BOLD}Confirmar Tratado",
     listOf(
-        "${ChatColor.WHITE}Finalize and accept treaty terms",
-        "${ChatColor.WHITE}When both parties confirm, treaty will execute."
+        "${ChatColor.WHITE}Finalizar e aceitar os termos do tratado",
+        "${ChatColor.WHITE}Quando ambas as partes confirmarem, o tratado será executado."
     )
 )
 
@@ -104,14 +104,14 @@ public fun renderTreatyTermOccupation(screen: GuiWindow, x: Int, y: Int, treaty:
     val terrId = term.territoryId
     val terr = Nodes.getTerritoryFromId(terrId)
     if ( terr === null ) {
-        Nodes.logger?.severe("renderTreatyTermOccupation(): territory ${terrId} not found")
+        Nodes.logger?.severe("renderTreatyTermOccupation(): território ${terrId} não encontrado")
         return
     }
 
     val title = if ( terr.name != "" ) {
-        "${ChatColor.RED}${ChatColor.BOLD}${term.receiver.name} will occupy ${terr.name} (ID: ${terr.id})"
+        "${ChatColor.RED}${ChatColor.BOLD}${term.receiver.name} vai ocupar ${terr.name} (ID: ${terr.id})"
     } else {
-        "${ChatColor.RED}${ChatColor.BOLD}${term.receiver.name} will occupy ID: ${terr.id}"
+        "${ChatColor.RED}${ChatColor.BOLD}${term.receiver.name} ocupará ID: ${terr.id}"
     }
     
     val propertiesList: List<String> = listOf(
@@ -150,14 +150,14 @@ public fun renderTreatyTermRelease(screen: GuiWindow, x: Int, y: Int, treaty: Tr
     val terrId = term.territoryId
     val terr = Nodes.getTerritoryFromId(terrId)
     if ( terr === null ) {
-        Nodes.logger?.severe("renderTreatyTermRelease(): territory ${terrId} not found")
+        Nodes.logger?.severe("renderTreatyTermRelease(): território ${terrId} não encontrado")
         return
     }
 
     val title = if ( terr.name != "" ) {
-        "${ChatColor.RED}${ChatColor.BOLD}${term.receiver.name} will release ${terr.name} (ID: ${terr.id})"
+        "${ChatColor.RED}${ChatColor.BOLD}${term.receiver.name} vai liberar ${terr.name} (ID: ${terr.id})"
     } else {
-        "${ChatColor.RED}${ChatColor.BOLD}${term.receiver.name} will release ID: ${terr.id}"
+        "${ChatColor.RED}${ChatColor.BOLD}${term.receiver.name} vai liberar ID: ${terr.id}"
     }
     
     val propertiesList: List<String> = listOf(

@@ -42,7 +42,7 @@ public data class TreatyTermOccupation(
             
             val territoryName = if ( territory.name !== "" ) "${territory.name} " else territory.name
 
-            Message.broadcast("${ChatColor.BOLD}${receiver.name} is occupying territory ${territoryName}(id=${territory.id}) by treaty with ${provider.name}")
+            Message.broadcast("${ChatColor.BOLD}${receiver.name} está ocupando o território ${territoryName}(is=${territory.id}) por tratado com ${provider.name}")
         }
     }
 
@@ -64,10 +64,10 @@ public data class TreatyTermRelease(
             val territoryName = if ( territory.name !== "" ) "${territory.name} " else territory.name
 
             if ( territory.town != null ) {
-                Message.broadcast("${ChatColor.BOLD}${provider.name} returned captured territory ${territoryName}(id=${territory.id}) to ${territory.town?.name} by treaty with ${receiver.name}")
+                Message.broadcast("${ChatColor.BOLD}${provider.name} retornou o território capturado ${territoryName}(id=${territory.id}) para ${territory.town?.name} por tratado com ${receiver.name}")
             }
             else {
-                Message.broadcast("${ChatColor.BOLD}${provider.name} released captured territory ${territoryName}(id=${territory.id}) by treaty with ${receiver.name}")
+                Message.broadcast("${ChatColor.BOLD}${provider.name} território capturado liberado ${territoryName}(is=${territory.id}) por tratado com ${receiver.name}")
             }
         }
     }

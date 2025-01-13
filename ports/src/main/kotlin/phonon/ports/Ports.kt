@@ -242,7 +242,7 @@ public object PortCommand: CommandExecutor, TabCompleter {
     }
 
     private fun printHelp(sender: CommandSender) {
-        Message.print(sender, "${ChatColor.AQUA}${ChatColor.BOLD}[Ports] for Mineman 1.16.4")
+        Message.print(sender, "${ChatColor.AQUA}${ChatColor.BOLD}[Portos] para Nodes")
         Message.print(sender, "${ChatColor.AQUA}/port help${ChatColor.WHITE}: help")
         Message.print(sender, "${ChatColor.AQUA}/port list${ChatColor.WHITE}: list all ports")
         Message.print(sender, "${ChatColor.AQUA}/port info${ChatColor.WHITE}: print info about a port")

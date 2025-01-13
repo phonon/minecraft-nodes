@@ -54,12 +54,12 @@ public class AllyCommand : CommandExecutor, TabCompleter {
 
         val nation = town.nation
         if ( nation !== null && town !== nation.capital ) {
-            Message.error(player, "Only the nation's capital town can offer/accept alliances")
+            Message.error(player, "Somente a capital do país pode oferecer/aceitar alianças")
             return true
         }
 
         if ( resident !== town.leader && !town.officers.contains(resident) ) {
-            Message.error(player, "Only the leader and officers can offer/accept alliances")
+            Message.error(player, "Somente o líder e os oficiais podem oferecer/aceitar alianças")
             return true
         }
 
@@ -77,11 +77,11 @@ public class AllyCommand : CommandExecutor, TabCompleter {
     }
 
     private fun printHelp(sender: CommandSender) {
-        Message.print(sender, "[Nodes] Ally commands:")
-        Message.print(sender, "/ally [town]${ChatColor.WHITE}: Offer/accept alliance with town")
-        Message.print(sender, "/ally [nation]${ChatColor.WHITE}: Offer/accept alliance with nation")
-        Message.print(sender, "/unally [town]${ChatColor.WHITE}: Break alliance with town")
-        Message.print(sender, "/unally [nation]${ChatColor.WHITE}: Break alliance with nation")
+        Message.print(sender, "[Nodes] Comandos aliados:")
+        Message.print(sender, "/ally [town]${ChatColor.WHITE}: Offer/accept aliança com a cidade")
+        Message.print(sender, "/ally [nation]${ChatColor.WHITE}: Offer/accept aliança com a nação")
+        Message.print(sender, "/unally [town]${ChatColor.WHITE}: Romper aliança com a cidade")
+        Message.print(sender, "/unally [nation]${ChatColor.WHITE}: Romper aliança com a nação")
         return
     }
 
@@ -109,13 +109,13 @@ public class AllyCommand : CommandExecutor, TabCompleter {
             return
         }
         
-        Message.error(player, "Town or nation \"${target}\" does not exist")
+        Message.error(player, "Cidade ou nação \"${target}\" não existe")
     }
 
     // offer alliance, other side must offer alliance to accept
     private fun offerAlliance(player: Player, town: Town, other: Town, townNation: Nation?, otherNation: Nation?) {
         if ( town === other ) {
-            Message.error(player, "You cannot make a peace treaty with yourself.")
+            Message.error(player, "Você não pode fazer um tratado de paz consigo mesmo.")
             return
         }
         
@@ -137,7 +137,7 @@ public class AllyCommand : CommandExecutor, TabCompleter {
 
                 // message that alliance is being requested
                 AllianceRequest.NEW -> {
-                    val thisSideMsg = "You are offering an alliance to ${otherSideName}"
+                    val thisSideMsg = "Você está oferecendo uma aliança para ${otherSideName}"
                     for ( r in town.residents ) {
                         val player = r.player()
                         if ( player !== null ) {
@@ -145,7 +145,7 @@ public class AllyCommand : CommandExecutor, TabCompleter {
                         }
                     }
 
-                    val otherSideMsg = "${thisSideName} is offering an alliance, use \"/ally ${thisSideName}\" to accept"
+                    val otherSideMsg = "${thisSideName} está oferecendo uma aliança, use \"/ally ${thisSideName}\" para aceitar"
                     for ( r in other.residents ) {
                         val player = r.player()
                         if ( player !== null ) {
@@ -156,15 +156,15 @@ public class AllyCommand : CommandExecutor, TabCompleter {
 
                 // broadcast that alliance was created
                 AllianceRequest.ACCEPTED -> {
-                    Message.broadcast("${thisSideName} has formed an alliance with ${otherSideName}")
+                    Message.broadcast("${thisSideName} formou uma aliança com ${otherSideName}")
                 }
             }
         }
         else {
             when ( result.exceptionOrNull() ) {
-                ErrorAllyRequestEnemies -> Message.error(player, "You cannot ally an enemy")
-                ErrorAllyRequestAlreadyAllies -> Message.error(player, "You are already allied with this town or nation")
-                ErrorPeaceRequestAlreadyCreated -> Message.error(player, "You already sent an alliance request")
+                ErrorAllyRequestEnemies -> Message.error(player, "Você não pode se aliar a um inimigo")
+                ErrorAllyRequestAlreadyAllies -> Message.error(player, "Você já está aliado a esta cidade ou nação")
+                ErrorPeaceRequestAlreadyCreated -> Message.error(player, "Você já enviou uma solicitação de aliança")
             }
         }
 

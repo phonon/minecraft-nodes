@@ -36,17 +36,18 @@ public class NodesCommand : CommandExecutor, TabCompleter {
             
         // no args, print plugin info
         if ( args.size == 0 ) {
-            Message.print(sender, "${ChatColor.BOLD}Nodes ${Nodes.version}")
+            Message.print(sender, "${ChatColor.BOLD}Nodes ${Nodes.version} - MaMatheus07")
+            Message.print(sender, "${ChatColor.BOLD}O LimboNetwork usa essa versão personalizado por MaMatheus07")
 
             // print number of resource nodes and territories loaded
-            Message.print(sender, "World info:")
-            Message.print(sender, "- Resource Nodes${ChatColor.WHITE}: ${Nodes.getResourceNodeCount()}")
-            Message.print(sender, "- Territories${ChatColor.WHITE}: ${Nodes.getTerritoryCount()}")
-            Message.print(sender, "- Residents${ChatColor.WHITE}: ${Nodes.getResidentCount()}")
+            Message.print(sender, "Informações do mundo:")
+            Message.print(sender, "- Recursos Nodes${ChatColor.WHITE}: ${Nodes.getResourceNodeCount()}")
+            Message.print(sender, "- Territórios${ChatColor.WHITE}: ${Nodes.getTerritoryCount()}")
+            Message.print(sender, "- Residentes${ChatColor.WHITE}: ${Nodes.getResidentCount()}")
             Message.print(sender, "- Towns${ChatColor.WHITE}: ${Nodes.getTownCount()}")
-            Message.print(sender, "- Nations${ChatColor.WHITE}: ${Nodes.getNationCount()}")
+            Message.print(sender, "- Nações${ChatColor.WHITE}: ${Nodes.getNationCount()}")
 
-            Message.print(sender, "Use \"/nodes help\" to see subcommands")
+            Message.print(sender, "Use \"/nodes help\" para ver subcomandos e tbm Use \"/mapa\" para acessar o mapa virtual")
 
             return true
         }
@@ -63,7 +64,7 @@ public class NodesCommand : CommandExecutor, TabCompleter {
             "player" -> printPlayerInfo(sender, args)
             "players" -> printPlayerInfo(sender, args)
             "war" -> printWarInfo(sender, args)
-            else -> { Message.error(sender, "Invalid command, use \"/nodes help\"") }
+            else -> { Message.error(sender, "Comando inválido, use \"/nodes help\"") }
         }
 
         return true
@@ -113,13 +114,13 @@ public class NodesCommand : CommandExecutor, TabCompleter {
      * Prints list of commands
      */
     private fun printHelp(sender: CommandSender) {
-        Message.print(sender, "${ChatColor.BOLD}[Nodes] World info commands:")
-        Message.print(sender, "/nodes resource${ChatColor.WHITE}: Get a resource node's properties")
-        Message.print(sender, "/nodes territory${ChatColor.WHITE}: Get territory info")
-        Message.print(sender, "/nodes town${ChatColor.WHITE}: Get town info")
-        Message.print(sender, "/nodes nation${ChatColor.WHITE}: Get nation info")
-        Message.print(sender, "/nodes player${ChatColor.WHITE}: Get player info")
-        Message.print(sender, "/nodes war${ChatColor.WHITE}: Current war status")
+        Message.print(sender, "${ChatColor.BOLD}[Nodes] Comandos de informações do mundo:")
+        Message.print(sender, "/nodes resource${ChatColor.WHITE}: Obter as propriedades de um nó de recurso")
+        Message.print(sender, "/nodes territory${ChatColor.WHITE}: Obter informações do território")
+        Message.print(sender, "/nodes town${ChatColor.WHITE}: Obter informações da cidade")
+        Message.print(sender, "/nodes nation${ChatColor.WHITE}: Obter informações da nação")
+        Message.print(sender, "/nodes player${ChatColor.WHITE}: Obter informações do jogador")
+        Message.print(sender, "/nodes war${ChatColor.WHITE}: Status atual da guerra")
         return
     }
 
@@ -132,11 +133,11 @@ public class NodesCommand : CommandExecutor, TabCompleter {
      */
     private fun printResourceNodeInfo(sender: CommandSender, args: Array<String>) {
         if ( args.size < 2 ) {
-            Message.print(sender, "${ChatColor.BOLD}Resource nodes:")
+            Message.print(sender, "${ChatColor.BOLD}Recursos nodes:")
             for ( v in Nodes.resourceNodes.values ) {
                 Message.print(sender, "- ${v.name}")
             }
-            Message.print(sender, "Use \"/nodes resource [name]\" to get more info")
+            Message.print(sender, "Use \"/nodes resource [name]\" para obter mais informações")
         }
         else {
             // parse resource node name
@@ -146,7 +147,7 @@ public class NodesCommand : CommandExecutor, TabCompleter {
                 resource.printInfo(sender)
             }
             else {
-                Message.error(sender, "Invalid resource node \"${name}\"")
+                Message.error(sender, "Resource node \"${name}\" inválido")
             }
         }
        
@@ -168,11 +169,11 @@ public class NodesCommand : CommandExecutor, TabCompleter {
                 val loc = player.getLocation()
                 val getTerritory = Nodes.getTerritoryFromBlock(loc.x.toInt(), loc.z.toInt())
 
-                Message.print(sender, "Territory at current location:")
-                Message.print(sender, "(Other usage: \"/nodes territory [id]\")")
+                Message.print(sender, "Território na localização atual:")
+                Message.print(sender, "(Outro uso: \"/nodes territory [id]\")")
 
                 if ( getTerritory == null ) {
-                    Message.error(sender, "No territory at current location")
+                    Message.error(sender, "Nenhum território na localização atual")
                     return
                 }
 
@@ -180,8 +181,8 @@ public class NodesCommand : CommandExecutor, TabCompleter {
             }
             // console user, just print territory count
             else {
-                Message.print(sender, "Territories: ${Nodes.getTerritoryCount()}")
-                Message.print(sender, "Usage: \"/nodes territory [id]\"")
+                Message.print(sender, "Territórios: ${Nodes.getTerritoryCount()}")
+                Message.print(sender, "Use: \"/nodes territory [id]\"")
                 return
             }
         }
@@ -189,7 +190,7 @@ public class NodesCommand : CommandExecutor, TabCompleter {
             // try parse input as id, then try to get territory with that id
             val getTerritory = args[1].toIntOrNull()?.let { id -> Nodes.territories[TerritoryId(id)] }
             if ( getTerritory == null ) {
-                Message.error(sender, "Invalid territory id \"${args[1]}\"")
+                Message.error(sender, "ID de território inválido \"${args[1]}\"")
                 return
             }
 
@@ -211,7 +212,7 @@ public class NodesCommand : CommandExecutor, TabCompleter {
     private fun printTownInfo(sender: CommandSender, args: Array<String>) {
         // print list of all towns and their player count
         if ( args.size < 2 ) {
-            Message.print(sender, "${ChatColor.BOLD}Towns (${Nodes.getTownCount()}): Showing [Players] [Territories]")
+            Message.print(sender, "${ChatColor.BOLD}Cidades (${Nodes.getTownCount()}): Mostrando [Players] [Territories]")
             val towns = Nodes.towns.values.toMutableList()
             towns.sortByDescending { it.residents.size }
 
@@ -219,7 +220,7 @@ public class NodesCommand : CommandExecutor, TabCompleter {
                 Message.print(sender, "- ${t.name}${ChatColor.WHITE}: ${t.residents.size}P ${t.territories.size}T")
             }
 
-            Message.print(sender, "Use \"/nodes town [name]\" to get a town's info")
+            Message.print(sender, "Use \"/nodes town [name]\" para obter informações de uma cidade")
         }
         // print specific town info
         else {
@@ -228,7 +229,7 @@ public class NodesCommand : CommandExecutor, TabCompleter {
                 town.printInfo(sender)
             }
             else {
-                Message.error(sender, "Invalid town name \"${args[1]}\"")
+                Message.error(sender, "Nome da cidade inválido \"${args[1]}\"")
             }
         }
         
@@ -244,7 +245,7 @@ public class NodesCommand : CommandExecutor, TabCompleter {
     private fun printNationInfo(sender: CommandSender, args: Array<String>) {
         // print list of all nations and their town + player count
         if ( args.size < 2 ) {
-            Message.print(sender, "${ChatColor.BOLD}Nations (${Nodes.getNationCount()}):")
+            Message.print(sender, "${ChatColor.BOLD}Nações (${Nodes.getNationCount()}):")
             val nations = Nodes.nations.values.toMutableList()
             nations.sortBy { it.name }
 
@@ -252,7 +253,7 @@ public class NodesCommand : CommandExecutor, TabCompleter {
                 Message.print(sender, "- ${n.name}${ChatColor.WHITE}")
             }
 
-            Message.print(sender, "Use \"/nodes nation [name]\" to get a nation's info")
+            Message.print(sender, "Use \"/nodes nation [name]\" para obter informações de uma nação")
         }
         // print specific town info
         else {
@@ -261,7 +262,7 @@ public class NodesCommand : CommandExecutor, TabCompleter {
                 nation.printInfo(sender)
             }
             else {
-                Message.error(sender, "Invalid nation name \"${args[1]}\"")
+                Message.error(sender, "Nome de nação inválido \"${args[1]}\"")
             }
         }
     }
@@ -272,7 +273,7 @@ public class NodesCommand : CommandExecutor, TabCompleter {
      */
     private fun printPlayerInfo(sender: CommandSender, args: Array<String>) {
         if ( args.size < 2 ) {
-            Message.error(sender, "Usage: \"/nodes player [name]\"")
+            Message.error(sender, "Usa: \"/nodes player [name]\"")
         }
         else {
             val resident = Nodes.getResidentFromName(args[1])
@@ -280,7 +281,7 @@ public class NodesCommand : CommandExecutor, TabCompleter {
                 resident.printInfo(sender)
             }
             else {
-                Message.error(sender, "Invalid player name \"${args[1]}\"")
+                Message.error(sender, "Nome de jogador inválido \"${args[1]}\"")
             }
         }
     }
@@ -296,7 +297,7 @@ public class NodesCommand : CommandExecutor, TabCompleter {
         }
         // attempt modify war state
         else {
-            Message.error(sender, "Toggle using admin command: \"/nodesadmin war [enable|disable]\"")
+            Message.error(sender, "Alternar usando o comando admin: \"/nodesadmin war [enable|disable]\"")
         }
     }
 }

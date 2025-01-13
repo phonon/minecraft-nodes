@@ -45,6 +45,8 @@ import phonon.nodes.chat.ChatMode
 import phonon.nodes.listeners.NodesPlayerChestProtectListener
 import phonon.nodes.war.FlagWar
 import phonon.nodes.war.Truce
+import phonon.nodes.UpdateChecker
+import kotlin.math.floor
 
 // backup format
 private val BACKUP_DATE_FORMATTER = SimpleDateFormat("yyyy.MM.dd.HH.mm.ss"); 
@@ -55,7 +57,7 @@ private val BACKUP_DATE_FORMATTER = SimpleDateFormat("yyyy.MM.dd.HH.mm.ss");
 public object Nodes {
     
     // version string
-    internal val version: String = "1.16.5 v0.0.10"
+    internal val version: String = "0.1.0"
 
     // library of resource node definitions
     internal val resourceNodes: HashMap<String, ResourceNode> = hashMapOf()
@@ -130,7 +132,7 @@ public object Nodes {
         // get config file
         val configFile = File(plugin.getDataFolder().getPath(), "config.yml")
         if ( !configFile.exists() ) {
-            logger.info("No config found: generating default config.yml")
+            logger.info("Nenhuma configuração encontrada: gerando config.yml padrão")
             plugin.saveDefaultConfig()
         }
         
@@ -264,11 +266,11 @@ public object Nodes {
                                 neighborResourcesToLoad.add(nnId)
                             }
                         } else {
-                            Nodes.logger!!.warning("`loadTerritories()` Territory ${id} neighbor ${neighborId} does not exist")
+                            Nodes.logger!!.warning("`loadTerritories()` Território ${id} vizinho ${neighborId} não existe")
                         }
                     }
                 } else {
-                    Nodes.logger!!.warning("`loadTerritories()` reloading territory ${id} does not exist")
+                    Nodes.logger!!.warning("O território de recarga `loadTerritories()` ${id} não existe")
                 }
             }
 
@@ -276,12 +278,12 @@ public object Nodes {
                 val neighborTerr = Nodes.territories[id]
                 if ( neighborTerr != null ) {
                     val resources = neighborTerr.resourceNodes
-                        .map { name -> Nodes.resourceNodes[name] ?: throw Exception("Resource node '${name}' does not exist (for territory id=${neighborTerr.id})") }
+                        .map { name -> Nodes.resourceNodes[name] ?: throw Exception("O Recursos Nodes '${name}' não existe (para o território id=${neighborTerr.id})") }
                         .sortedBy { r -> r.priority }
                     
                     terrResourceGraph[id] = resources.fold(Config.globalResources.copy(), { terr, r -> r.apply(terr) })
                 } else {
-                    Nodes.logger!!.warning("`loadTerritories()` neighbor territory ${id} does not exist")
+                    Nodes.logger!!.warning("O território vizinho `loadTerritories()` ${id} não existe")
                 }
             }
         }
@@ -289,7 +291,7 @@ public object Nodes {
         // adds territories to be loaded to terrResourceGraph
         for ( terr in territoryPreprocessing ) {
             val resources = terr.resourceNodes
-                .map { name -> Nodes.resourceNodes[name] ?: throw Exception("Resource node '${name}' does not exist (for territory id=${terr.id})") }
+                .map { name -> Nodes.resourceNodes[name] ?: throw Exception("O Recursos Nodes '${name}' não existe (para o território id=${terr.id})") }
                 .sortedBy { r -> r.priority }
             
             terrResourceGraph[terr.id] = resources.fold(Config.globalResources.copy(), { tr, r -> r.apply(tr) })
@@ -337,7 +339,7 @@ public object Nodes {
                 }
                 terrResourceGraph[terr.id] = terrAfterNeighborModifiers
             } else {
-                Nodes.logger?.warning("`loadTerritories()` Invalid territory id: ${terr.id}")
+                Nodes.logger?.warning("`loadTerritories()` ID de território inválido: ${terr.id}")
             }
         }
 
@@ -346,7 +348,7 @@ public object Nodes {
         for ( t in territoriesToBuild ) {
             // ensure coreChunk inside chunks
             if ( !t.chunks.contains(t.core) ) {
-                Nodes.logger?.warning("[Nodes] Territory ${t.id} chunk does not contain core")
+                Nodes.logger?.warning("[Nodes] A chank do território ${t.id} não contém núcleo")
                 return
             }
 
@@ -483,12 +485,12 @@ public object Nodes {
                 Nodes.war.load()
             }
             else {
-                System.err.println("No towns found: ${Config.pathTowns.toString()}")
+                System.err.println("Nenhuma cidade encontrada: ${Config.pathTowns.toString()}")
                 return true
             }
         }
         else {
-            System.err.println("Failed to load world: ${Config.pathWorld.toString()}")
+            System.err.println("Falha ao carregar o mundo: ${Config.pathWorld.toString()}")
             return false
         }
 
@@ -520,7 +522,7 @@ public object Nodes {
                 )
             }
 
-            println("[Nodes] Saving world: ${timeUpdate.toString()}ns")
+            println("[Nodes] Salvando o mundo: ${timeUpdate.toString()}ns")
 
             // write file in async thread
             // callback: copy to dynmap folder when save done
@@ -551,7 +553,7 @@ public object Nodes {
                 }
             }
 
-            println("[Nodes] Saving world: ${timeUpdate.toString()}ns")
+            println("[Nodes] Salvando o mundo: ${timeUpdate.toString()}ns")
 
             // write file in async thread
             // callback: copy to dynmap folder when save done
@@ -1065,8 +1067,8 @@ public object Nodes {
             if ( resident?.minimap != null ) {
                 // get current location coord
                 val loc = player.getLocation()
-                val coordX = kotlin.math.floor(loc.x).toInt()
-                val coordZ = kotlin.math.floor(loc.z).toInt()
+                val coordX = floor(loc.x).toInt()
+                val coordZ = floor(loc.z).toInt()
                 val coord = Coord.fromBlockCoords(coordX, coordZ)
                 resident.updateMinimap(coord)
             }
@@ -1507,7 +1509,7 @@ public object Nodes {
 
         for ( town in Nodes.towns.values ) {
             if ( town.isOverClaimsMax ) {
-                val msg = "${ChatColor.DARK_RED}Your town is over max claims: ${town.claimsUsed}/${town.claimsMax}, you have a ${resourcePenalty}"
+                val msg = "${ChatColor.DARK_RED}Sua cidade atingiu o limite máximo de reivindicações: ${town.claimsUsed}/${town.claimsMax}, você tem uma ${resourcePenalty}"
                 for ( r in town.residents ) {
                     val player = r.player()
                     if ( player !== null ) {
@@ -1698,7 +1700,7 @@ public object Nodes {
                 // destroy town and broadcast
                 Nodes.destroyTown(oldTown)
 
-                Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}Town ${oldTown.name} was completely annexed by ${town.name}")
+                Message.broadcast("${ChatColor.DARK_RED}${ChatColor.BOLD}A cidade ${oldTown.name} foi completamente anexada por ${town.name}")
             }
             // else, just a normal territory
             else {
@@ -2338,7 +2340,7 @@ public object Nodes {
                 for ( r in newCapital.residents ) {
                     val player = r.player()
                     if ( player !== null ) {
-                        Message.print(player, "Your town is now the capital of ${nation.name}")
+                        Message.print(player, "Sua cidade agora é a capital de ${nation.name}")
                     }
                 }
             }
@@ -2535,7 +2537,7 @@ public object Nodes {
         }
 
         // message players ingame that income collected
-        Message.broadcast("Towns have collected income (use \"/t income\" to get)")
+        Message.broadcast("As cidades coletaram renda (use \"/t income\" para obter)")
     }
 
     // ==============================================

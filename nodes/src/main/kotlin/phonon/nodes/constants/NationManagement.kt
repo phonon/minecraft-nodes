@@ -6,11 +6,11 @@
 package phonon.nodes.constants
 
 // exceptions during nation creation
-public val ErrorNationExists = Exception("Nation name already exists")
-public val ErrorTownHasNation = Exception("Town already has a nation")
-public val ErrorPlayerHasNation = Exception("Player already has a nation")
-public val ErrorPlayerNotInTown = Exception("Player not in this town")
-public val ErrorNationDoesNotHaveTown = Exception("Nation does not have town")
+public val ErrorNationExists = Exception("O nome da nação já existe")
+public val ErrorTownHasNation = Exception("A cidade já tem uma nação")
+public val ErrorPlayerHasNation = Exception("O jogador já tem uma nação")
+public val ErrorPlayerNotInTown = Exception("Jogador não está nesta cidade")
+public val ErrorNationDoesNotHaveTown = Exception("Nação não tem cidade")
 
 // exception during loading nation
-public val ErrorTownDoesNotExist = Exception("Town does not exist")
+public val ErrorTownDoesNotExist = Exception("A cidade não existe")

@@ -113,8 +113,8 @@ public class Treaty(
             town1
         }
 
-        val msgRejector = "${ChatColor.DARK_RED}You have rejected peace terms with ${other.name}"
-        val msgOther = "${ChatColor.DARK_RED}${rejector.name} has rejected your peace terms"
+        val msgRejector = "${ChatColor.DARK_RED}Você rejeitou os termos de paz com ${other.name}"
+        val msgOther = "${ChatColor.DARK_RED}${rejector.name}rejeitou seus termos de paz"
         for ( resident in rejector.residents ) {
             val player = resident.player()
             if ( player != null ) {
@@ -215,7 +215,7 @@ public class Treaty(
         
         Treaty.delete(this)
 
-        Message.broadcast("${ChatColor.BOLD}${this.town1.name} has signed a peace treaty with ${this.town2.name}")
+        Message.broadcast("${ChatColor.BOLD}${this.town1.name} assinou um tratado de paz com ${this.town2.name}")
     }
 
     // add term to treaty

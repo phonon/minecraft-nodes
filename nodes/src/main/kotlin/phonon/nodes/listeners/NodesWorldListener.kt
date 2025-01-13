@@ -60,7 +60,7 @@ public class NodesWorldListener: Listener {
             if ( attack !== null ) {
                 event.setCancelled(true)
                 attack.cancel()
-                Message.broadcast("${ChatColor.GOLD}[War] Attack at (${block.x}, ${block.y}, ${block.z}) defeated by ${player.name}")
+                Message.broadcast("${ChatColor.GOLD}[War/Guerra] Ataque em (${block.x}, ${block.y}, ${block.z}) derrotado por ${player.name}")
             }
         }
         
@@ -82,7 +82,7 @@ public class NodesWorldListener: Listener {
             }
 
             event.setCancelled(true)
-            Message.error(player, "You cannot destroy here!")
+            Message.error(player, "Você não pode destruir aqui!")
             return
         }
 
@@ -105,7 +105,7 @@ public class NodesWorldListener: Listener {
         }
 
         event.setCancelled(true)
-        Message.error(player, "You cannot destroy here!")
+        Message.error(player, "Você não pode destruir aqui!")
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -153,7 +153,7 @@ public class NodesWorldListener: Listener {
                     if ( attack !== null ) {
                         if ( blockInWarFlagNoBuildRegion(block, attack) ) {
                             event.setCancelled(true)
-                            Message.error(player, "[War] Cannot build within ${Config.flagNoBuildDistance} blocks of war flags")
+                            Message.error(player, "[War/Guerra] Não é possível construir dentro de ${Config.flagNoBuildDistance} blocos de sinalizadores de guerra")
                             return
                         }
                     }
@@ -172,25 +172,25 @@ public class NodesWorldListener: Listener {
                     
                                 // reclaiming your town
                                 if ( townAttacked === town ) {
-                                    Message.broadcast("${ChatColor.DARK_RED}[War] ${event.player.name} is liberating ${townAttacked.name} at (${block.x}, ${block.y}, ${block.z})")
+                                    Message.broadcast("${ChatColor.DARK_RED}[War/Guerra] ${event.player.name} está libertando ${townAttacked.name} em (${block.x}, ${block.y}, ${block.z})")
                                 }
                                 else { // attacking enemy
-                                    Message.broadcast("${ChatColor.DARK_RED}[War] ${event.player.name} is attacking ${townAttacked.name} at (${block.x}, ${block.y}, ${block.z})")
+                                    Message.broadcast("${ChatColor.DARK_RED}[War/Guerra] ${event.player.name} está atacando ${townAttacked.name} em (${block.x}, ${block.y}, ${block.z})")
                                 }
                             }
                             else {
                                 when ( result.exceptionOrNull() ) {
-                                    ErrorNoTerritory -> Message.error(player, "[War] There is no territory here")
-                                    ErrorAlreadyUnderAttack -> Message.error(player, "[War] Chunk already under attack")
-                                    ErrorAlreadyCaptured -> Message.error(player, "[War] Chunk already captured by town or allies")
-                                    ErrorTownBlacklisted -> Message.error(player, "[War] Cannot attack this town (blacklisted)")
-                                    ErrorTownNotWhitelisted -> Message.error(player, "[War] Cannot attack this town (not whitelisted)")
-                                    ErrorNotEnemy -> Message.error(player, "[War] Chunk does not belong to an enemy")
-                                    ErrorNotBorderTerritory -> Message.error(player, "[War] You can only attack border territories")
-                                    ErrorChunkNotEdge -> Message.error(player, "[War] Must attack from territory edge or from captured chunk")
-                                    ErrorFlagTooHigh -> Message.error(player, "[War] Flag placement too high, cannot create flag")
-                                    ErrorSkyBlocked -> Message.error(player, "[War] Flag must see the sky")
-                                    ErrorTooManyAttacks -> Message.error(player, "[War] You cannot attack any more chunks at the same time")
+                                    ErrorNoTerritory -> Message.error(player, "[War/Guerra] Não há território aqui")
+                                    ErrorAlreadyUnderAttack -> Message.error(player, "[War/Guerra] Chunk já está sob ataque")
+                                    ErrorAlreadyCaptured -> Message.error(player, "[War/Guerra] Pedaço já capturado pela cidade ou aliados")
+                                    ErrorTownBlacklisted -> Message.error(player, "[War/Guerra] Não é possível atacar esta cidade (blacklisted)")
+                                    ErrorTownNotWhitelisted -> Message.error(player, "[War/Guerra] Não é possível atacar esta cidade(not whitelisted)")
+                                    ErrorNotEnemy -> Message.error(player, "[War/Guerra] Chunk não pertence a um inimigo")
+                                    ErrorNotBorderTerritory -> Message.error(player, "[War/Guerra] Você só pode atacar territórios fronteiriços")
+                                    ErrorChunkNotEdge -> Message.error(player, "[War/Guerra] Deve atacar da borda do território ou do pedaço capturado")
+                                    ErrorFlagTooHigh -> Message.error(player, "[War/Guerra] Colocação da bandeira muito alta, não é possível criar bandeira")
+                                    ErrorSkyBlocked -> Message.error(player, "[War/Guerra] A bandeira deve ver o céu")
+                                    ErrorTooManyAttacks -> Message.error(player, "[War/Guerra] Você não pode atacar mais pedaços ao mesmo tempo")
                                 }
                     
                                 // cancel event
@@ -198,7 +198,7 @@ public class NodesWorldListener: Listener {
                             }
                         }
                         else {
-                            Message.error(player, "[War] Cannot claim unless you are part of a town")
+                            Message.error(player, "[War/Guerra] Não pode reivindicar a menos que você faça parte de uma cidade")
                             event.setCancelled(true)
                         }
                     } else {
@@ -225,7 +225,7 @@ public class NodesWorldListener: Listener {
             }
 
             event.setCancelled(true)
-            Message.error(player, "You cannot build here!")
+            Message.error(player, "Você não pode construir aqui!")
             return
         }
 
@@ -253,7 +253,7 @@ public class NodesWorldListener: Listener {
         }
 
         event.setCancelled(true)
-        Message.error(player, "You cannot build here!")
+        Message.error(player, "Você não pode construir aqui!")
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -292,7 +292,7 @@ public class NodesWorldListener: Listener {
             }
 
             event.setCancelled(true)
-            Message.error(player, "You cannot use buckets here")
+            Message.error(player, "Você não pode usar baldes aqui")
             return
         }
 
@@ -315,7 +315,7 @@ public class NodesWorldListener: Listener {
         }
 
         event.setCancelled(true)
-        Message.error(player, "You cannot use buckets here")
+        Message.error(player, "Você não pode usar baldes aqui")
     }
 
     // handle placing water/lava onto block (can be used to destroy harvest crops)
@@ -414,7 +414,7 @@ public class NodesWorldListener: Listener {
                 // dont allow using block
                 val clickedBlock = event.getClickedBlock()
                 if ( clickedBlock !== null && INTERACTIVE_BLOCKS.contains(clickedBlock.getType()) ) {
-                    Message.error(player, "You cannot interact here!")
+                    Message.error(player, "Você não pode interagir aqui!")
                     event.setUseInteractedBlock(Result.DENY)
                 }
                 return
@@ -434,14 +434,14 @@ public class NodesWorldListener: Listener {
                     // check if chest protected
                     if ( town.protectedBlocks.contains(block) && !hasTownProtectedChestPermissions(town, resident) ) {
                         event.setCancelled(true)
-                        Message.error(player, "This chest is for trusted residents only")
+                        Message.error(player, "Este baú é somente para moradores de confiança")
                     }
 
                     return
                 }
                 
                 event.setCancelled(true)
-                Message.error(player, "You cannot use chests here!")
+                Message.error(player, "Você não pode usar baús aqui!")
                 return
             }
 
@@ -472,7 +472,7 @@ public class NodesWorldListener: Listener {
         }
         
         if ( action == Action.RIGHT_CLICK_BLOCK ) {
-            Message.error(player, "You cannot interact here!")
+            Message.error(player, "Você não pode interagir aqui!")
         }
     }
 
@@ -585,7 +585,7 @@ public class NodesWorldListener: Listener {
                     
                     if ( attack !== null ) {
                         attack.cancel()
-                        Message.broadcast("${ChatColor.GOLD}[War] Attack at (${block.x}, ${block.y}, ${block.z}) stopped by an explosion")
+                        Message.broadcast("${ChatColor.GOLD}[War/Guerra] Ataque em (${block.x}, ${block.y}, ${block.z}) interrompido por uma explosão")
                     }
                 }
             }
@@ -643,7 +643,7 @@ public class NodesWorldListener: Listener {
                     
                     if ( attack !== null ) {
                         attack.cancel()
-                        Message.broadcast("${ChatColor.GOLD}[War] Attack at (${block.x}, ${block.y}, ${block.z}) stopped by an explosion")
+                        Message.broadcast("${ChatColor.GOLD}[War/Guerra] Ataque em (${block.x}, ${block.y}, ${block.z}) interrompido por uma explosão")
                     }
                 }
             }

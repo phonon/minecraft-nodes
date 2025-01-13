@@ -12,10 +12,15 @@ import phonon.nodes.objects.Nametag
 import phonon.nodes.tasks.*
 import phonon.nodes.utils.loadLongFromFile
 import java.io.File
+import me.clip.placeholderapi.PlaceholderAPI
+import me.clip.placeholderapi.expansion.PlaceholderExpansion
+import org.phonon.nodes.NodesPlaceholderAPIExtension
 
 public class NodesPlugin : JavaPlugin() {
     
     override fun onEnable() {
+
+        server.pluginManager.registerEvents(PlayerJoinListener(), this)
         
         // measure load time
         val timeStart = System.currentTimeMillis()
@@ -33,14 +38,14 @@ public class NodesPlugin : JavaPlugin() {
         val dynmap = pluginManager.getPlugin("dynmap")
         if ( dynmap !== null ) {
             Nodes.hookDynmap()
-            logger.info("Using Dynmap v${dynmap.getDescription().getVersion()}")
+            logger.info("Usando Dynmap v${dynmap.getDescription().getVersion()}")
         }
 
         // protocol lib, may be needed?
         val protocolLib = pluginManager.getPlugin("ProtocolLib")
         if ( protocolLib !== null && Config.useNametags ) {
             Nodes.hookProtocolLib()
-            logger.info("Using ProtocolLib v${protocolLib.getDescription().getVersion()}")
+            logger.info("Usando ProtocolLib v${protocolLib.getDescription().getVersion()}")
         }
 
         // ===================================
@@ -52,7 +57,7 @@ public class NodesPlugin : JavaPlugin() {
 
         // try load world
         val pluginPath = Config.pathPlugin
-        logger.info("Loading world from: ${pluginPath}")
+        logger.info("Carregando mundo: ${pluginPath}")
         try {
             if ( Nodes.loadWorld() == true ) { // successful load
                 // print number of resource nodes and territories loaded
@@ -62,18 +67,18 @@ public class NodesPlugin : JavaPlugin() {
                 logger.info("- Towns: ${Nodes.getTownCount()}")
                 logger.info("- Nations: ${Nodes.getNationCount()}")
             } else {
-                logger.severe("Error loading world: Invalid world file at ${pluginPath}/${Config.pathWorld}")
+                logger.severe("Erro ao carregar o mundo: arquivo de mundo inválido em ${pluginPath}/${Config.pathWorld}")
                 if ( Config.disableWorldWhenLoadFails ) {
-                    logger.severe("Disabling world interactions due to world load error")
+                    logger.severe("Desabilitando interações mundiais devido a erro de carregamento mundial")
                     pluginManager.registerEvents(DisabledWorldListener(), this)
                     return
                 }
             }
         } catch (err: Exception) {
             err.printStackTrace()
-            logger.severe("Error loading world: ${err}")
+            logger.severe("Erro ao carregar o mundo: ${err}")
             if ( Config.disableWorldWhenLoadFails ) {
-                logger.severe("Disabling world interactions due to world load error")
+                logger.severe("Desabilitando interações mundiais devido a erro de carregamento mundial")
                 pluginManager.registerEvents(DisabledWorldListener(), this)
                 return
             }
@@ -95,6 +100,10 @@ public class NodesPlugin : JavaPlugin() {
         pluginManager.registerEvents(NodesPlayerMoveListener(), this)
         pluginManager.registerEvents(NodesSheepShearListener(), this)
         pluginManager.registerEvents(NodesNametagListener(), this)
+
+        if (server.pluginManager.getPlugin("PlaceholderAPI") != null) {
+            NodesPlaceholderAPIExtension(this).register()
+        }
 
         // register commands
         this.getCommand("town")?.setExecutor(TownCommand())
@@ -140,14 +149,19 @@ public class NodesPlugin : JavaPlugin() {
         // print load time
         val timeEnd = System.currentTimeMillis()
         val timeLoad = timeEnd - timeStart
-        logger.info("Enabled in ${timeLoad}ms")
+        logger.info("Ativado em ${timeLoad}ms")
+
+        NodesPlaceholderAPIExtension(this).register()
 
         // print success message
-        logger.info("now this is epic")
+        logger.info("agora isso é épico")
+
+        // INDIRETAS
+        logger.info("Façam seus servers nodes genéricos, copiem o Crusalis, copiem o Limbo, e se disserem que é cópia, digam que o MaMatheus07 copiou um servidor que acha que é dono do plugin!")
     }
 
     override fun onDisable() {
-        logger.info("wtf i hate xeth now")
+        logger.info("wtf eu odeio xeth agora")
 
         Nodes.enabled = false
 
