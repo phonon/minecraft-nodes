@@ -45,7 +45,6 @@ import phonon.nodes.chat.ChatMode
 import phonon.nodes.listeners.NodesPlayerChestProtectListener
 import phonon.nodes.war.FlagWar
 import phonon.nodes.war.Truce
-import phonon.nodes.UpdateChecker
 import kotlin.math.floor
 
 // backup format
@@ -57,7 +56,7 @@ private val BACKUP_DATE_FORMATTER = SimpleDateFormat("yyyy.MM.dd.HH.mm.ss");
 public object Nodes {
     
     // version string
-    internal val version: String = "0.1.0"
+    internal val version: String = "0.1.1"
 
     // library of resource node definitions
     internal val resourceNodes: HashMap<String, ResourceNode> = hashMapOf()

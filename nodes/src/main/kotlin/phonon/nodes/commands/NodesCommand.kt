@@ -36,8 +36,8 @@ public class NodesCommand : CommandExecutor, TabCompleter {
             
         // no args, print plugin info
         if ( args.size == 0 ) {
-            Message.print(sender, "${ChatColor.BOLD}Nodes ${Nodes.version} - MaMatheus07")
-            Message.print(sender, "${ChatColor.BOLD}O LimboNetwork usa essa versão personalizado por MaMatheus07")
+            Message.print(sender, "${ChatColor.BOLD}Nodes ${Nodes.version} - Criador Phonon - Motificado por MaMatheus07")
+            Message.print(sender, "${ChatColor.BOLD}O LimboNetwork usa essa versão personalizado por MaMatheus07 (TRADUÇÃO)")
 
             // print number of resource nodes and territories loaded
             Message.print(sender, "Informações do mundo:")
@@ -47,7 +47,7 @@ public class NodesCommand : CommandExecutor, TabCompleter {
             Message.print(sender, "- Towns${ChatColor.WHITE}: ${Nodes.getTownCount()}")
             Message.print(sender, "- Nações${ChatColor.WHITE}: ${Nodes.getNationCount()}")
 
-            Message.print(sender, "Use \"/nodes help\" para ver subcomandos e tbm Use \"/mapa\" para acessar o mapa virtual")
+            Message.print(sender, "Use \"/nodes help\" para ver subcomandos")
 
             return true
         }

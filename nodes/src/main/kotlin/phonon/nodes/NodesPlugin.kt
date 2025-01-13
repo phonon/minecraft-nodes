@@ -20,8 +20,6 @@ public class NodesPlugin : JavaPlugin() {
     
     override fun onEnable() {
 
-        server.pluginManager.registerEvents(PlayerJoinListener(), this)
-        
         // measure load time
         val timeStart = System.currentTimeMillis()
 
@@ -157,7 +155,7 @@ public class NodesPlugin : JavaPlugin() {
         logger.info("agora isso é épico")
 
         // INDIRETAS
-        logger.info("Façam seus servers nodes genéricos, copiem o Crusalis, copiem o Limbo, e se disserem que é cópia, digam que o MaMatheus07 copiou um servidor que acha que é dono do plugin!")
+        logger.info("Façam seus servers nodes genéricos, copiem o server gringo, copiem o Limbo, e se disserem que é cópia, digam que o MaMatheus07 copiou um servidor que acha que é dono do plugin!")
     }
 
     override fun onDisable() {

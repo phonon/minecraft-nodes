@@ -1,8 +1,11 @@
 main: phonon.nodes.NodesPlugin
 name: nodes
-description: Plugin do MaMatheus07 para LimboNetwork. Discord - https://discord.gg/cs7ZxX2vNt.
-author: MaMatheus07
-version: 0.1.0
+description: Plugin feito por Phonon(Xeth). E o MaMatheus07 fez algumas alterações (Exemplo -> tradução) para LimboNetwork. Discord - https://discord.gg/cs7ZxX2vNt.
+authors:
+  - Xeth
+  - MaMatheus07 (Que traduziu)
+website: https://github.com/mamatheus0077/minecraft-nodes
+version: 0.1.1
 api-version: 1.16
 softdepend: [kotlin, Essentials, PlaceholderAPI]
 commands:
