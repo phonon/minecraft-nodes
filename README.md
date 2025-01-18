@@ -1,10 +1,13 @@
 # Minecraft nodes plugin
 ![Nodes map screenshot](docs/src/images/nodes_map_example.jpg)
+
+
 Map painting but in block game. Contains server plugin and nodes dynmap viewer/editor extension.
 
 **Documentation:** <https://nodes.soy>  
 **Editor:** <https://editor.nodes.soy/earth.html>  
-**Nodes in action (by Jonathan):** <https://www.youtube.com/watch?v=RVtcc010FpM>
+
+**Fork MaMathues07**
 
 
 
@@ -14,8 +17,6 @@ minecraft-nodes/
  ├─ docs/                 - Documentation source
  ├─ dynmap/               - Dynmap editor/viewer
  ├─ nodes/                - Dynmap editor/viewer
- |   └─ lib/              - Libs that had to be split out
- |       └─ block_edit/   - Fast block editing lib
  ├─ ports/                - Nodes ports plugin
  └─ scripts/              - Utility scripts
 ```

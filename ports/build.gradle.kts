@@ -11,13 +11,13 @@ import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 version = ""
 
 // custom versioning flag
-val VERSION = "0.0.9"
+val VERSION = "0.1.1"
 
 // jvm target
 val JVM = 16 // 1.8 for 8, 11 for 11
 
 // base of output jar name
-val OUTPUT_JAR_NAME = "nodes-ports"
+val OUTPUT_JAR_NAME = "nodes-ports(forkMaMatheus07)"
 
 // target will be set to minecraft version by cli input parameter
 var target = ""
@@ -133,7 +133,7 @@ tasks {
 gradle.taskGraph.whenReady {
     tasks {
         named<ShadowJar>("shadowJar") {
-            baseName = "${OUTPUT_JAR_NAME}-${target}-${VERSION}"
+            baseName = "${OUTPUT_JAR_NAME}-${VERSION}"
             minimize() // FOR PRODUCTION USE MINIMIZE
         }
     }
