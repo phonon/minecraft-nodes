@@ -55,7 +55,7 @@ private val BACKUP_DATE_FORMATTER = SimpleDateFormat("yyyy.MM.dd.HH.mm.ss");
 public object Nodes {
     
     // version string
-    internal val version: String = "1.16.5 v0.0.10"
+    internal val version: String = "v0.1.1"
 
     // library of resource node definitions
     internal val resourceNodes: HashMap<String, ResourceNode> = hashMapOf()

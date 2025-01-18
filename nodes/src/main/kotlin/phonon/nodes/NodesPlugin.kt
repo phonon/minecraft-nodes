@@ -12,6 +12,9 @@ import phonon.nodes.objects.Nametag
 import phonon.nodes.tasks.*
 import phonon.nodes.utils.loadLongFromFile
 import java.io.File
+import me.clip.placeholderapi.PlaceholderAPI
+import me.clip.placeholderapi.expansion.PlaceholderExpansion
+import org.phonon.nodes.NodesPlaceholderAPIExtension
 
 public class NodesPlugin : JavaPlugin() {
     
@@ -112,6 +115,10 @@ public class NodesPlugin : JavaPlugin() {
         this.getCommand("allychat")?.setExecutor(AllyChatCommand())
         this.getCommand("player")?.setExecutor(PlayerCommand())
         this.getCommand("territory")?.setExecutor(TerritoryCommand())
+
+        if (server.pluginManager.getPlugin("PlaceholderAPI") != null) {
+            NodesPlaceholderAPIExtension(this).register()
+        }
         
         // override command aliases tab complete if they exist
         this.getCommand("t")?.setTabCompleter(this.getCommand("town")?.getExecutor() as TabCompleter)
@@ -141,6 +148,8 @@ public class NodesPlugin : JavaPlugin() {
         val timeEnd = System.currentTimeMillis()
         val timeLoad = timeEnd - timeStart
         logger.info("Enabled in ${timeLoad}ms")
+
+        NodesPlaceholderAPIExtension(this).register()
 
         // print success message
         logger.info("now this is epic")

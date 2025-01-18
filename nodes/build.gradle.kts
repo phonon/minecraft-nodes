@@ -11,13 +11,13 @@ import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 version = ""
 
 // custom versioning flag
-val VERSION = "0.0.10"
+val VERSION = "0.1.1"
 
 // jvm target
-val JVM = 16 // 1.8 for 8, 11 for 11
+val JVM = 17 // 1.8 for 8, 11 for 11
 
 // base of output jar name
-val OUTPUT_JAR_NAME = "nodes"
+val OUTPUT_JAR_NAME = "nodes-fork(MaMatheus07)"
 
 // target will be set to minecraft version by cli input parameter
 var target = ""
@@ -33,17 +33,21 @@ plugins {
 }
 
 repositories {
-    // Use jcenter for resolving dependencies.
-    // You can declare any Maven/Ivy/file repository here.
-    jcenter()
-    
-    maven { // paper
-        url = uri("https://papermc.io/repo/repository/maven-public/")
+    // Use mavenCentral as a default
+    mavenCentral()
+
+    // Repositório do PaperMC
+    maven {
+        url = uri("https://repo.papermc.io/repository/maven-public/")
     }
-    maven { // protocol lib
-        url = uri("https://repo.dmulloy2.net/nexus/repository/public/")
-    }
+
+    // Repositório do ProtocolLib
+    maven("https://repo.dmulloy2.net/nexus/repository/public/")
+
+    // Repositório do PlaceholderAPI
+    maven("https://repo.extendedclip.com/releases/")
 }
+
 
 java {
     toolchain {
@@ -64,19 +68,23 @@ dependencies {
 
     // Use the Kotlin JDK 8 standard library.
     compileOnly("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
-    if ( project.hasProperty("no-kotlin") == false ) { // shadow kotlin unless "no-kotlin" flag
+    if (project.hasProperty("no-kotlin") == false) { // shadow kotlin unless "no-kotlin" flag
         configurations["resolvableImplementation"]("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
     }
 
-    // google json
+    // Adiciona a dependência do Gson para manipulação de JSON
     compileOnly("com.google.code.gson:gson:2.8.6")
     configurations["resolvableImplementation"]("com.google.code.gson:gson:2.8.6")
-    
-    // put spigot/paper on path otherwise kotlin vs code plugin screeches
-    api("com.destroystokyo.paper:paper-api:1.16.5-R0.1-SNAPSHOT")
+
+
+    // Corrected PaperAPI version to stable
+    compileOnly("io.papermc.paper:paper-api:1.16.5-R0.1")
 
     // protocol lib (nametag packets)
     compileOnly("com.comphenix.protocol:ProtocolLib:4.5.0")
+
+    // placeholderapi (TAG)
+    compileOnly("me.clip:placeholderapi:2.11.6")
 
     // Use the Kotlin test library.
     testImplementation("org.jetbrains.kotlin:kotlin-test")
@@ -84,21 +92,21 @@ dependencies {
     // Use the Kotlin JUnit integration.
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit")
 
-    if ( project.hasProperty("1.12") == true ) {
+    if (project.hasProperty("1.12") == true) {
         target = "1.12"
         // spigot/paper api
         compileOnly("com.destroystokyo.paper:paper-api:1.12.2-R0.1-SNAPSHOT")
         // fast block edit internal lib
         compileOnly(files("./lib/block_edit/build/libs/block-edit-lib-1.12.jar"))
         configurations["resolvableImplementation"](files("./lib/block_edit/build/libs/block-edit-lib-1.12.jar"))
-    } else if ( project.hasProperty("1.16") == true ) {
+    } else if (project.hasProperty("1.16") == true) {
         target = "1.16"
         // spigot/paper api
-        compileOnly("com.destroystokyo.paper:paper-api:1.16.5-R0.1-SNAPSHOT")
+        compileOnly("io.papermc.paper:paper-api:1.16.5-R0.1-SNAPSHOT")
         // fast block edit internal lib
         compileOnly(files("./lib/block_edit/build/libs/block-edit-lib-1.16.jar"))
         configurations["resolvableImplementation"](files("./lib/block_edit/build/libs/block-edit-lib-1.16.jar"))
-    } else if ( project.hasProperty("1.18") == true ) {
+    } else if (project.hasProperty("1.18") == true) {
         target = "1.18"
         // spigot/paper api
         compileOnly("io.papermc.paper:paper-api:1.18.1-R0.1-SNAPSHOT")
@@ -122,7 +130,7 @@ tasks {
         // verify valid target minecraft version
         doFirst {
             val supportedMinecraftVersions = setOf("1.12", "1.16", "1.18")
-            if ( !supportedMinecraftVersions.contains(target) ) {
+            if (!supportedMinecraftVersions.contains(target)) {
                 throw Exception("Invalid Minecraft version! Supported versions are: 1.12, 1.16, 1.18")
             }
         }
@@ -137,7 +145,7 @@ tasks {
     build {
         dependsOn(shadowJar)
     }
-    
+
     test {
         testLogging.showStandardStreams = true
     }
@@ -146,12 +154,11 @@ tasks {
 gradle.taskGraph.whenReady {
     tasks {
         named<ShadowJar>("shadowJar") {
-            if ( hasTask(":release") ) {
+            if (hasTask(":release")) {
                 baseName = "${OUTPUT_JAR_NAME}-${target}-${VERSION}"
                 minimize() // FOR PRODUCTION USE MINIMIZE
-            }
-            else {
-                baseName = "${OUTPUT_JAR_NAME}-${target}-SNAPSHOT-${VERSION}"
+            } else {
+                baseName = "${OUTPUT_JAR_NAME}-MaMatheus07-en_us-${VERSION}"
                 minimize() // FOR PRODUCTION USE MINIMIZE
             }
         }
