@@ -28,7 +28,7 @@ import org.bukkit.ChatColor
 import org.bukkit.Material
 import org.bukkit.plugin.Plugin
 import org.bukkit.entity.Entity
-import org.bukkit.entity.EntityType
+import org.bukkit.entity.Boat
 import org.bukkit.configuration.ConfigurationSection
 import org.bukkit.configuration.file.FileConfiguration
 import org.bukkit.configuration.file.YamlConfiguration
@@ -1406,7 +1406,7 @@ public object Ports {
         }
         else {
             // 2. player in a boat
-            if ( entityVehicle.type == EntityType.BOAT ) {
+            if ( entityVehicle is Boat ) {
                 entitiesToWarp.add(entityVehicle)
             }
             // // 3. player in a custom plugin vehicle (ArmorStand only)

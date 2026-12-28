@@ -505,9 +505,12 @@ private fun parseGlobalResources(globalResourcesSection: ConfigurationSection): 
             val itemName = item.uppercase()
             // spawn egg
             if ( itemName.startsWith("SPAWN_EGG_")) {
-                val entityType = EntityType.valueOf(itemName.replace("SPAWN_EGG_", ""))
-                if ( entityType !== null ) {
+                try {
+                    val entityType = EntityType.valueOf(itemName.replace("SPAWN_EGG_", ""))
                     incomeSpawnEgg.put(entityType, section.getDouble(item))
+                }
+                catch ( err: Exception ) {
+                    System.err.println("[Config] Invalid spawn egg entity type: ${itemName}: ${err.message}")
                 }
             }
             // regular material

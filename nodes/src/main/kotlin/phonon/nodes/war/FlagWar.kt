@@ -48,7 +48,6 @@ import phonon.nodes.objects.TerritoryChunk
 import phonon.nodes.objects.Town
 import phonon.nodes.event.*
 import phonon.nodes.constants.*
-import phonon.blockedit.FastBlockEditSession
 
 // beacon color: wool material data values
 // corresponding to each 10% progress interval
@@ -830,9 +829,6 @@ public object FlagWar {
         createColor: Boolean,
         updateLighting: Boolean
     ) {
-        // create edit session
-        val edit = FastBlockEditSession(world)
-
         // get starting corner
         val size = FlagWar.skyBeaconSize
         val startPositionInChunk: Int = (16 - size)/2
@@ -857,14 +853,14 @@ public object FlagWar {
                             // block.setType(BEACON_EDGE_BLOCK) // slow
                             skyBeaconWireframeBlocks.add(block)
                             if ( createFrame ) {
-                                edit.setBlock(x, y, z, SKY_BEACON_FRAME_BLOCK)
+                                block.setType(SKY_BEACON_FRAME_BLOCK)
                             }
                         }
                         else { // color block
                             // setFlagAttackColorBlock(block, progress) // slow
                             skyBeaconColorBlocks.add(block)
                             if ( createColor ) {
-                                edit.setBlock(x, y, z, FLAG_COLORS[progressColor])
+                                block.setType(FLAG_COLORS[progressColor])
                             }
                         }
                     }
@@ -872,9 +868,6 @@ public object FlagWar {
             }
         }
 
-        if ( createFrame || createColor ) {
-            edit.update(updateLighting)
-        }
     }
 
     /**
@@ -887,16 +880,10 @@ public object FlagWar {
     ) {
         val world = flagBlock.getWorld()
 
-        // create edit session
-        val edit = FastBlockEditSession(world)
-
-        edit.setBlock(flagBlock.x, flagBlock.y, flagBlock.z, FLAG_COLORS[progressColor])
+        flagBlock.setType(FLAG_COLORS[progressColor])
         for ( block in skyBeaconColorBlocks ) {
-            edit.setBlock(block.x, block.y, block.z, FLAG_COLORS[progressColor])
+            block.setType(FLAG_COLORS[progressColor])
         }
-
-        // dont do lighting update
-        edit.update(false)
     }
 
     // cleanup attack instance, then dispatch signal

@@ -37,7 +37,7 @@ public object Chat {
     public fun process(event: AsyncPlayerChatEvent) {
         // FIRST MOST IMPORTANT: APPLY GREENTEXT
         val msg = event.getMessage()
-        if ( msg.get(0) == '>' ) {
+        if ( msg.isNotEmpty() && msg.get(0) == '>' ) {
             event.setMessage("${colorGreen}${msg}")
         }
 

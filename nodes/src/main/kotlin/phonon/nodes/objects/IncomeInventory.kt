@@ -93,8 +93,10 @@ public class IncomeInventory: InventoryHolder {
 
             val itemsFailedToAdd = this._inventory.addItem(ItemStack(material, amount))
             if ( itemsFailedToAdd.size > 0 ) {
-                val leftoverItems = itemsFailedToAdd.get(0)!!
-                this.storage.put(material, leftoverItems.amount)
+                val leftoverItems = itemsFailedToAdd.values.firstOrNull()
+                if ( leftoverItems != null ) {
+                    this.storage.put(material, leftoverItems.amount)
+                }
                 return this._inventory
             }
         }

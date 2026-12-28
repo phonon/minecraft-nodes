@@ -1165,11 +1165,12 @@ private fun parseJsonIncome(json: JsonObject): Pair<EnumMap<Material, Double>, E
 
         // spawn egg
         if ( itemName.startsWith("SPAWN_EGG_")) {
-            val entityType = EntityType.valueOf(itemName.replace("SPAWN_EGG_", ""))
-            if ( entityType !== null ) {
+            try {
+                val entityType = EntityType.valueOf(itemName.replace("SPAWN_EGG_", ""))
                 incomeSpawnEgg.put(entityType, json.get(type).getAsDouble())
-            } else {
-                Nodes.logger?.warning("parseJsonIncome(): Failed to parse spawn egg type: ${itemName}")
+            }
+            catch ( err: Exception ) {
+                Nodes.logger?.warning("parseJsonIncome(): Failed to parse spawn egg type: ${itemName}: ${err.message}")
             }
         }
         // regular material

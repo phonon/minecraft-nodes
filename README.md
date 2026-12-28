@@ -33,46 +33,32 @@ This repository contains the following separate projects:
 
 ## 1. Building main server plugin
 Requirements:
-- Java JDK 16 (current plugin target java version)
+- Java JDK 21 (current plugin target java version)
 
-**This build example will be for version 1.16.5, currently
-the only supported version.** 
+Paper API is resolved from Maven (repo.papermc.io), so no
+BuildTools or Spigot jar is required.
 
-Building the main plugin requires Minecraft NMS, so first step
-will be to build spigot and craftbukkit jars:
-- https://www.spigotmc.org/wiki/buildtools/
-- https://www.spigotmc.org/wiki/spigot-nms-and-minecraft-versions-1-16/
+The build targets Minecraft 1.21 by default. Any Paper version
+can be targeted via `mcVersion` (and optionally `paperVersion`):
 
-### 1. Download BuildTools.jar: https://www.spigotmc.org/wiki/buildtools/#running-buildtools
-
-
-### 2. Run BuildTool.jar to build `spigot-1.16.5.jar`.
 ```
-java -jar BuildTools.jar --rev 1.16.5
-```
-
-### 3. Put `spigot-1.16.5.jar` into `nodes/lib/block_edit/lib/`.
-This folder should now have path:
-```
-nodes/lib/block_edit/lib/spigot-1.16.5.jar
+./gradlew build -P 1.21                    # default, paper-api 1.21.4-R0.1-SNAPSHOT
+./gradlew build                            # same as above
+./gradlew build -P mcVersion=26.2          # paper-api 26.2-R0.1-SNAPSHOT
+./gradlew build -P mcVersion=1.21.4 -P paperVersion=1.21.4-R0.1-SNAPSHOT
+./gradlew build -P 1.16                    # legacy 1.16.5 shortcut
+./gradlew build -P 1.18                    # legacy 1.18.1 shortcut
 ```
 
-### 4. Build `block_edit` lib:
-Go inside `nodes/lib/block_edit/` and run.
-```
-./gradlew build -P 1.16
-```
-*Note: this had to be split out because of a gson version 
-conflict between spigot and nodes. If this is resolved,
-then fast block editing can be pushed into main source.*
+There is no version whitelist — any Paper API version on
+repo.papermc.io can be built.
 
-
-### 5. Build final plugin `nodes.jar`:
+### 1. Build final plugin `nodes.jar`:
 Go inside `nodes/` and run
 ```
-./gradlew build -P 1.16
+./gradlew build -P 1.21
 ```
-Built `.jar` will appear in `build/libs/*.jar`.
+Built `.jar` will appear in `build/libs/nodes.jar`.
 
 
 ### 6. *(Optional)* Build final plugin without `kotlin`:
@@ -81,7 +67,7 @@ into the `nodes.jar` so that it can be used as a standalone plugin.
 In situations where `kotlin` runtime is shared across plugins,
 this will build `nodes` without kotlin:
 ```
-./gradlew build -P 1.16 -P no-kotlin
+./gradlew build -P 1.21 -P no-kotlin
 ```
 Nodes instead has a soft dependency on any plugin named `kotlin`.
 This is intended for use with this kotlin runtime plugin:
@@ -122,7 +108,7 @@ are edited in `nodes/` source before re-building documentation site.
 
 ## 4. Building ports plugin
 Requirements:
-- Java JDK 16 (current plugin target java version)
+- Java JDK 21 (current plugin target java version)
 
 ### 1. Build main `nodes` plugin first (follow steps above).
 Make sure there is the nodes output `.jar` at path
@@ -133,9 +119,11 @@ nodes/build/libs/nodes.jar
 ### 2. Build ports plugin `nodes-ports.jar`:
 Go inside `ports/` and run
 ```
-./gradlew build -P 1.16
+./gradlew build -P 1.21
 ```
-Built `.jar` will appear in `build/libs/nodes-ports-1.16-*.jar`.
+Built `.jar` will appear in `build/libs/nodes-ports-1.21-0.0.9.jar`.
+The ports build uses the same `mcVersion`/`paperVersion` properties
+as the main plugin. Build both for the same Minecraft version.
 
 
 

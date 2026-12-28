@@ -139,7 +139,9 @@ public object Deserializer {
                 // parse spawn location
                 val spawnLocArray = town.get("spawn")?.getAsJsonArray()
                 var spawn = if ( spawnLocArray !== null && spawnLocArray.size() == 3 ) {
-                    Location(Bukkit.getWorlds().get(0), spawnLocArray[0].getAsDouble(), spawnLocArray[1].getAsDouble(), spawnLocArray[2].getAsDouble())
+                    Bukkit.getWorlds().firstOrNull()?.let { world ->
+                        Location(world, spawnLocArray[0].getAsDouble(), spawnLocArray[1].getAsDouble(), spawnLocArray[2].getAsDouble())
+                    }
                 } else {
                     null
                 }
@@ -229,9 +231,12 @@ public object Deserializer {
                 val townIncomeSpawnEggJson = town.get("incomeEgg")?.getAsJsonObject()
                 if ( townIncomeSpawnEggJson !== null ) {
                     townIncomeSpawnEggJson.keySet().forEach { type ->
-                        val entityType = EntityType.valueOf(type)
-                        if ( entityType !== null ) {
+                        try {
+                            val entityType = EntityType.valueOf(type)
                             incomeSpawnEgg.put(entityType, townIncomeSpawnEggJson.get(type).getAsInt())
+                        }
+                        catch ( err: Exception ) {
+                            System.err.println("Invalid town income egg entity type: ${type}: ${err.message}")
                         }
                     }
                 }
@@ -285,15 +290,17 @@ public object Deserializer {
                 val protectedBlocks: HashSet<Block> = hashSetOf()
                 val protectedBlocksJsonArray = town.get("protect")?.getAsJsonArray()
                 if ( protectedBlocksJsonArray !== null ) {
-                    val world = Bukkit.getWorlds().get(0)
-                    for ( item in protectedBlocksJsonArray ) {
-                        val blockArray = item.getAsJsonArray()
-                        if ( blockArray !== null && blockArray.size() == 3 ) {
-                            val x = blockArray[0].getAsInt()
-                            val y = blockArray[1].getAsInt()
-                            val z = blockArray[2].getAsInt()
-                            val block = world.getBlockAt(x, y, z)
-                            protectedBlocks.add(block)
+                    val world = Bukkit.getWorlds().firstOrNull()
+                    if ( world !== null ) {
+                        for ( item in protectedBlocksJsonArray ) {
+                            val blockArray = item.getAsJsonArray()
+                            if ( blockArray !== null && blockArray.size() == 3 ) {
+                                val x = blockArray[0].getAsInt()
+                                val y = blockArray[1].getAsInt()
+                                val z = blockArray[2].getAsInt()
+                                val block = world.getBlockAt(x, y, z)
+                                protectedBlocks.add(block)
+                            }
                         }
                     }
                 }
@@ -305,15 +312,18 @@ public object Deserializer {
                 val outposts: HashMap<String, Pair<Int, Location>> = hashMapOf()
                 val outpostsJson = town.get("outpost")?.getAsJsonObject()
                 if ( outpostsJson !== null ) {
-                    outpostsJson.keySet().forEach { name ->
-                        val dataArray = outpostsJson.get(name)?.getAsJsonArray()
-                        if ( dataArray !== null && dataArray.size() == 4 ) {
-                            val terrId = dataArray[0].getAsInt()
-                            val spawnX = dataArray[1].getAsDouble()
-                            val spawnY = dataArray[2].getAsDouble()
-                            val spawnZ = dataArray[3].getAsDouble()
-                            val location = Location(Bukkit.getWorlds().get(0), spawnX, spawnY, spawnZ)
-                            outposts.put(name, Pair(terrId, location))
+                    val world = Bukkit.getWorlds().firstOrNull()
+                    if ( world !== null ) {
+                        outpostsJson.keySet().forEach { name ->
+                            val dataArray = outpostsJson.get(name)?.getAsJsonArray()
+                            if ( dataArray !== null && dataArray.size() == 4 ) {
+                                val terrId = dataArray[0].getAsInt()
+                                val spawnX = dataArray[1].getAsDouble()
+                                val spawnY = dataArray[2].getAsDouble()
+                                val spawnZ = dataArray[3].getAsDouble()
+                                val location = Location(world, spawnX, spawnY, spawnZ)
+                                outposts.put(name, Pair(terrId, location))
+                            }
                         }
                     }
                 }

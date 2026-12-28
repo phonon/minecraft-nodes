@@ -134,6 +134,7 @@ public class AllyCommand : CommandExecutor, TabCompleter {
             }
 
             when ( result.getOrNull() ) {
+                null -> { }
 
                 // message that alliance is being requested
                 AllianceRequest.NEW -> {

@@ -66,35 +66,36 @@ public object WarDeserializer {
         // ===============================
         val jsonAttackList = jsonObj.get("attacks")?.getAsJsonArray()
         if ( jsonAttackList !== null ) {
-            for ( jsonAttack in jsonAttackList ) {
-                val attack = jsonAttack.getAsJsonObject()
+            val world = Bukkit.getWorlds().firstOrNull()
+            if ( world !== null ) {
+                for ( jsonAttack in jsonAttackList ) {
+                    val attack = jsonAttack.getAsJsonObject()
 
-                // parse attacker player uuid
-                val uuidJson = attack.get("id")
-                if ( uuidJson == null ) {
-                    break
-                }
-                val uuid: UUID = UUID.fromString(uuidJson.getAsString())
+                    // parse attacker player uuid
+                    val uuidJson = attack.get("id")
+                    if ( uuidJson == null ) {
+                        break
+                    }
+                    val uuid: UUID = UUID.fromString(uuidJson.getAsString())
 
-                // parse attack coord
-                val coordJson = attack.get("c")?.getAsJsonArray()
-                if ( coordJson == null ) {
-                    break
-                }
-                val coord: Coord = Coord(coordJson[0].getAsInt(), coordJson[1].getAsInt())
+                    // parse attack coord
+                    val coordJson = attack.get("c")?.getAsJsonArray()
+                    if ( coordJson == null ) {
+                        break
+                    }
+                    val coord: Coord = Coord(coordJson[0].getAsInt(), coordJson[1].getAsInt())
 
-                // parse attack flagBase block
-                val blockJson = attack.get("b")?.getAsJsonArray()
-                if ( blockJson == null ) {
-                    break
-                }
-                val world = Bukkit.getWorlds().get(0)
-                val flagBase: Block = world.getBlockAt(
-                    blockJson[0].getAsInt(),
-                    blockJson[1].getAsInt(),
-                    blockJson[2].getAsInt()
-                )
-                
+                    // parse attack flagBase block
+                    val blockJson = attack.get("b")?.getAsJsonArray()
+                    if ( blockJson == null ) {
+                        break
+                    }
+                    val flagBase: Block = world.getBlockAt(
+                        blockJson[0].getAsInt(),
+                        blockJson[1].getAsInt(),
+                        blockJson[2].getAsInt()
+                    )
+
                 // parse progress
                 val progress = attack.get("p")?.getAsLong()
                 if ( progress == null ) {
@@ -109,6 +110,7 @@ public object WarDeserializer {
                 )
             }
         }
+    }
 
     }
 

@@ -55,7 +55,7 @@ private val BACKUP_DATE_FORMATTER = SimpleDateFormat("yyyy.MM.dd.HH.mm.ss");
 public object Nodes {
     
     // version string
-    internal val version: String = "1.16.5 v0.0.10"
+    internal val version: String = "1.21 v0.0.10"
 
     // library of resource node definitions
     internal val resourceNodes: HashMap<String, ResourceNode> = hashMapOf()
@@ -866,7 +866,7 @@ public object Nodes {
         val z = homeChunk.z * 16 + 8
 
         // iterate up in y to find first empty block
-        val world = Bukkit.getWorlds().get(0);
+        val world = Bukkit.getWorlds().firstOrNull() ?: throw IllegalStateException("Cannot get default spawn location: no world loaded")
         var y = 0
         while ( y < 255 ) {
             if ( world.getBlockAt(x, y, z).isEmpty() ) {
@@ -1187,7 +1187,8 @@ public object Nodes {
                 Nodes.getDefaultSpawnLocation(homeTerritory)
             }
             else {
-                Location(Bukkit.getWorlds().get(0), 0.0, 255.0, 0.0)
+                val world = Bukkit.getWorlds().firstOrNull() ?: throw IllegalStateException("Cannot create town spawn location: no world loaded")
+                Location(world, 0.0, 255.0, 0.0)
             }
         }
 
@@ -3205,7 +3206,7 @@ public object Nodes {
 
         // create repeating event to spawn particles each second
         val task = object: BukkitRunnable() {
-            private val particle = Particle.VILLAGER_HAPPY
+            private val particle = Particle.HAPPY_VILLAGER
             private val particleCount = 3
             private val randomOffsetXZ = 0.05
             private val randomOffsetY = 0.1

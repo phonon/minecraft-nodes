@@ -91,13 +91,14 @@ public class Minimap(
         player.setScoreboard(this.scoreboard)
 
         // initial render, get player current location
-        val world = Bukkit.getWorlds()[0]
-        val loc = this.player.getLocation()
-        val coordX = kotlin.math.floor(loc.x).toInt()
-        val coordZ = kotlin.math.floor(loc.z).toInt()
-        val coord = Coord.fromBlockCoords(coordX, coordZ)
+        Bukkit.getWorlds().firstOrNull()?.let { world ->
+            val loc = this.player.getLocation()
+            val coordX = kotlin.math.floor(loc.x).toInt()
+            val coordZ = kotlin.math.floor(loc.z).toInt()
+            val coord = Coord.fromBlockCoords(coordX, coordZ)
 
-        this.render(coord)
+            this.render(coord)
+        }
     }
 
     // render minimap centered at coord (current player location)
